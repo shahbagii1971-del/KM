@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -314,1392 +315,1629 @@
                     <i class="fa-solid fa-globe"></i>
                 </button>
             </div>
-            <button type="button" onclick="openAddModal(false)" class="pointer-events-auto w-11 h-11 rounded-full bg-zinc-900/90 border border-zinc-700/70 text-white flex items-center justify-centershadow-lg">
-<i class="fa-solid fa-plus"></i>
-</button>
-</div>
-<div id="leaflet-map"></div>
-<div id="map-picker-overlay" class="hidden pointer-events-none absolute inset-0 z-[520] flex items-center justify-center">
-<div class="-translate-y-5 flex flex-col items-center">
-<i class="fa-solid fa-location-dot text-4xl text-pink-500 drop-shadow-[0_4px_12px_rgba(236,72,153,0.85)]"></i>
-<div class="w-2.5 h-1 rounded-full bg-black/60 blur-[1px]"></div>
-</div>
-</div>
-<div id="map-picker-bar" class="hidden absolute bottom-6 inset-x-4 z-[530] flex items-center gap-2">
-<button type="button" onclick="cancelMapPicker()" class="px-4 py-3 rounded-2xl bg-zinc-900/95 border border-zinc-700 text-zinc-200 text-xs font-bold shadow-xl">Cancel</button>
-<button type="button" onclick="confirmMapPicker()" class="flex-1 py-3 rounded-2xl bg-pink-500 hover:bg-pink-400 text-white text-sm font-bold shadow-xl">Confirm this spot</button>
-</div>
-</section>
-<!-- WORLD MAP VIEW (FULL-SCREEN) -->
-<section id="view-world" class="hidden fixed inset-0 bottom-16 z-20 bg-[#1e355e] flex flex-col">
-<div class="absolute top-4 inset-x-4 z-[500] flex items-center justify-between pointer-events-none">
-<button type="button" onclick="switchTab('home')" class="pointer-events-auto w-11 h-11 rounded-full bg-zinc-900/90 border border-zinc-700/70 text-white flex items-center justify-center shadow-lg">
-<i class="fa-solid fa-chevron-left"></i>
-</button>
-<div class="pointer-events-auto flex items-center p-1 rounded-full bg-zinc-900/90 border border-zinc-700/70 shadow-lg">
-<button type="button" onclick="switchTab('map')" class="px-5 py-2 rounded-full text-zinc-400 text-sm">
-<i class="fa-regular fa-image"></i>
-</button>
-<button type="button" onclick="switchTab('world')" class="px-5 py-2 rounded-full bg-zinc-700/80 text-white text-sm">
-<i class="fa-solid fa-globe"></i>
-</button>
-</div>
-<div class="pointer-events-auto flex items-center gap-2">
-<button id="plan-mode-btn" type="button" onclick="togglePlanMode()" class="px-4 h-11 rounded-full bg-zinc-900/90 border border-zinc-700/70 text-xs font-bold text-purple-300 flex items-center gap-1.5 shadow-lg">
-<i class="fa-solid fa-wand-magic-sparkles"></i> Plan
-</button>
-<button type="button" onclick="openEditStatsModal()" class="w-11 h-11 rounded-full bg-zinc-900/90 border border-zinc-700/70 text-white flex items-center justify-center shadow-lg">
-<i class="fa-solid fa-plus"></i>
-</button>
-</div>
-</div>
-<!-- Persistent Selected Country Banner -->
-<div id="world-country-banner" class="hidden absolute top-20 left-1/2 -translate-x-1/2 z-[510] px-4 py-2 rounded-full bg-[#18181b]/95 border border-pink-400/45 shadow-xl flex items-center gap-2.5 max-w-[90%]">
-<span id="world-country-flag" class="flex items-center shrink-0"></span>
-<span id="world-country-name" class="text-xs font-extrabold text-white truncate"></span>
-<button type="button" onclick="clearSelectedCountry()" class="text-zinc-400 hover:text-white text-xs ml-1">
-<i class="fa-solid fa-xmark"></i>
-</button>
-</div>
-<div id="world-svg-container" class="flex-1 flex items-center justify-center px-2 pt-16 pb-2 overflow-hidden min-h-[260px] touch-none"></div>
-<!-- Bottom World Stats Card -->
-<div class="mx-4 mb-4 rounded-3xl bg-[#18181b]/95 border border-zinc-800 p-4 shadow-2xl">
-<div class="flex items-center justify-around">
-<div class="text-center">
-<p class="text-3xl font-extrabold text-purple-400"><span id="world-card-pct">1</span><span class="text-base">%</span></p>
-<p class="text-xs font-semibold text-zinc-300">World</p>
-</div>
-<div class="text-center">
-<p id="world-card-countries" class="text-3xl font-extrabold text-purple-400">1</p>
-<p class="text-xs font-semibold text-zinc-300">Countries</p>
-</div>
-</div>
-</div>
-</section>
-<!-- BANGLADESH EXPLORED VIEW -->
-<section id="view-bd" class="hidden max-w-md mx-auto px-4 pt-6 pb-8 space-y-4">
-<div class="flex items-center justify-between">
-<button type="button" onclick="switchTab('home')" class="w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 flex items-center justify-center">
-<i class="fa-solid fa-chevron-left text-sm"></i>
-</button>
-<h1 class="text-lg font-extrabold text-white">Bangladesh Explored</h1>
-<div class="w-9"></div>
-</div>
-<div class="rounded-3xl bg-[#141417] border border-zinc-800 p-4 flex items-center justify-between">
-<div>
-<p class="text-3xl font-extrabold text-emerald-400"><span id="bd-card-pct">13</span><span class="text-base">%</span></p>
-<p class="text-xs text-zinc-400 mt-0.5"><span id="bd-card-count">1/8</span> Divisions Visited</p>
-</div>
-<svg class="w-10 h-10 -rotate-90" viewBox="0 0 36 36">
-<circle cx="18" cy="18" r="14" fill="none" stroke="#27272a" stroke-width="4"></circle>
-<circle id="bd-ring" cx="18" cy="18" r="14" fill="none" stroke="#34d399" stroke-width="4" stroke-dasharray="88" stroke-dashoffset="77" stroke-linecap="round"></circle>
-</svg>
-</div>
-<div id="bd-divisions-grid" class="grid grid-cols-2 gap-3"></div>
-</section>
-<!-- JOURNAL VIEW -->
-<section id="view-journal" class="hidden max-w-md mx-auto px-4 pt-6 pb-8 space-y-4">
-<div class="flex items-center justify-between">
-<button type="button" onclick="switchTab('map')" class="w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 flex items-center justify-center">
-<i class="fa-regular fa-map text-sm"></i>
-</button>
-<h1 class="text-lg font-extrabold text-white">Our Journal</h1>
-<button type="button" onclick="openAddModal(false)" class="w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-200 flex items-center justify-center">
-<i class="fa-solid fa-plus text-sm"></i>
-</button>
-</div>
-<div id="journal-list" class="space-y-4"></div>
-</section>
-<!-- CALENDAR VIEW -->
-<section id="view-calendar" class="hidden max-w-md mx-auto px-4 pt-6 pb-8 space-y-4">
-<div class="flex items-center justify-between">
-<div>
-<h1 id="cal-header-title" class="text-xl font-extrabold text-white">Years</h1>
-<p id="cal-header-sub" class="text-xs text-zinc-400">Tap a year to view all 12 months</p>
-</div>
-<div class="flex items-center gap-2">
-<button type="button" onclick="jumpToTodayCalendar()" class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-200">Today</button>
-<button type="button" onclick="cycleCalendarMode()" class="px-3 py-1.5 rounded-full bg-pink-500/20 border border-pink-500/40 text-xs font-semibold text-pink-300">
-<span id="cal-view-mode-text">Year</span>
-</button>
-</div>
-</div>
-<div id="calendar-content" class="rounded-3xl bg-[#1a1021] border border-pink-400/15 p-4"></div>
-<div id="calendar-day-memories" class="space-y-2"></div>
-</section>
-<!-- BOTTOM NAVIGATION BAR -->
-<nav class="fixed bottom-0 inset-x-0 z-[1000] px-3 pb-2 pointer-events-none">
-<div class="pointer-events-auto max-w-md mx-auto grid grid-cols-5 h-16 items-center rounded-3xl bg-[#1b0f22]/95 backdrop-blur-xl border border-pink-400/20 shadow-2xl">
-<button type="button" data-tab="home" onclick="switchTab('home')" class="tab-btn flex flex-col items-center justify-center text-pink-400">
-<i class="fa-solid fa-house text-lg"></i>
-</button>
-<button type="button" data-tab="map" onclick="switchTab('map')" class="tab-btn flex flex-col items-center justify-center text-zinc-500">
-<i class="fa-regular fa-clone text-lg"></i>
-</button>
-<button type="button" data-tab="world" onclick="switchTab('world')" class="tab-btn flex flex-col items-center justify-center text-zinc-500">
-<i class="fa-solid fa-earth-americas text-lg"></i>
-</button>
-<button type="button" data-tab="journal" onclick="switchTab('journal')" class="tab-btn flex flex-col items-center justify-center text-zinc-500">
-<i class="fa-solid fa-heart text-lg"></i>
-</button>
-<button type="button" data-tab="calendar" onclick="switchTab('calendar')" class="tab-btn flex flex-col items-center justify-center text-zinc-500">
-<i class="fa-regular fa-calendar text-lg"></i>
-</button>
-</div>
-</nav>
-<!-- EDIT COUPLE STATS MODAL -->
-<div id="edit-stats-modal" class="hidden fixed inset-0 z-[1250] bg-black/80 backdrop-blur-sm items-end sm:items-center justify-center p-0 sm:p-4">
-<div class="w-full max-w-md bg-[#1a1021] border border-pink-400/20 rounded-t-3xl sm:rounded-3xl p-5 space-y-4">
-<div class="flex items-center justify-between">
-<h2 class="text-base font-bold text-white">Edit Couple Stats</h2>
-<button type="button" onclick="closeEditStatsModal()" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center">
-<i class="fa-solid fa-xmark text-sm"></i>
-</button>
-</div>
-<div class="space-y-3">
-<div class="grid grid-cols-2 gap-2.5">
-<div>
-<label class="block text-[11px] text-zinc-400 mb-1">Start Date</label>
-<input id="cfg-start-date" type="date" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white outline-none">
-</div>
-<div>
-<label class="block text-[11px] text-pink-300 mb-1">Next Meet (optional)</label>
-<input id="cfg-next-meet" type="date" class="w-full bg-zinc-900 border border-pink-500/30 rounded-xl px-3 py-2 text-sm text-white outline-none">
-</div>
-</div>
-<div class="grid grid-cols-2 gap-2.5">
-<div>
-<label class="block text-[11px] text-zinc-400 mb-1">My Name</label>
-<input id="cfg-name-1" type="text" placeholder="My name" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white outline-none">
-</div>
-<div>
-<label class="block text-[11px] text-zinc-400 mb-1">Partner's Name</label>
-<input id="cfg-name-2" type="text" placeholder="Partner's name" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white outline-none">
-</div>
-</div>
-<div class="grid grid-cols-2 gap-2.5">
-<div>
-<label class="block text-[11px] text-zinc-400 mb-1">My Birthday</label>
-<input id="cfg-bday-1" type="date" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white outline-none">
-</div>
-<div>
-<label class="block text-[11px] text-zinc-400 mb-1">Partner's Birthday</label>
-<input id="cfg-bday-2" type="date" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white outline-none">
-</div>
-</div>
-<div>
-<label class="block text-[11px] text-amber-300 mb-1">Total Times Saw / Met (incl. from a distance)</label>
-<input id="cfg-times-met" type="number" min="0" placeholder="e.g. 12" class="w-full bg-zinc-900 border border-amber-500/30 rounded-xl px-3 py-2 text-sm text-white outline-none">
-</div>
-<div class="space-y-2 pt-1 border-t border-zinc-800">
-<div class="flex items-center justify-between">
-<p class="text-[11px] font-bold text-pink-300">Backup Code (Copy / Paste)</p>
-<button type="button" onclick="copyBackupCode()" class="px-2.5 py-1 rounded-lg bg-pink-500/20 border border-pink-400/40 text-[10px] font-bold text-pink-200 hover:bg-pink-500/30">
-<i class="fa-regular fa-copy mr-1"></i> Copy Code
-</button>
-</div>
-<textarea id="backup-code-box" rows="2" placeholder="Tap 'Copy Code' to save, or paste a saved code here to restore..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-[10px] text-zinc-200 outline-none resize-none"></textarea>
-<button type="button" onclick="restoreBackupCode()" class="w-full py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-semibold text-zinc-200 hover:border-pink-400/50">
-<i class="fa-solid fa-paste mr-1"></i> Restore from Code
-</button>
-</div>
-</div>
-<button type="button" onclick="saveCoupleStatsConfig()" class="w-full py-3 rounded-2xl bg-pink-500 hover:bg-pink-400 text-white font-bold text-sm">Save Stats</button>
-</div>
-</div>
-<!-- ADD / EDIT MEMORY MODAL -->
-<div id="add-memory-modal" class="hidden fixed inset-0 z-[1250] bg-black/80 backdrop-blur-sm items-end sm:items-center justify-center p-0 sm:p-4">
-<div class="w-full max-w-md bg-[#1a1021] border border-pink-400/20 rounded-t-3xl sm:rounded-3xl p-5 space-y-3">
-<div class="flex items-center justify-between">
-<h2 id="mem-modal-title" class="text-base font-bold text-white">Add Memory</h2>
-<button type="button" onclick="closeAddModal()" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center">
-<i class="fa-solid fa-xmark text-sm"></i>
-</button>
-</div>
-<div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-zinc-900 border border-zinc-800">
-<button id="type-btn-memory" type="button" onclick="setEntryType('memory')" class="py-2 rounded-xl text-xs font-bold bg-pink-500 text-white transition">Memory</button>
-<button id="type-btn-special" type="button" onclick="setEntryType('special')" class="py-2 rounded-xl text-xs font-bold text-zinc-400 transition">Special Day</button>
-</div>
-<input id="mem-title" type="text" placeholder="Title (e.g. After exam)" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white outline-none">
-<div class="grid grid-cols-2 gap-2">
-<input id="mem-date" type="date" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white outline-none">
-<input id="mem-time" type="time" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white outline-none">
-</div>
-<button id="mem-place-btn" type="button" onclick="startMapPicker()" class="w-full flex items-center justify-between bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 rounded-xl px-3 py-2.5 text-sm text-left transition">
-<span class="flex items-center gap-2 text-zinc-200 truncate">
-<i class="fa-solid fa-location-dot text-pink-400"></i>
-<span id="mem-place-label" class="truncate">Tap to pin exact spot on map</span>
-</span>
-<i class="fa-solid fa-chevron-right text-[10px] text-zinc-500"></i>
-</button>
-<label id="mem-irl-wrap" class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-zinc-900 border border-pink-500/25 cursor-pointer">
-<span class="text-xs font-semibold text-pink-100 flex items-center gap-2">
-<span>🫂</span> Actually met IRL (up close)
-</span>
-<input id="mem-met-irl" type="checkbox" class="w-4 h-4 accent-pink-500 rounded">
-</label>
-<div id="mem-photo-wrap" class="space-y-2">
-<label class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-zinc-900 border border-dashed border-zinc-700 text-xs font-semibold text-zinc-200 cursor-pointer hover:border-pink-500/60">
-<i class="fa-regular fa-image"></i>
-<span id="mem-file-label">Add picture from gallery</span>
-<input id="mem-file" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
-</label>
-</div>
-<div class="flex gap-2">
-<button id="mem-delete-btn" type="button" onclick="deleteMemory()" class="hidden px-4 py-3 rounded-2xl bg-zinc-900 border border-pink-500/40 text-pink-400 font-bold text-sm">Delete</button>
-<button type="button" onclick="saveMemory()" class="flex-1 py-3 rounded-2xl bg-pink-500 hover:bg-pink-400 text-white font-bold text-sm">Save</button>
-</div>
-</div>
-</div>
-<script>
-let coupleStatsConfig = JSON.parse(localStorage.getItem('usTogetherStatsV2') || 'null') || {
-startDate: '2024-10-01',
-startTime: '00:00',
-timesMet: 12,
-distanceKm: 3250,
-countriesVisited: 1,
-specialDays: 1,
-name1: 'Khalid',
-name2: 'Muskan',
-birthday1: '',
-birthday2: '',
-nextMeet: ''
-};
-let memories = JSON.parse(localStorage.getItem('usTogetherMemoriesV1') || 'null') || [
-{
-id: 'm1',
-title: 'After exam',
-date: '2025-05-12',
-place: 'Sylhet',
-img: 'https://placehold.co/600x360/18181b/e4e4e7?text=After+exam',
-lat: 24.8998,
-lng: 91.8712,
-metIrl: true
-},
-{
-id: 'm2',
-title: 'Our first meet!!',
-date: '2025-03-09',
-place: 'Sylhet',
-img: 'https://placehold.co/600x360/18181b/e4e4e7?text=First+Meet',
-lat: 24.8917,
-lng: 91.8833,
-metIrl: true
-}
-];
-// Global UI & map state
-let visitedCountries = JSON.parse(localStorage.getItem('usTogetherCountriesV1') || 'null') || ['050'];
-let visitedDivisions = [];
-let plannedCountries = [];
-let planMode = false;
-let selectedCountryId = '';
-let selectedCountryName = '';
-let worldRendered = false;
-let worldFeaturesCache = [];
-let worldZoomState = { scale: 1, x: 0, y: 0 };
-let map = null;
-let markersLayer = null;
-let mapPickerActive = false;
-let pendingCoords = null;
-let currentEntryType = 'memory';
-let editingMemoryId = null;
-let uploadedPhotoData = '';
-let irlIncludeToday = true;
-let calendarCursor = new Date();
-let calendarViewMode = 'years';
-let selectedCalendarDate = '';
-function toggleIrlIncludeToday() {
-irlIncludeToday = !irlIncludeToday;
-renderStats();
-}
-function setEntryType(type) {
-currentEntryType = type === 'special' ? 'special' : 'memory';
-const memBtn = document.getElementById('type-btn-memory');
-const specBtn = document.getElementById('type-btn-special');
-const placeBtn = document.getElementById('mem-place-btn');
-const irlWrap = document.getElementById('mem-irl-wrap');
-const photoWrap = document.getElementById('mem-photo-wrap');
-const isSpecial = currentEntryType === 'special';
-if (memBtn && specBtn) {
-memBtn.className = isSpecial
-? 'py-2 rounded-xl text-xs font-bold text-zinc-400 transition'
-: 'py-2 rounded-xl text-xs font-bold bg-pink-500 text-white transition';
-specBtn.className = isSpecial
-? 'py-2 rounded-xl text-xs font-bold bg-cyan-500 text-white transition'
-: 'py-2 rounded-xl text-xs font-bold text-zinc-400 transition';
-}
-if (placeBtn) placeBtn.classList.toggle('hidden', isSpecial);
-if (irlWrap) irlWrap.classList.toggle('hidden', isSpecial);
-if (photoWrap) photoWrap.classList.toggle('hidden', isSpecial);
-}
-function getAutoVisitedDivisions() {
-const found = new Set();
-memories.forEach(m => {
-if (m.type === 'special') return;
-if (typeof m.lat !== 'number' || typeof m.lng !== 'number') return;
-let closest = null;
-let minDist = Infinity;
-Object.entries(BD_DIVISION_CENTERS).forEach(([div, [clat, clng]]) => {
-const d = Math.hypot(m.lat - clat, m.lng - clng);
-if (d < minDist) {
-minDist = d;
-closest = div;
-}
-});
-if (closest && minDist < 2.2) found.add(closest);
-});
-return Array.from(found);
-}
-function clearSelectedCountry() {
-selectedCountryId = '';
-selectedCountryName = '';
-refreshCountryFills();
-updateCountryBanner();
-}
-function updateCountryBanner() {
-const banner = document.getElementById('world-country-banner');
-const flagEl = document.getElementById('world-country-flag');
-const nameEl = document.getElementById('world-country-name');
-if (!banner || !flagEl || !nameEl) return;
-if (!selectedCountryId) {
-banner.classList.add('hidden');
-return;
-}
-flagEl.innerHTML = getFlagHtml(selectedCountryId);
-nameEl.textContent = selectedCountryName || 'Selected Country';
-banner.classList.remove('hidden');
-}
-function startMapPicker() {
-const m = document.getElementById('add-memory-modal');
-if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
-mapPickerActive = true;
-switchTab('map');
-document.getElementById('map-picker-overlay')?.classList.remove('hidden');
-document.getElementById('map-picker-bar')?.classList.remove('hidden');
-if (map && pendingCoords) {
-map.setView([pendingCoords.lat, pendingCoords.lng], Math.max(map.getZoom(), 13));
-}
-}
-function cancelMapPicker() {
-mapPickerActive = false;
-document.getElementById('map-picker-overlay')?.classList.add('hidden');
-document.getElementById('map-picker-bar')?.classList.add('hidden');
-const m = document.getElementById('add-memory-modal');
-if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
-}
-function confirmMapPicker() {
-if (map) {
-const c = map.getCenter();
-pendingCoords = { lat: c.lat, lng: c.lng };
-const lbl = document.getElementById('mem-place-label');
-if (lbl) lbl.textContent = Pinned: ${c.lat.toFixed(5)}, ${c.lng.toFixed(5)};
-}
-cancelMapPicker();
-}
-function handlePhotoUpload(e) {
-const file = e.target.files && e.target.files[0];
-if (!file) return;
-const reader = new FileReader();
-reader.onload = () => {
-uploadedPhotoData = reader.result || '';
-const lbl = document.getElementById('mem-file-label');
-if (lbl) lbl.textContent = file.name || 'Picture selected';
-};
-reader.readAsDataURL(file);
-}
-function ensureTopoJsonLoaded(cb) {
-if (typeof topojson !== 'undefined') {
-cb(true);
-return;
-}
-const s = document.createElement('script');
-s.src = 'https://unpkg.com/topojson-client@3/dist/topojson-client.min.js';
-s.onload = () => cb(typeof topojson !== 'undefined');
-s.onerror = () => cb(false);
-document.head.appendChild(s);
-}
-function detectAndMarkCountry(lat, lng) {
-if (lat >= 20.5 && lat <= 26.7 && lng >= 88.0 && lng <= 92.7) {
-if (!visitedCountries.includes('050')) {
-visitedCountries.push('050');
-localStorage.setItem('usTogetherCountriesV1', JSON.stringify(visitedCountries));
-worldRendered = false;
-}
-}
-}
-const BD_DIVISIONS = ['Dhaka', 'Chattogram', 'Rajshahi', 'Khulna', 'Barishal', 'Sylhet', 'Rangpur', 'Mymensingh'];
-const BD_DIVISION_CENTERS = {
-Dhaka: [23.8103, 90.4125],
-Chattogram: [22.3569, 91.7832],
-Rajshahi: [24.3745, 88.6042],
-Khulna: [22.8456, 89.5403],
-Barishal: [22.7010, 90.3535],
-Sylhet: [24.8949, 91.8687],
-Rangpur: [25.7439, 89.2752],
-Mymensingh: [24.7471, 90.4203]
-};
-const ISO_NUMERIC_TO_ALPHA2 = {
-'004': 'AF', '008': 'AL', '012': 'DZ', '024': 'AO', '032': 'AR', '036': 'AU', '040': 'AT', '050': 'BD',
-'056': 'BE', '064': 'BT', '068': 'BO', '070': 'BA', '072': 'BW', '076': 'BR', '084': 'BZ', '096': 'BN',
-'100': 'BG', '104': 'MM', '108': 'BI', '112': 'BY', '116': 'KH', '120': 'CM', '124': 'CA', '140': 'CF',
-'144': 'LK', '148': 'TD', '152': 'CL', '156': 'CN', '158': 'TW', '170': 'CO', '178': 'CG', '180': 'CD',
-'188': 'CR', '191': 'HR', '192': 'CU', '196': 'CY', '203': 'CZ', '204': 'BJ', '208': 'DK', '214': 'DO',
-'218': 'EC', '222': 'SV', '226': 'GQ', '231': 'ET', '232': 'ER', '233': 'EE', '242': 'FJ', '246': 'FI',
-'250': 'FR', '262': 'DJ', '266': 'GA', '268': 'GE', '270': 'GM', '275': 'PS', '276': 'DE', '288': 'GH',
-'300': 'GR', '304': 'GL', '320': 'GT', '324': 'GN', '328': 'GY', '332': 'HT', '340': 'HN', '348': 'HU',
-'352': 'IS', '356': 'IN', '360': 'ID', '368': 'IQ', '372': 'IE', '376': 'IL', '380': 'IT', '384': 'CI',
-'388': 'JM', '392': 'JP', '398': 'KZ', '400': 'JO', '404': 'KE', '408': 'KP', '410': 'KR', '414': 'KW',
-'417': 'KG', '418': 'LA', '422': 'LB', '426': 'LS', '428': 'LV', '430': 'LR', '434': 'LY', '440': 'LT',
-'442': 'LU', '450': 'MG', '454': 'MW', '458': 'MY', '466': 'ML', '478': 'MR', '484': 'MX', '496': 'MN',
-'498': 'MD', '499': 'ME', '504': 'MA', '508': 'MZ', '512': 'OM', '516': 'NA', '524': 'NP', '528': 'NL',
-'540': 'NC', '548': 'VU', '554': 'NZ', '558': 'NI', '562': 'NE', '566': 'NG', '578': 'NO', '586': 'PK',
-'591': 'PA', '598': 'PG', '600': 'PY', '604': 'PE', '608': 'PH', '616': 'PL', '620': 'PT', '624': 'GW',
-'626': 'TL', '630': 'PR', '634': 'QA', '642': 'RO', '643': 'RU', '646': 'RW', '682': 'SA', '686': 'SN',
-'688': 'RS', '694': 'SL', '702': 'SG', '703': 'SK', '704': 'VN', '705': 'SI', '706': 'SO', '710': 'ZA',
-'716': 'ZW', '724': 'ES', '728': 'SS', '729': 'SD', '732': 'EH', '740': 'SR', '748': 'SZ', '752': 'SE',
-'756': 'CH', '760': 'SY', '762': 'TJ', '764': 'TH', '768': 'TG', '780': 'TT', '784': 'AE', '788': 'TN',
-'792': 'TR', '795': 'TM', '800': 'UG', '804': 'UA', '807': 'MK', '818': 'EG', '826': 'GB', '834': 'TZ',
-'840': 'US', '854': 'BF', '858': 'UY', '860': 'UZ', '862': 'VE', '887': 'YE', '894': 'ZM'
-};
-function getFlagHtml(id) {
-if (String(id) === '364') {
-return <svg class="w-7 h-5 rounded-[3px] overflow-hidden border border-white/25 shrink-0" viewBox="0 0 60 40" aria-label="Iran Lion and Sun Flag"> <rect width="60" height="13.3" y="0" fill="#239f40"/> <rect width="60" height="13.4" y="13.3" fill="#ffffff"/> <rect width="60" height="13.3" y="26.7" fill="#da0000"/> <circle cx="31" cy="18.2" r="3.2" fill="#d4a017"/> <path d="M31 13.6l.5 1.6-.5.3-.5-.3zM34.3 15l-.8 1.4-.5-.2.2-.6zM27.7 15l1.1.6.2.6-.5.2zM35.5 18.2l-1.5.5-.3-.5.3-.5zM26.5 18.2l1.5-.5.3.5-.3.5z" fill="#d4a017"/> <path d="M23.5 22.8h12.2v1.2H23.5z" fill="#c59212"/> <path d="M24.2 22.6c0-2.1 1.7-3.4 4.1-3.4h2.8c1.9 0 3.2-.8 3.6-2.1.4 1.3.1 2.7-.6 3.6l.7 1.9h-1.8l-.6-1.4c-.7.3-1.6.4-2.5.4h-2.1l-.9 1.4h-2.7z" fill="#c59212"/> <path d="M25.1 20.1c-.9-.4-1.5-1.2-1.4-2.2.1-.6.6-1 1.1-.8" stroke="#c59212" stroke-width="1.1" fill="none" stroke-linecap="round"/> <path d="M34.6 18.8l3.1-3.8" stroke="#c59212" stroke-width="1.1" stroke-linecap="round"/> </svg>;
-}
-const code = ISO_NUMERIC_TO_ALPHA2[String(id)];
-if (code) {
-return <img src="https://flagcdn.com/w40/${code.toLowerCase()}.png" alt="${code}" class="w-6 h-4 rounded-[3px] object-cover border border-white/20 shrink-0" onerror="this.style.display='none'">;
-}
-return <span class="text-sm leading-none">🏳️</span>;
-}
-function formatTime12h(timeStr) {
-if (!timeStr) return '';
-const parts = String(timeStr).split(':');
-if (parts.length < 2) return timeStr;
-let h = parseInt(parts[0], 10);
-const m = parts[1];
-if (Number.isNaN(h)) return timeStr;
-const ampm = h >= 12 ? 'PM' : 'AM';
-h = h % 12;
-if (h === 0) h = 12;
-return ${h}:${m} ${ampm};
-}
-function copyBackupCode() {
-const payload = JSON.stringify({
-coupleStatsConfig,
-memories,
-visitedCountries
-});
-const box = document.getElementById('backup-code-box');
-if (box) {
-box.value = payload;
-box.select();
-box.setSelectionRange(0, 999999);
-}
-if (document.execCommand) {
-try {
-document.execCommand('copy');
-showToast('Backup code copied!');
-return;
-} catch {}
-}
-showToast('Code generated — copy it from the box');
-}
-function restoreBackupCode() {
-const box = document.getElementById('backup-code-box');
-const raw = (box ? box.value : '').trim();
-if (!raw) {
-showToast('Paste your backup code first');
-return;
-}
-try {
-const data = JSON.parse(raw);
-if (data.coupleStatsConfig) {
-coupleStatsConfig = data.coupleStatsConfig;
-localStorage.setItem('usTogetherStatsV2', JSON.stringify(coupleStatsConfig));
-}
-if (Array.isArray(data.memories)) {
-memories = data.memories;
-localStorage.setItem('usTogetherMemoriesV1', JSON.stringify(memories));
-}
-if (Array.isArray(data.visitedCountries)) {
-visitedCountries = data.visitedCountries;
-localStorage.setItem('usTogetherCountriesV1', JSON.stringify(visitedCountries));
-}
-worldRendered = false;
-closeEditStatsModal();
-renderAll();
-showToast('Backup restored!');
-} catch {
-showToast('Invalid backup code');
-}
-}
-function openAddModal(fromMap) {
-editingMemoryId = null;
-uploadedPhotoData = '';
-setEntryType('memory');
-if (!fromMap) pendingCoords = null;
-document.getElementById('mem-modal-title').textContent = 'Add Entry';
-document.getElementById('mem-delete-btn').classList.add('hidden');
-document.getElementById('mem-title').value = '';
-document.getElementById('mem-date').value = selectedCalendarDate || new Date().toISOString().slice(0, 10);
-document.getElementById('mem-time').value = '12:00';
-const irlEl = document.getElementById('mem-met-irl');
-if (irlEl) irlEl.checked = true;
-const placeLbl = document.getElementById('mem-place-label');
-if (placeLbl) placeLbl.textContent = pendingCoords ? Pinned: ${pendingCoords.lat.toFixed(5)}, ${pendingCoords.lng.toFixed(5)} : 'Tap to pin exact spot on map';
-document.getElementById('mem-file').value = '';
-document.getElementById('mem-file-label').textContent = 'Add picture from gallery';
-const m = document.getElementById('add-memory-modal');
-m.classList.remove('hidden'); m.classList.add('flex');
-}
-​function openEditBeginningModal() {
-editingMemoryId = 'beginning';
-uploadedPhotoData = '';
-setEntryType('special');
-pendingCoords = null;
-document.getElementById('mem-modal-title').textContent = 'Edit The Beginning';
-document.getElementById('mem-delete-btn').classList.add('hidden');
-document.getElementById('mem-title').value = coupleStatsConfig.startTitle || 'The beginning';
-document.getElementById('mem-date').value = coupleStatsConfig.startDate || '2024-10-01';
-document.getElementById('mem-time').value = coupleStatsConfig.startTime || '00:00';
-const m = document.getElementById('add-memory-modal');
-m.classList.remove('hidden'); m.classList.add('flex');
-}
-​function openEditMemoryModal(id) {
-const mem = memories.find(item => item.id === id);
-if (!mem) return;
-editingMemoryId = id;
-uploadedPhotoData = '';
-setEntryType(mem.type || 'memory');
-pendingCoords = (typeof mem.lat === 'number' && typeof mem.lng === 'number') ? { lat: mem.lat, lng: mem.lng } : null;
-document.getElementById('mem-modal-title').textContent = 'Edit Entry';
-document.getElementById('mem-delete-btn').classList.remove('hidden');
-document.getElementById('mem-title').value = mem.title || '';
-document.getElementById('mem-date').value = mem.date || '';
-document.getElementById('mem-time').value = mem.time || '';
-const irlEl = document.getElementById('mem-met-irl');
-if (irlEl) irlEl.checked = !!mem.metIrl;
-const placeLbl = document.getElementById('mem-place-label');
-if (placeLbl) placeLbl.textContent = pendingCoords ? Pinned: ${pendingCoords.lat.toFixed(5)}, ${pendingCoords.lng.toFixed(5)} : 'Tap to pin exact spot on map';
-document.getElementById('mem-file').value = '';
-document.getElementById('mem-file-label').textContent = 'Change picture from gallery';
-const m = document.getElementById('add-memory-modal');
-m.classList.remove('hidden'); m.classList.add('flex');
-}
-​function saveMemory() {
-const title = (document.getElementById('mem-title').value || '').trim();
-const date = document.getElementById('mem-date').value || new Date().toISOString().slice(0, 10);
-const time = document.getElementById('mem-time').value || '';
-if (editingMemoryId === 'beginning') {
-coupleStatsConfig.startTitle = title || 'The beginning';
-coupleStatsConfig.startDate = date;
-coupleStatsConfig.startTime = time || '00:00';
-localStorage.setItem('usTogetherStatsV2', JSON.stringify(coupleStatsConfig));
-editingMemoryId = null;
-closeAddModal();
-renderAll();
-showToast('The beginning updated');
-return;
-}
-const isSpecial = currentEntryType === 'special';
-const metIrl = isSpecial ? false : !!document.getElementById('mem-met-irl')?.checked;
-const existing = editingMemoryId ? memories.find(item => item.id === editingMemoryId) : null;
-const img = isSpecial ? '' : (uploadedPhotoData || (existing ? existing.img : '') || https://placehold.co/600x360/18181b/e4e4e7?text=${encodeURIComponent(title || 'Memory')});
-if (!title) {
-showToast('Please enter a title');
-return;
-}
-let lat = pendingCoords ? pendingCoords.lat : (existing ? existing.lat : 24.8949 + (Math.random() - 0.5) * 0.02);
-let lng = pendingCoords ? pendingCoords.lng : (existing ? existing.lng : 91.8687 + (Math.random() - 0.5) * 0.02);
-const place = isSpecial ? '' : (existing && existing.place ? existing.place : ${lat.toFixed(4)}, ${lng.toFixed(4)});
-if (editingMemoryId) {
-memories = memories.map(item => item.id === editingMemoryId ? { ...item, title, date, time, place, img, type: currentEntryType, metIrl, lat: isSpecial ? null : lat, lng: isSpecial ? null : lng } : item);
-if (!isSpecial) detectAndMarkCountry(lat, lng);
-showToast('Entry updated');
-} else {
-memories.unshift({
-id: 'm' + Date.now(),
-title,
-date,
-time,
-place,
-img,
-type: currentEntryType,
-metIrl,
-lat: isSpecial ? null : lat,
-lng: isSpecial ? null : lng
-});
-if (!isSpecial) detectAndMarkCountry(lat, lng);
-showToast(isSpecial ? 'Special Day saved' : 'Memory saved');
-}
-localStorage.setItem('usTogetherMemoriesV1', JSON.stringify(memories));
-uploadedPhotoData = '';
-editingMemoryId = null;
-pendingCoords = null;
-closeAddModal();
-renderAll();
-}
-​function closeAddModal() {
-const m = document.getElementById('add-memory-modal');
-if (m) {
-m.classList.add('hidden');
-m.classList.remove('flex');
-}
-}
-​function showToast(msg) {
-const el = document.getElementById('toast');
-if (!el) return;
-el.textContent = msg;
-el.classList.remove('hidden');
-clearTimeout(window.__toastTimer);
-window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
-}
-​function getDaysTogether() {
-const start = new Date(${coupleStatsConfig.startDate || '2024-10-01'}T${coupleStatsConfig.startTime || '00:00'}:00);
-const now = new Date();
-const diff = Math.floor((now - start) / 86400000);
-return Math.max(0, diff);
-}
-​function switchTab(tab) {
-const views = ['home', 'map', 'world', 'bd', 'journal', 'calendar'];
-views.forEach(v => {
-const el = document.getElementById(view-${v});
-if (el) el.classList.toggle('hidden', v !== tab);
-});
-document.querySelectorAll('.tab-btn').forEach(btn => {
-const active = btn.getAttribute('data-tab') === tab;
-btn.classList.toggle('text-pink-400', active);
-btn.classList.toggle('text-zinc-500', !active);
-});
-if (tab === 'map') {
-if (!map) initMap();
-setTimeout(() => { if (map) map.invalidateSize(); renderMapPins(); }, 60);
-} else if (tab === 'world') {
-setTimeout(() => { renderWorldMap(); updateCountryBanner(); }, 30);
-} else if (tab === 'bd') {
-renderBdMap();
-} else if (tab === 'journal') {
-renderJournal();
-} else if (tab === 'calendar') {
-renderCalendar();
-} else if (tab === 'home') {
-renderStats();
-}
-}
-​function initMap() {
-const container = document.getElementById('leaflet-map');
-if (!container || map || typeof L === 'undefined') return;
-map = L.map('leaflet-map', {
-center: [20, 10],
-zoom: 2,
-minZoom: 2,
-zoomControl: false,
-doubleClickZoom: true,
-worldCopyJump: true,
-attributionControl: false
-});
-L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
-maxZoom: 20
-}).addTo(map);
-markersLayer = L.layerGroup().addTo(map);
-map.on('zoomend', () => {
-renderMapPins();
-});
-renderMapPins();
-}
-​function openEditStatsModal() {
-const sd = document.getElementById('cfg-start-date');
-const nm = document.getElementById('cfg-next-meet');
-const n1 = document.getElementById('cfg-name-1');
-const n2 = document.getElementById('cfg-name-2');
-const b1 = document.getElementById('cfg-bday-1');
-const b2 = document.getElementById('cfg-bday-2');
-const tm = document.getElementById('cfg-times-met');
-if (sd) sd.value = coupleStatsConfig.startDate || '2024-10-01';
-if (nm) nm.value = coupleStatsConfig.nextMeet || '';
-if (n1) n1.value = coupleStatsConfig.name1 || '';
-if (n2) n2.value = coupleStatsConfig.name2 || '';
-if (b1) b1.value = coupleStatsConfig.birthday1 || '';
-if (b2) b2.value = coupleStatsConfig.birthday2 || '';
-if (tm) tm.value = coupleStatsConfig.timesMet ?? memories.filter(m => m.type !== 'special').length;
-const m = document.getElementById('edit-stats-modal');
-if (m) {
-m.classList.remove('hidden');
-m.classList.add('flex');
-}
-}
-​function closeEditStatsModal() {
-const m = document.getElementById('edit-stats-modal');
-if (m) {
-m.classList.add('hidden');
-m.classList.remove('flex');
-}
-}
-​function saveCoupleStatsConfig() {
-const rawTimesMet = document.getElementById('cfg-times-met')?.value;
-coupleStatsConfig = {
-...coupleStatsConfig,
-startDate: document.getElementById('cfg-start-date')?.value || '2024-10-01',
-nextMeet: document.getElementById('cfg-next-meet')?.value || '',
-name1: (document.getElementById('cfg-name-1')?.value || '').trim(),
-name2: (document.getElementById('cfg-name-2')?.value || '').trim(),
-birthday1: document.getElementById('cfg-bday-1')?.value || '',
-birthday2: document.getElementById('cfg-bday-2')?.value || '',
-timesMet: rawTimesMet === '' || rawTimesMet == null ? memories.filter(m => m.type !== 'special').length : Math.max(0, parseInt(rawTimesMet, 10) || 0)
-};
-localStorage.setItem('usTogetherStatsV2', JSON.stringify(coupleStatsConfig));
-closeEditStatsModal();
-renderAll();
-showToast('Couple stats updated');
-}
-​function getNextOccurrence(dateStr) {
-if (!dateStr) return null;
-const parts = dateStr.split('-').map(Number);
-if (parts.length !== 3) return null;
-const [, m, d] = parts;
-const today = new Date();
-today.setHours(0, 0, 0, 0);
-let next = new Date(today.getFullYear(), m - 1, d);
-if (next < today) next = new Date(today.getFullYear() + 1, m - 1, d);
-const daysLeft = Math.round((next - today) / 86400000);
-return { next, daysLeft, label: next.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) };
-}
-​function renderUpcomingCard() {
-const box = document.getElementById('home-upcoming-card');
-if (!box) return;
-const events = [];
-const startOcc = getNextOccurrence(coupleStatsConfig.startDate || '2024-10-01');
-if (startOcc) {
-events.push({ title: 'Our Anniversary', icon: '💕', dateLabel: startOcc.label, daysLeft: startOcc.daysLeft });
-}
-if (coupleStatsConfig.birthday1) {
-const b1 = getNextOccurrence(coupleStatsConfig.birthday1);
-const label1 = coupleStatsConfig.name1 ? ${coupleStatsConfig.name1}'s Birthday : 'My Birthday';
-if (b1) events.push({ title: label1, icon: '🎂', dateLabel: b1.label, daysLeft: b1.daysLeft });
-}
-if (coupleStatsConfig.birthday2) {
-const b2 = getNextOccurrence(coupleStatsConfig.birthday2);
-const label2 = coupleStatsConfig.name2 ? ${coupleStatsConfig.name2}'s Birthday : "Partner's Birthday";
-if (b2) events.push({ title: label2, icon: '🎉', dateLabel: b2.label, daysLeft: b2.daysLeft });
-}
-memories.forEach(item => {
-const occ = getNextOccurrence(item.date);
-if (!occ) return;
-events.push({
-title: item.type === 'special' ? item.title : ${item.title} anniversary,
-icon: item.type === 'special' ? '✨' : '📷',
-dateLabel: occ.label,
-daysLeft: occ.daysLeft
-});
-});
-events.sort((a, b) => a.daysLeft - b.daysLeft);
-const top = events.slice(0, 3);
-box.innerHTML = <div class="flex items-center justify-between"> <p class="text-xs font-bold text-pink-200/90 uppercase tracking-wide">Next Upcoming</p> <button type="button" onclick="switchTab('journal')" class="text-[11px] font-semibold text-pink-400">View all</button> </div> <div class="space-y-2"> ${top.map(ev =>
-<div class="flex items-center justify-between rounded-2xl bg-zinc-900/90 border border-pink-400/10 px-3 py-2.5">
-<div class="flex items-center gap-2.5 min-w-0">
-<span class="text-lg">{ev.icon}</span>
-<div class="min-w-0">
-<p class="text-xs font-bold text-white truncate">{ev.title}</p>
-<p class="text-[10px] text-zinc-400">{ev.dateLabel}</p>
-</div>
-</div>
-<span class="px-2.5 py-1 rounded-full bg-pink-500/20 text-pink-300 text-[10px] font-bold shrink-0">{ev.daysLeft === 0 ? 'Today!' : in ${ev.daysLeft}d}</span>
-</div>
-).join('')} </div> ;
-}
-​function updateLiveTogetherTimer() {
-const timerEl = document.getElementById('live-together-timer');
-const subEl = document.getElementById('live-together-sub');
-if (!timerEl) return;
-const startStr = coupleStatsConfig.startDate || '2024-10-01';
-const startTime = coupleStatsConfig.startTime || '00:00';
-const start = new Date(${startStr}T${startTime}:00);
-const now = new Date();
-if (now < start) {
-timerEl.textContent = '0y 0m 0d 0h 0m 0s';
-return;
-}
-let years = now.getFullYear() - start.getFullYear();
-let months = now.getMonth() - start.getMonth();
-let days = now.getDate() - start.getDate();
-let hours = now.getHours() - start.getHours();
-let mins = now.getMinutes() - start.getMinutes();
-let secs = now.getSeconds() - start.getSeconds();
-if (secs < 0) { secs += 60; mins--; }
-if (mins < 0) { mins += 60; hours--; }
-if (hours < 0) { hours += 24; days--; }
-if (days < 0) {
-months--;
-const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
-days += prevMonthDays;
-}
-if (months < 0) {
-years--;
-months += 12;
-}
-timerEl.textContent = ${years}y ${months}m ${days}d ${String(hours).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s;
-if (subEl) subEl.textContent = Since ${start.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}${startTime !== '00:00' ? ' • ' + formatTime12h(startTime) : ''};
-}
-​function renderStats() {
-const daysEl = document.getElementById('stat-days');
-const timesEl = document.getElementById('stat-times-met');
-const countriesEl = document.getElementById('stat-countries');
-const worldPctEl = document.getElementById('stat-world-pct');
-const memEl = document.getElementById('stat-memories');
-const specEl = document.getElementById('stat-special-days');
-const bdPctEl = document.getElementById('stat-bd-pct');
-​const memList = memories.filter(m => m.type !== 'special');
-const memCount = memList.length;
-const timesMetCount = Math.max(0, Number(coupleStatsConfig.timesMet ?? memCount));
-const totalDays = getDaysTogether();
-const specialCount = memories.filter(m => m.type === 'special').length + 1;
-const countriesCount = Math.max(0, Number(visitedCountries.length || coupleStatsConfig.countriesVisited || 0));
-const worldPct = Math.round((countriesCount / 195) * 100);
-visitedDivisions = getAutoVisitedDivisions();
-const bdPct = Math.round((visitedDivisions.length / BD_DIVISIONS.length) * 100);
-​if (daysEl) daysEl.textContent = totalDays;
-if (timesEl) timesEl.textContent = timesMetCount;
-if (countriesEl) countriesEl.textContent = countriesCount;
-if (worldPctEl) worldPctEl.textContent = ${worldPct}%;
-if (memEl) memEl.textContent = memCount;
-if (specEl) specEl.textContent = specialCount;
-if (bdPctEl) bdPctEl.textContent = ${bdPct}%;
-​const avgGapEl = document.getElementById('stat-avg-gap');
-if (avgGapEl) avgGapEl.textContent = timesMetCount > 0 ? ${Math.round(totalDays / timesMetCount)}d : '--';
-​const uniqueIrlDateStrings = Array.from(new Set(
-memList
-.filter(m => !!m.metIrl && m.date)
-.map(m => m.date)
-)).sort();
-const irlDates = uniqueIrlDateStrings.map(d => new Date(${d}T00:00:00));
-​const irlCountEl = document.getElementById('stat-irl-count');
-if (irlCountEl) irlCountEl.textContent = String(irlDates.length);
-​const irlAvgEl = document.getElementById('stat-irl-avg');
-const irlSubEl = document.getElementById('stat-irl-avg-sub');
-const irlBtnEl = document.getElementById('irl-mode-toggle');
-if (irlBtnEl) irlBtnEl.textContent = irlIncludeToday ? 'Without today' : 'Incl. today';
-​const today = new Date();
-today.setHours(0, 0, 0, 0);
-const pastGaps = [];
-for (let i = 1; i < irlDates.length; i++) {
-pastGaps.push(Math.max(0, Math.round((irlDates[i] - irlDates[i - 1]) / 86400000)));
-}
-const gapsWithToday = [...pastGaps];
-if (irlDates.length >= 1) {
-gapsWithToday.push(Math.max(0, Math.round((today - irlDates[irlDates.length - 1]) / 86400000)));
-}
-​if (irlAvgEl && irlSubEl) {
-if (irlIncludeToday) {
-if (gapsWithToday.length >= 1) {
-const avg = gapsWithToday.reduce((s, g) => s + g, 0) / gapsWithToday.length;
-irlAvgEl.textContent = ${avg.toFixed(1)} days;
-irlSubEl.textContent = Including today's date (${gapsWithToday.length} gap${gapsWithToday.length === 1 ? '' : 's'});
-} else {
-irlAvgEl.textContent = '--';
-irlSubEl.textContent = 'Tag a memory as "Met IRL" first';
-}
-} else {
-if (pastGaps.length >= 1) {
-const avg = pastGaps.reduce((s, g) => s + g, 0) / pastGaps.length;
-irlAvgEl.textContent = ${avg.toFixed(1)} days;
-irlSubEl.textContent = Past IRL meets only (${pastGaps.length} gap${pastGaps.length === 1 ? '' : 's'});
-} else {
-irlAvgEl.textContent = '--';
-irlSubEl.textContent = 'Need at least 2 IRL meets for past avg';
-}
-}
-}
-​const longestEl = document.getElementById('stat-longest-gap');
-const longestSubEl = document.getElementById('stat-longest-gap-sub');
-const longestSource = irlIncludeToday ? gapsWithToday : pastGaps;
-if (longestEl) {
-longestEl.textContent = longestSource.length > 0 ? ${Math.max(...longestSource)}d : '--';
-}
-if (longestSubEl) {
-longestSubEl.innerHTML = irlIncludeToday ? 'Longest Gap
-<span class="text-[10px] text-rose-200/70 font-normal">(incl. today)</span>' : 'Longest Gap
-<span class="text-[10px] text-rose-200/70 font-normal">(past only)</span>';
-}
-​const shortestEl = document.getElementById('stat-shortest-gap');
-if (shortestEl) {
-shortestEl.textContent = pastGaps.length > 0 ? ${Math.min(...pastGaps)}d : '--';
-}
-​const sinceLastEl = document.getElementById('stat-since-last');
-if (sinceLastEl) {
-if (irlDates.length > 0) {
-const lastDt = irlDates[irlDates.length - 1];
-const diff = Math.max(0, Math.floor((new Date() - lastDt) / 86400000));
-sinceLastEl.textContent = ${diff}d;
-} else {
-sinceLastEl.textContent = '--';
-}
-}
-​const yearMemEl = document.getElementById('stat-year-memories');
-if (yearMemEl) {
-const yr = String(new Date().getFullYear());
-yearMemEl.textContent = String(memList.filter(m => (m.date || '').startsWith(yr)).length);
-}
-​const nextMeetEl = document.getElementById('stat-next-meet');
-const nextMeetSubEl = document.getElementById('stat-next-meet-sub');
-if (nextMeetEl) {
-if (coupleStatsConfig.nextMeet) {
-const target = new Date(${coupleStatsConfig.nextMeet}T00:00:00);
-const days = Math.round((target - today) / 86400000);
-if (days > 0) {
-nextMeetEl.textContent = in ${days}d;
-nextMeetEl.className = 'text-2xl font-extrabold text-pink-300 leading-none';
-} else if (days === 0) {
-nextMeetEl.textContent = 'Today!';
-nextMeetEl.className = 'text-xl font-extrabold text-pink-300 leading-none';
-} else {
-nextMeetEl.textContent = 'Not decided yet';
-nextMeetEl.className = 'text-base font-extrabold text-pink-300 leading-tight';
-}
-if (nextMeetSubEl) nextMeetSubEl.textContent = Next Meet • ${target.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })};
-} else {
-nextMeetEl.textContent = 'Not decided yet';
-nextMeetEl.className = 'text-base font-extrabold text-pink-300 leading-tight';
-if (nextMeetSubEl) nextMeetSubEl.textContent = 'Next Meet';
-}
-}
-​const msTitleEl = document.getElementById('stat-milestone-title');
-const msDaysEl = document.getElementById('stat-milestone-days');
-const milestones = [100, 200, 300, 500, 750, 1000, 1500, 2000, 2500, 3000];
-const nextMs = milestones.find(m => m > totalDays) || (Math.ceil((totalDays + 1) / 500) * 500);
-if (msTitleEl) msTitleEl.textContent = ${nextMs.toLocaleString()} Days Together;
-if (msDaysEl) msDaysEl.textContent = in ${nextMs - totalDays}d;
-​const wcPct = document.getElementById('world-card-pct');
-const wcCount = document.getElementById('world-card-countries');
-if (wcPct) wcPct.textContent = worldPct;
-if (wcCount) wcCount.textContent = countriesCount;
-updateLiveTogetherTimer();
-renderUpcomingCard();
-}
-​function deleteMemory() {
-if (!editingMemoryId) return;
-memories = memories.filter(item => item.id !== editingMemoryId);
-localStorage.setItem('usTogetherMemoriesV1', JSON.stringify(memories));
-editingMemoryId = null;
-closeAddModal();
-renderAll();
-showToast('Entry deleted');
-}
-​function togglePlanMode() {
-planMode = !planMode;
-const btn = document.getElementById('plan-mode-btn');
-if (btn) {
-if (planMode) {
-btn.classList.add('bg-purple-600', 'text-white', 'border-purple-400');
-btn.classList.remove('bg-zinc-900/90', 'text-purple-300', 'border-zinc-700/70');
-btn.innerHTML = '<i class="fa-solid fa-check"></i> Done';
-showToast('Plan mode on — tap countries to preview');
-} else {
-plannedCountries = [];
-btn.classList.remove('bg-purple-600', 'text-white', 'border-purple-400');
-btn.classList.add('bg-zinc-900/90', 'text-purple-300', 'border-zinc-700/70');
-btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Plan';
-worldRendered = false;
-renderWorldMap();
-showToast('Plan preview cleared');
-}
-}
-}
-​function getCountryFill(id) {
-if (!id) return '#ece7ff';
-if (plannedCountries.includes(id)) return '#c084fc';
-if (visitedCountries.includes(id)) return '#a855f7';
-if (selectedCountryId && selectedCountryId === id) return '#f472b6';
-return '#ece7ff';
-}
-​function refreshCountryFills() {
-document.querySelectorAll('#world-map-group path[data-cid]').forEach(p => {
-p.setAttribute('fill', getCountryFill(p.getAttribute('data-cid')));
-});
-}
-​function toggleCountry(id, name, el) {
-if (!id) return;
-if (!planMode) {
-selectedCountryId = selectedCountryId === id ? '' : id;
-selectedCountryName = selectedCountryId ? (name || 'Unknown country') : '';
-refreshCountryFills();
-updateCountryBanner();
-return;
-}
-if (plannedCountries.includes(id)) {
-plannedCountries = plannedCountries.filter(c => c !== id);
-} else {
-plannedCountries.push(id);
-}
-if (el) el.setAttribute('fill', getCountryFill(id));
-}
-​function applyWorldTransform() {
-const g = document.getElementById('world-map-group');
-if (!g) return;
-g.style.transformOrigin = '0 0';
-g.style.transform = translate(${worldZoomState.x.toFixed(2)}px, ${worldZoomState.y.toFixed(2)}px) scale(${worldZoomState.scale.toFixed(4)});
-}
-​function clientToBoxPoint(svg, clientX, clientY) {
-const rect = svg.getBoundingClientRect();
-return { x: clientX - rect.left, y: clientY - rect.top };
-}
-​function zoomWorldAt(svg, clientX, clientY, nextScale) {
-const p = clientToBoxPoint(svg, clientX, clientY);
-const clamped = Math.max(1, Math.min(12, nextScale));
-const ratio = clamped / worldZoomState.scale;
-worldZoomState.x = p.x - (p.x - worldZoomState.x) * ratio;
-worldZoomState.y = p.y - (p.y - worldZoomState.y) * ratio;
-worldZoomState.scale = clamped;
-if (clamped === 1) {
-worldZoomState.x = 0;
-worldZoomState.y = 0;
-}
-applyWorldTransform();
-}
-​function attachWorldPanHandlers(svg) {
-let dragging = false;
-let startPt = { x: 0, y: 0 };
-let origX = 0, origY = 0;
-let pinchStartDist = 0, pinchStartScale = 1;
-​svg.addEventListener('pointerdown', (e) => {
-if (e.pointerType === 'touch') return;
-dragging = true;
-startPt = clientToBoxPoint(svg, e.clientX, e.clientY);
-origX = worldZoomState.x;
-origY = worldZoomState.y;
-});
-window.addEventListener('pointermove', (e) => {
-if (!dragging || worldZoomState.scale <= 1) return;
-const cur = clientToBoxPoint(svg, e.clientX, e.clientY);
-worldZoomState.x = origX + (cur.x - startPt.x);
-worldZoomState.y = origY + (cur.y - startPt.y);
-applyWorldTransform();
-});
-window.addEventListener('pointerup', () => { dragging = false; });
-​svg.addEventListener('wheel', (e) => {
-e.preventDefault();
-const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
-zoomWorldAt(svg, e.clientX, e.clientY, worldZoomState.scale * factor);
-}, { passive: false });
-​svg.addEventListener('touchstart', (e) => {
-if (e.touches.length === 2) {
-const dx = e.touches[0].clientX - e.touches[1].clientX;
-const dy = e.touches[0].clientY - e.touches[1].clientY;
-pinchStartDist = Math.hypot(dx, dy);
-pinchStartScale = worldZoomState.scale;
-origX = worldZoomState.x;
-origY = worldZoomState.y;
-} else if (e.touches.length === 1) {
-dragging = true;
-startPt = clientToBoxPoint(svg, e.touches[0].clientX, e.touches[0].clientY);
-origX = worldZoomState.x;
-origY = worldZoomState.y;
-}
-}, { passive: true });
-​svg.addEventListener('touchmove', (e) => {
-if (e.touches.length === 2 && pinchStartDist > 0) {
-e.preventDefault();
-const dx = e.touches[0].clientX - e.touches[1].clientX;
-const dy = e.touches[0].clientY - e.touches[1].clientY;
-const dist = Math.hypot(dx, dy);
-const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
-const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
-const p = clientToBoxPoint(svg, midX, midY);
-const nextScale = Math.max(1, Math.min(12, pinchStartScale * (dist / pinchStartDist)));
-const ratio = nextScale / pinchStartScale;
-worldZoomState.x = p.x - (p.x - origX) * ratio;
-worldZoomState.y = p.y - (p.y - origY) * ratio;
-worldZoomState.scale = nextScale;
-if (nextScale === 1) {
-worldZoomState.x = 0;
-worldZoomState.y = 0;
-}
-applyWorldTransform();
-} else if (e.touches.length === 1 && dragging && worldZoomState.scale > 1) {
-e.preventDefault();
-const cur = clientToBoxPoint(svg, e.touches[0].clientX, e.touches[0].clientY);
-worldZoomState.x = origX + (cur.x - startPt.x);
-worldZoomState.y = origY + (cur.y - startPt.y);
-applyWorldTransform();
-}
-}, { passive: false });
-​svg.addEventListener('touchend', () => {
-dragging = false;
-pinchStartDist = 0;
-});
-}
-​function renderBdMap() {
-visitedDivisions = getAutoVisitedDivisions();
-const grid = document.getElementById('bd-divisions-grid');
-if (grid) {
-grid.innerHTML = BD_DIVISIONS.map(div => {
-const active = visitedDivisions.includes(div);
-return <div class="p-4 rounded-2xl border text-left transition ${active ? 'bg-emerald-600/30 border-emerald-400 text-white' : 'bg-zinc-900/80 border-zinc-800 text-zinc-400'}"> <div class="flex items-center justify-between"> <span class="text-sm font-bold">${div}</span> <i class="fa-solid ${active ? 'fa-circle-check text-emerald-400' : 'fa-circle text-zinc-700'} text-sm"></i> </div> <p class="text-[11px] mt-1 ${active ? 'text-emerald-200' : 'text-zinc-500'}">${active ? 'Auto-unlocked by memory' : 'Add a memory here'}</p> </div>;
-}).join('');
-}
-const pct = Math.round((visitedDivisions.length / BD_DIVISIONS.length) * 100);
-const pctEl = document.getElementById('bd-card-pct');
-const cntEl = document.getElementById('bd-card-count');
-const ring = document.getElementById('bd-ring');
-if (pctEl) pctEl.textContent = pct;
-if (cntEl) cntEl.textContent = ${visitedDivisions.length}/${BD_DIVISIONS.length};
-if (ring) ring.setAttribute('stroke-dashoffset', String(Math.round(88 - (88 * pct) / 100)));
-}
-​function renderMapPins() {
-if (!map || !markersLayer || typeof L === 'undefined') return;
-markersLayer.clearLayers();
-const zoom = map.getZoom ? map.getZoom() : 4;
-const pinned = memories.filter(m => typeof m.lat === 'number' && typeof m.lng === 'number');
-​if (zoom <= 6 && pinned.length > 1) {
-const clusters = [];
-const threshold = zoom <= 3 ? 18 : 2.2;
-pinned.forEach(mem => {
-const existing = clusters.find(c => Math.hypot(c.lat - mem.lat, c.lng - mem.lng) < threshold);
-if (existing) {
-existing.items.push(mem);
-existing.lat = existing.items.reduce((s, x) => s + x.lat, 0) / existing.items.length;
-existing.lng = existing.items.reduce((s, x) => s + x.lng, 0) / existing.items.length;
-} else {
-clusters.push({ lat: mem.lat, lng: mem.lng, items: [mem] });
-}
-});
-clusters.forEach(cl => {
-if (cl.items.length === 1) {
-const mem = cl.items[0];
-const safeTitle = String(mem.title || '').replace(/"/g, '"');
-const icon = L.divIcon({
-className: '',
-html: <div class="photo-pin-wrap"><img class="photo-pin-thumb" src="${mem.img}" alt="${safeTitle}" onerror="this.src='https://placehold.co/72x72/1a1020/e4e4e7?text=Pin'"><span class="photo-pin-label">${mem.title}</span></div>,
-iconSize: [148, 42],
-iconAnchor: [18, 21]
-});
-L.marker([mem.lat, mem.lng], { icon })
-.on('click', () => openEditMemoryModal(mem.id))
-.addTo(markersLayer);
-return;
-}
-const fallback = 'https://placehold.co/80x88/1a1020/e4e4e7?text=KM';
-const c1 = cl.items[0]?.img || fallback;
-const c2 = cl.items[1]?.img || c1;
-const c3 = cl.items[2]?.img || c1;
-const icon = L.divIcon({
-className: '',
-html: <div class="photo-cluster-wrap"> <img class="photo-cluster-card c-back-l" src="${c2}" onerror="this.src='${fallback}'"> <img class="photo-cluster-card c-back-r" src="${c3}" onerror="this.src='${fallback}'"> <img class="photo-cluster-card c-front" src="${c1}" onerror="this.src='${fallback}'"> <span class="photo-cluster-badge">${cl.items.length}</span> </div>,
-iconSize: [68, 54],
-iconAnchor: [34, 27]
-});
-L.marker([cl.lat, cl.lng], { icon })
-.on('click', () => map.setView([cl.lat, cl.lng], Math.min(14, zoom + 5)))
-.addTo(markersLayer);
-});
-return;
-}
-​pinned.forEach(mem => {
-const safeTitle = String(mem.title || '').replace(/"/g, '"');
-const icon = L.divIcon({
-className: '',
-html: <div class="photo-pin-wrap"><img class="photo-pin-thumb" src="${mem.img}" alt="${safeTitle}" onerror="this.src='https://placehold.co/72x72/1a1020/e4e4e7?text=Pin'"><span class="photo-pin-label">${mem.title}</span></div>,
-iconSize: [148, 42],
-iconAnchor: [18, 21]
-});
-L.marker([mem.lat, mem.lng], { icon })
-.on('click', () => openEditMemoryModal(mem.id))
-.addTo(markersLayer);
-});
-}
-​function renderWorldMap() {
-const container = document.getElementById('world-svg-container');
-if (!container) return;
-if (worldRendered && container.querySelector('svg')) return;
-container.innerHTML = '<p class="text-xs text-blue-200/80">Loading world map...</p>';
-ensureTopoJsonLoaded((ok) => {
-if (!ok) {
-container.innerHTML = '<div class="text-center space-y-2"><p class="text-xs text-blue-200/80">World map library could not load.</p><button type="button" onclick="worldRendered=false; renderWorldMap();" class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-700 text-xs text-white">Retry</button></div>';
-return;
-}
-fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
-.then(r => {
-if (!r.ok) throw new Error('Network error');
-return r.json();
-})
-.then(world => {
-const countries = topojson.feature(world, world.objects.countries).features;
-worldFeaturesCache = countries;
-const W = 960, H = 500;
-const project = (lon, lat) => [((lon + 180) / 360) * W, ((90 - lat) / 180) * H];
-const ringToPath = (ring) => {
-let d = '';
-for (let i = 0; i < ring.length; i++) {
-const [lon, lat] = ring[i];
-const [x, y] = project(lon, lat);
-if (i === 0 || Math.abs(lon - ring[i - 1][0]) > 180) {
-d += M${x.toFixed(1)},${y.toFixed(1)};
-} else {
-d += L${x.toFixed(1)},${y.toFixed(1)};
-}
-}
-return d;
-};
-const paths = countries.map(f => {
-const id = String(f.id || '');
-const name = String((f.properties && f.properties.name) || 'Unknown').replace(/'/g, "\'");
-const fill = getCountryFill(id);
-let d = '';
-if (f.geometry && f.geometry.type === 'Polygon') {
-d = f.geometry.coordinates.map(ringToPath).join(' ');
-} else if (f.geometry && f.geometry.type === 'MultiPolygon') {
-d = f.geometry.coordinates.map(poly => poly.map(ringToPath).join(' ')).join(' ');
-}
-return <path data-cid="${id}" d="${d}" fill="${fill}" stroke="#1e355e" stroke-width="0.6" class="cursor-pointer transition" onclick="toggleCountry('${id}', '${name}', this)"></path>;
-}).join('');
-container.innerHTML = <svg id="world-svg-el" viewBox="0 0 ${W} ${H}" class="w-full h-full max-h-full"><g id="world-map-group">${paths}</g></svg>;
-const svgEl = document.getElementById('world-svg-el');
-if (svgEl) attachWorldPanHandlers(svgEl);
-applyWorldTransform();
-worldRendered = true;
-updateCountryBanner();
-})
-.catch(() => {
-container.innerHTML = '<div class="text-center space-y-2"><p class="text-xs text-blue-200/80">Could not load world map data.</p><button type="button" onclick="worldRendered=false; renderWorldMap();" class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-700 text-xs text-white">Retry</button></div>';
-});
-});
-}
-​function renderJournal() {
-const list = document.getElementById('journal-list');
-if (!list) return;
-const filtered = [...memories]
-.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-​const cards = filtered.map(mem => {
-const dt = new Date(${mem.date || '2025-01-01'}T00:00:00);
-const mon = dt.toLocaleString('en-US', { month: 'short' });
-const day = String(dt.getDate()).padStart(2, '0');
-const yr = dt.getFullYear();
-const formattedTime = formatTime12h(mem.time);
-const timeBadge = formattedTime ?  • ${formattedTime} : '';
-if (mem.type === 'special') {
-return <div class="flex items-start gap-3"> <div class="w-14 shrink-0 rounded-2xl bg-zinc-900 border border-zinc-800 py-2 text-center"> <p class="text-[10px] font-semibold text-zinc-400 uppercase">${mon}</p> <p class="text-lg font-extrabold text-white leading-tight">${day}</p> <p class="text-[10px] text-zinc-500">${yr}</p> </div> <div class="flex-1 rounded-2xl bg-gradient-to-r from-[#071f26] to-[#141417] border border-cyan-900/40 p-4 flex items-center justify-between gap-2"> <div class="flex items-center gap-3 min-w-0"> <span class="text-xl">✨</span> <div class="min-w-0"> <p class="text-sm font-bold text-white truncate">${mem.title}</p> ${formattedTime ?<p class="text-[10px] text-cyan-300/80">${formattedTime}</p>: ''} </div> </div> <button type="button" onclick="openEditMemoryModal('${mem.id}')" class="px-3 py-1 rounded-full bg-zinc-800 text-xs font-semibold text-zinc-200 hover:text-white shrink-0">Edit</button> </div> </div>;
-}
-return <div class="flex items-start gap-3"> <div class="w-14 shrink-0 rounded-2xl bg-zinc-900 border border-zinc-800 py-2 text-center"> <p class="text-[10px] font-semibold text-zinc-400 uppercase">${mon}</p> <p class="text-lg font-extrabold text-white leading-tight">${day}</p> <p class="text-[10px] text-zinc-500">${yr}</p> </div> <div class="flex-1 rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800"> <img src="${mem.img}" alt="${mem.title}" class="w-full h-44 object-cover" onerror="this.src='https://placehold.co/600x360/18181b/e4e4e7?text=Memory'"> <div class="px-3.5 py-2.5 flex items-center justify-between gap-2"> <div class="min-w-0"> <p class="text-sm font-bold text-white truncate flex items-center gap-1.5">${mem.title} ${mem.metIrl ? '<span class="px-1.5 py-0.5 rounded-full bg-pink-500/20 text-pink-300 text-[9px] font-bold">IRL</span>' : ''}</p> <p class="text-[11px] text-zinc-400 truncate">${mem.place || ''}${timeBadge}</p> </div> <button type="button" onclick="openEditMemoryModal('${mem.id}')" class="px-3 py-1 rounded-full bg-zinc-800 text-xs font-semibold text-zinc-200 hover:text-white shrink-0">Edit</button> </div> </div> </div>;
-}).join('');
-​const startDt = new Date(${coupleStatsConfig.startDate || '2024-10-01'}T00:00:00);
-const sMon = startDt.toLocaleString('en-US', { month: 'short' });
-const sDay = String(startDt.getDate()).padStart(2, '0');
-const sYr = startDt.getFullYear();
-​const beginningCard = <div class="flex items-start gap-3"> <div class="w-14 shrink-0 rounded-2xl bg-zinc-900 border border-zinc-800 py-2 text-center"> <p class="text-[10px] font-semibold text-zinc-400 uppercase">${sMon}</p> <p class="text-lg font-extrabold text-white leading-tight">${sDay}</p> <p class="text-[10px] text-zinc-500">${sYr}</p> </div> <div class="flex-1 rounded-2xl bg-gradient-to-r from-[#2c131d] to-[#1a1418] border border-pink-900/40 p-4 flex items-center justify-between gap-2"> <div class="flex items-center gap-3 min-w-0"> <span class="text-2xl">💕</span> <div class="min-w-0"> <p class="text-sm font-bold text-white truncate">${coupleStatsConfig.startTitle || 'The beginning'}</p> <p class="text-[10px] text-pink-300/80">${getDaysTogether()} days ago${coupleStatsConfig.startTime && coupleStatsConfig.startTime !== '00:00' ? ' • ' + formatTime12h(coupleStatsConfig.startTime) : ''}</p> </div> </div> <button type="button" onclick="openEditBeginningModal()" class="px-3 py-1 rounded-full bg-pink-500/20 border border-pink-500/40 text-xs font-semibold text-pink-200 hover:text-white shrink-0">Edit</button> </div> </div>;
-​list.innerHTML = (cards || '<p class="text-xs text-zinc-500 text-center py-4">No entries yet.</p>') + beginningCard;
-}
-​function jumpToTodayCalendar() {
-calendarCursor = new Date();
-selectedCalendarDate = calendarCursor.toISOString().slice(0, 10);
-calendarViewMode = 'month';
-renderCalendar();
-}
-​function cycleCalendarMode() {
-calendarViewMode = calendarViewMode === 'years' ? 'year' : (calendarViewMode === 'year' ? 'month' : 'years');
-selectedCalendarDate = '';
-renderCalendar();
-}
-​function selectCalendarDate(dateStr) {
-selectedCalendarDate = dateStr;
-renderCalendar();
-}
-​function renderCalendarMemoryList(label, list, includeBeginning) {
-let out = '';
-if (includeBeginning) {
-const startDate = coupleStatsConfig.startDate || '2024-10-01';
-out += <div class="rounded-2xl bg-gradient-to-r from-[#2c131d] to-[#1a1418] border border-pink-900/40 p-3 flex items-center justify-between"> <div class="flex items-center gap-3"> <span class="text-xl">💕</span> <div> <p class="text-sm font-bold text-white">${coupleStatsConfig.startTitle || 'The beginning'}</p> <p class="text-[11px] text-pink-300/80">${startDate}${coupleStatsConfig.startTime && coupleStatsConfig.startTime !== '00:00' ? ' • ' + formatTime12h(coupleStatsConfig.startTime) : ''}</p> </div> </div> <button type="button" onclick="openEditBeginningModal()" class="px-3 py-1 rounded-full bg-pink-500/20 text-xs font-bold text-pink-300 shrink-0">Edit</button> </div>;
-}
-out += list.map(mem => <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-3 flex items-center gap-3"> <img src="${mem.img}" alt="${mem.title}" class="w-12 h-12 rounded-xl object-cover shrink-0" onerror="this.src='https://placehold.co/80x80/18181b/e4e4e7?text=Mem'"> <div class="flex-1 min-w-0"> <p class="text-sm font-bold text-white truncate">${mem.type === 'special' ? '✨ ' : ''}${mem.title}</p> <p class="text-[11px] text-zinc-400 truncate">${mem.date}${mem.time ? ' • ' + formatTime12h(mem.time) : ''}</p> </div> <button type="button" onclick="openEditMemoryModal('${mem.id}')" class="px-3 py-1 rounded-full bg-zinc-800 text-xs font-semibold text-zinc-200 shrink-0">Edit</button> </div>).join('');
-return out
-? <p class="text-[11px] font-bold uppercase tracking-wide text-zinc-400 px-1 pt-1">${label}</p> + out
-: <p class="text-xs text-zinc-500 text-center py-2">No memories in ${label}</p>;
-}
-​function renderCalendar() {
-const titleEl = document.getElementById('cal-header-title');
-const subEl = document.getElementById('cal-header-sub');
-const modeBtn = document.getElementById('cal-view-mode-text');
-const content = document.getElementById('calendar-content');
-const dayBox = document.getElementById('calendar-day-memories');
-if (!content || !dayBox) return;
-​const currentYear = calendarCursor.getFullYear();
-const currentMonth = calendarCursor.getMonth();
-const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const startDate = coupleStatsConfig.startDate || '2024-10-01';
-​if (calendarViewMode === 'years') {
-if (titleEl) titleEl.textContent = 'Years';
-if (subEl) subEl.textContent = 'Tap a year to view all 12 months';
-if (modeBtn) modeBtn.textContent = 'Year';
-const maxYr = Math.max(2027, new Date().getFullYear());
-let html = '<div class="grid grid-cols-2 gap-3">';
-for (let y = 2024; y <= maxYr; y++) {
-const isStartYr = startDate.startsWith(String(y));
-const count = memories.filter(m => (m.date || '').startsWith(String(y))).length + (isStartYr ? 1 : 0);
-html += <button type="button" onclick="calendarCursor.setFullYear(${y}); selectedCalendarDate=''; calendarViewMode='year'; renderCalendar();" class="p-5 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 text-left"> <p class="text-xl font-extrabold text-white">${y}</p> <p class="text-xs text-zinc-400 mt-1">${count} event${count === 1 ? '' : 's'}</p> </button>;
-}
-html += '</div>';
-content.innerHTML = html;
-dayBox.innerHTML = '';
-return;
-}
-​if (calendarViewMode === 'year') {
-if (titleEl) titleEl.textContent = String(currentYear);
-if (subEl) subEl.textContent = 'Tap a month to see dates';
-if (modeBtn) modeBtn.textContent = 'Month';
-let html = '<div class="grid grid-cols-3 gap-2.5">';
-const startPrefix = startDate.slice(0, 7);
-for (let m = 0; m < 12; m++) {
-const prefix = ${currentYear}-${String(m + 1).padStart(2, '0')};
-const count = memories.filter(item => (item.date || '').startsWith(prefix)).length + (prefix === startPrefix ? 1 : 0);
-html += <button type="button" onclick="calendarCursor.setMonth(${m}); selectedCalendarDate=''; calendarViewMode='month'; renderCalendar();" class="p-3 rounded-2xl bg-zinc-900 border ${count > 0 ? 'border-pink-500/50' : 'border-zinc-800'} text-center"> <p class="text-sm font-bold text-white">${months[m]}</p> <p class="text-[10px] ${count > 0 ? 'text-pink-400' : 'text-zinc-500'} mt-0.5">${count} pin${count === 1 ? '' : 's'}</p> </button>;
-}
-html += '</div>';
-content.innerHTML = html;
-const yrPrefix = String(currentYear);
-const yrMems = memories.filter(m => (m.date || '').startsWith(yrPrefix)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-dayBox.innerHTML = renderCalendarMemoryList(All in ${currentYear}, yrMems, startDate.startsWith(yrPrefix));
-return;
-}
-​const fullMonthName = calendarCursor.toLocaleString('en-US', { month: 'long', year: 'numeric' });
-if (titleEl) titleEl.textContent = fullMonthName;
-if (subEl) subEl.textContent = 'Tap a date to view or add memories';
-if (modeBtn) modeBtn.textContent = 'Years';
-​const firstDay = new Date(currentYear, currentMonth, 1).getDay();
-const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-let html = <div class="grid grid-cols-7 gap-1 text-center text-[10px] text-zinc-500 font-semibold mb-2"> <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span> </div><div class="grid grid-cols-7 gap-1.5">;
-​for (let i = 0; i < firstDay; i++) html += '<div></div>';
-for (let d = 1; d <= daysInMonth; d++) {
-const ds = ${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')};
-const isBeginning = ds === startDate;
-const hasMem = memories.some(m => m.date === ds) || isBeginning;
-const isSel = selectedCalendarDate === ds;
-html += <button type="button" onclick="selectCalendarDate('${ds}')" class="aspect-square rounded-xl flex flex-col items-center justify-center text-xs font-bold border ${isSel ? 'bg-pink-500 border-pink-400 text-white' : (hasMem ? 'bg-pink-500/20 border-pink-500/40 text-pink-200' : 'bg-zinc-900 border-zinc-800 text-zinc-300')}"> <span>${d}</span> ${hasMem ?<span class="w-1 h-1 rounded-full ${isSel ? 'bg-white' : 'bg-pink-400'} mt-0.5"></span>: ''} </button>;
-}
-html += '</div>';
-content.innerHTML = html;
-​if (selectedCalendarDate) {
-const isBeginningDay = selectedCalendarDate === startDate;
-const dayMems = memories.filter(m => m.date === selectedCalendarDate);
-if (dayMems.length === 0 && !isBeginningDay) {
-dayBox.innerHTML = <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 flex items-center justify-between"> <div> <p class="text-xs font-bold text-white">${selectedCalendarDate}</p> <p class="text-[11px] text-zinc-400">No memories on this day</p> </div> <button type="button" onclick="openAddModal(false)" class="px-3.5 py-1.5 rounded-full bg-pink-500 text-white text-xs font-bold">+ Add</button> </div>;
-} else {
-dayBox.innerHTML = renderCalendarMemoryList(selectedCalendarDate, dayMems, isBeginningDay);
-}
-} else {
-const moPrefix = ${currentYear}-${String(currentMonth + 1).padStart(2, '0')};
-const moMems = memories.filter(m => (m.date || '').startsWith(moPrefix)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-dayBox.innerHTML = renderCalendarMemoryList(All in ${fullMonthName}, moMems, startDate.startsWith(moPrefix));
-}
-}
-​function renderAll() {
-renderStats();
-renderBdMap();
-renderJournal();
-renderMapPins();
-renderCalendar();
-}
-​window.addEventListener('DOMContentLoaded', () => {
-renderAll();
-setInterval(updateLiveTogetherTimer, 1000);
-});
-</script>
+            <button type="button" onclick="openAddModal(false)" class="pointer-events-auto w-11 h-11 rounded-full bg-zinc-900/90 border border-zinc-700/70 text-white flex items-center justify-center shadow-lg">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+        </div>
+        <div id="leaflet-map"></div>
+        <div id="map-picker-overlay" class="hidden pointer-events-none absolute inset-0 z-[520] flex items-center justify-center">
+            <div class="-translate-y-5 flex flex-col items-center">
+                <i class="fa-solid fa-location-dot text-4xl text-pink-500 drop-shadow-[0_4px_12px_rgba(236,72,153,0.85)]"></i>
+                <div class="w-2.5 h-1 rounded-full bg-black/60 blur-[1px]"></div>
+            </div>
+        </div>
+        <div id="map-picker-bar" class="hidden absolute bottom-6 inset-x-4 z-[530] flex items-center gap-2">
+            <button type="button" onclick="cancelMapPicker()" class="px-4 py-3 rounded-2xl bg-zinc-900/95 border border-zinc-700 text-zinc-200 text-xs font-bold shadow-xl">Cancel</button>
+            <button type="button" onclick="confirmMapPicker()" class="flex-1 py-3 rounded-2xl bg-pink-500 hover:bg-pink-400 text-white text-sm font-bold shadow-xl">Confirm this spot</button>
+        </div>
+    </section>
+
+    <!-- WORLD MAP VIEW (FULL-SCREEN) -->
+    <section id="view-world" class="hidden fixed inset-0 bottom-16 z-20 bg-[#1e355e] flex flex-col">
+        <div class="absolute top-4 inset-x-4 z-[500] flex items-center justify-between pointer-events-none">
+            <button type="button" onclick="switchTab('home')" class="pointer-events-auto w-11 h-11 rounded-full bg-zinc-900/90 border border-zinc-700/70 text-white flex items-center justify-center shadow-lg">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <div class="pointer-events-auto flex items-center p-1 rounded-full bg-zinc-900/90 border border-zinc-700/70 shadow-lg">
+                <button type="button" onclick="switchTab('map')" class="px-5 py-2 rounded-full text-zinc-400 text-sm">
+                    <i class="fa-regular fa-image"></i>
+                </button>
+                <button type="button" onclick="switchTab('world')" class="px-5 py-2 rounded-full bg-zinc-700/80 text-white text-sm">
+                    <i class="fa-solid fa-globe"></i>
+                </button>
+            </div>
+            <div class="pointer-events-auto flex items-center gap-2">
+                <button id="plan-mode-btn" type="button" onclick="togglePlanMode()" class="px-4 h-11 rounded-full bg-zinc-900/90 border border-zinc-700/70 text-xs font-bold text-purple-300 flex items-center gap-1.5 shadow-lg">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Plan
+                </button>
+                <button type="button" onclick="openEditStatsModal()" class="w-11 h-11 rounded-full bg-zinc-900/90 border border-zinc-700/70 text-white flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Persistent Selected Country Banner -->
+        <div id="world-country-banner" class="hidden absolute top-20 left-1/2 -translate-x-1/2 z-[510] px-4 py-2 rounded-full bg-[#18181b]/95 border border-pink-400/45 shadow-xl flex items-center gap-2.5 max-w-[90%]">
+            <span id="world-country-flag" class="flex items-center shrink-0"></span>
+            <span id="world-country-name" class="text-xs font-extrabold text-white truncate"></span>
+            <button type="button" onclick="clearSelectedCountry()" class="text-zinc-400 hover:text-white text-xs ml-1">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div id="world-svg-container" class="flex-1 flex items-center justify-center px-2 pt-16 pb-2 overflow-hidden min-h-[260px] touch-none"></div>
+        <!-- Bottom World Stats Card -->
+        <div class="mx-4 mb-4 rounded-3xl bg-[#18181b]/95 border border-zinc-800 p-4 shadow-2xl">
+            <div class="flex items-center justify-around">
+                <div class="text-center">
+                    <p class="text-3xl font-extrabold text-purple-400"><span id="world-card-pct">1</span><span class="text-base">%</span></p>
+                    <p class="text-xs font-semibold text-zinc-300">World</p>
+                </div>
+                <div class="text-center">
+                    <p id="world-card-countries" class="text-3xl font-extrabold text-purple-400">1</p>
+                    <p class="text-xs font-semibold text-zinc-300">Countries</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANGLADESH EXPLORED VIEW -->
+    <section id="view-bd" class="hidden max-w-md mx-auto px-4 pt-6 pb-8 space-y-4">
+        <div class="flex items-center justify-between">
+            <button type="button" onclick="switchTab('home')" class="w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 flex items-center justify-center">
+                <i class="fa-solid fa-chevron-left text-sm"></i>
+            </button>
+            <h1 class="text-lg font-extrabold text-white">Bangladesh Explored</h1>
+            <div class="w-9"></div>
+        </div>
+        <div class="rounded-3xl bg-[#141417] border border-zinc-800 p-4 flex items-center justify-between">
+            <div>
+                <p class="text-3xl font-extrabold text-emerald-400"><span id="bd-card-pct">13</span><span class="text-base">%</span></p>
+                <p class="text-xs text-zinc-400 mt-0.5"><span id="bd-card-count">1/8</span> Divisions Visited</p>
+            </div>
+            <svg class="w-10 h-10 -rotate-90" viewBox="0 0 36 36">
+                <circle cx="18" cy="18" r="14" fill="none" stroke="#27272a" stroke-width="4"></circle>
+                <circle id="bd-ring" cx="18" cy="18" r="14" fill="none" stroke="#34d399" stroke-width="4" stroke-dasharray="88" stroke-dashoffset="77" stroke-linecap="round"></circle>
+            </svg>
+        </div>
+        <div id="bd-divisions-grid" class="grid grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- JOURNAL VIEW -->
+    <section id="view-journal" class="hidden max-w-md mx-auto px-4 pt-6 pb-8 space-y-4">
+        <div class="flex items-center justify-between">
+            <button type="button" onclick="switchTab('map')" class="w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 flex items-center justify-center">
+                <i class="fa-regular fa-map text-sm"></i>
+            </button>
+            <h1 class="text-lg font-extrabold text-white">Our Journal</h1>
+            <button type="button" onclick="openAddModal(false)" class="w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-200 flex items-center justify-center">
+                <i class="fa-solid fa-plus text-sm"></i>
+            </button>
+        </div>
+        <div id="journal-list" class="space-y-4"></div>
+    </section>
+
+    <!-- CALENDAR VIEW -->
+    <section id="view-calendar" class="hidden max-w-md mx-auto px-4 pt-6 pb-8 space-y-4">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 id="cal-header-title" class="text-xl font-extrabold text-white">Years</h1>
+                <p id="cal-header-sub" class="text-xs text-zinc-400">Tap a year to view all 12 months</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="jumpToTodayCalendar()" class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-200">Today</button>
+                <button type="button" onclick="cycleCalendarMode()" class="px-3 py-1.5 rounded-full bg-pink-500/20 border border-pink-500/40 text-xs font-semibold text-pink-300">
+                    <span id="cal-view-mode-text">Year</span>
+                </button>
+            </div>
+        </div>
+        <div id="calendar-content" class="rounded-3xl bg-[#1a1021] border border-pink-400/15 p-4"></div>
+        <div id="calendar-day-memories" class="space-y-2"></div>
+    </section>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <nav class="fixed bottom-0 inset-x-0 z-[1000] px-3 pb-2 pointer-events-none">
+        <div class="pointer-events-auto max-w-md mx-auto grid grid-cols-5 h-16 items-center rounded-3xl bg-[#1b0f22]/95 backdrop-blur-xl border border-pink-400/20 shadow-2xl">
+            <button type="button" data-tab="home" onclick="switchTab('home')" class="tab-btn flex flex-col items-center justify-center text-pink-400">
+                <i class="fa-solid fa-house text-lg"></i>
+            </button>
+            <button type="button" data-tab="map" onclick="switchTab('map')" class="tab-btn flex flex-col items-center justify-center text-zinc-500">
+                <i class="fa-regular fa-clone text-lg"></i>
+            </button>
+            <button type="button" data-tab="world" onclick="switchTab('world')" class="tab-btn flex flex-col items-center justify-center text-zinc-500">
+                <i class="fa-solid fa-earth-americas text-lg"></i>
+            </button>
+            <button type="button" data-tab="journal" onclick="switchTab('journal')" class="tab-btn flex flex-col items-center justify-center text-zinc-500">
+                <i class="fa-solid fa-heart text-lg"></i>
+            </button>
+            <button type="button" data-tab="calendar" onclick="switchTab('calendar')" class="tab-btn flex flex-col items-center justify-center text-zinc-500">
+                <i class="fa-regular fa-calendar text-lg"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- EDIT COUPLE STATS MODAL -->
+    <div id="edit-stats-modal" class="hidden fixed inset-0 z-[1250] bg-black/80 backdrop-blur-sm items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="w-full max-w-md bg-[#1a1021] border border-pink-400/20 rounded-t-3xl sm:rounded-3xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="text-base font-bold text-white">Edit Couple Stats</h2>
+                <button type="button" onclick="closeEditStatsModal()" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+            <div class="space-y-3">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] text-zinc-400 mb-1">Start Date</label>
+                        <input id="cfg-start-date" type="date" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-pink-300 mb-1">Next Meet (optional)</label>
+                        <input id="cfg-next-meet" type="date" class="w-full bg-zinc-900 border border-pink-500/30 rounded-xl px-3 py-2 text-sm text-white outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] text-zinc-400 mb-1">My Name</label>
+                        <input id="cfg-name-1" type="text" placeholder="My name" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-zinc-400 mb-1">Partner's Name</label>
+                        <input id="cfg-name-2" type="text" placeholder="Partner's name" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] text-zinc-400 mb-1">My Birthday</label>
+                        <input id="cfg-bday-1" type="date" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-zinc-400 mb-1">Partner's Birthday</label>
+                        <input id="cfg-bday-2" type="date" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] text-amber-300 mb-1">Total Times Saw / Met (incl. from a distance)</label>
+                    <input id="cfg-times-met" type="number" min="0" placeholder="e.g. 12" class="w-full bg-zinc-900 border border-amber-500/30 rounded-xl px-3 py-2 text-sm text-white outline-none">
+                </div>
+                <div class="space-y-2 pt-1 border-t border-zinc-800">
+                    <div class="flex items-center justify-between">
+                        <p class="text-[11px] font-bold text-pink-300">Backup Code (Copy / Paste)</p>
+                        <button type="button" onclick="copyBackupCode()" class="px-2.5 py-1 rounded-lg bg-pink-500/20 border border-pink-400/40 text-[10px] font-bold text-pink-200 hover:bg-pink-500/30">
+                            <i class="fa-regular fa-copy mr-1"></i> Copy Code
+                        </button>
+                    </div>
+                    <textarea id="backup-code-box" rows="2" placeholder="Tap 'Copy Code' to save, or paste a saved code here to restore..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-[10px] text-zinc-200 outline-none resize-none"></textarea>
+                    <button type="button" onclick="restoreBackupCode()" class="w-full py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-semibold text-zinc-200 hover:border-pink-400/50">
+                        <i class="fa-solid fa-paste mr-1"></i> Restore from Code
+                    </button>
+                </div>
+            </div>
+            <button type="button" onclick="saveCoupleStatsConfig()" class="w-full py-3 rounded-2xl bg-pink-500 hover:bg-pink-400 text-white font-bold text-sm">Save Stats</button>
+        </div>
+    </div>
+
+    <!-- ADD / EDIT MEMORY MODAL -->
+    <div id="add-memory-modal" class="hidden fixed inset-0 z-[1250] bg-black/80 backdrop-blur-sm items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="w-full max-w-md bg-[#1a1021] border border-pink-400/20 rounded-t-3xl sm:rounded-3xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+                <h2 id="mem-modal-title" class="text-base font-bold text-white">Add Memory</h2>
+                <button type="button" onclick="closeAddModal()" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-zinc-900 border border-zinc-800">
+                <button id="type-btn-memory" type="button" onclick="setEntryType('memory')" class="py-2 rounded-xl text-xs font-bold bg-pink-500 text-white transition">Memory</button>
+                <button id="type-btn-special" type="button" onclick="setEntryType('special')" class="py-2 rounded-xl text-xs font-bold text-zinc-400 transition">Special Day</button>
+            </div>
+            <input id="mem-title" type="text" placeholder="Title (e.g. After exam)" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white outline-none">
+            <div class="grid grid-cols-2 gap-2">
+                <input id="mem-date" type="date" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white outline-none">
+                <input id="mem-time" type="time" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white outline-none">
+            </div>
+            <button id="mem-place-btn" type="button" onclick="startMapPicker()" class="w-full flex items-center justify-between bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 rounded-xl px-3 py-2.5 text-sm text-left transition">
+                <span class="flex items-center gap-2 text-zinc-200 truncate">
+                    <i class="fa-solid fa-location-dot text-pink-400"></i>
+                    <span id="mem-place-label" class="truncate">Tap to pin exact spot on map</span>
+                </span>
+                <i class="fa-solid fa-chevron-right text-[10px] text-zinc-500"></i>
+            </button>
+            <label id="mem-irl-wrap" class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-zinc-900 border border-pink-500/25 cursor-pointer">
+                <span class="text-xs font-semibold text-pink-100 flex items-center gap-2">
+                    <span>🫂</span> Actually met IRL (up close)
+                </span>
+                <input id="mem-met-irl" type="checkbox" class="w-4 h-4 accent-pink-500 rounded">
+            </label>
+            <div id="mem-photo-wrap" class="space-y-2">
+                <label class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-zinc-900 border border-dashed border-zinc-700 text-xs font-semibold text-zinc-200 cursor-pointer hover:border-pink-500/60">
+                    <i class="fa-regular fa-image"></i>
+                    <span id="mem-file-label">Add picture from gallery</span>
+                    <input id="mem-file" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                </label>
+            </div>
+            <div class="flex gap-2">
+                <button id="mem-delete-btn" type="button" onclick="deleteMemory()" class="hidden px-4 py-3 rounded-2xl bg-zinc-900 border border-pink-500/40 text-pink-400 font-bold text-sm">Delete</button>
+                <button type="button" onclick="saveMemory()" class="flex-1 py-3 rounded-2xl bg-pink-500 hover:bg-pink-400 text-white font-bold text-sm">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let coupleStatsConfig = JSON.parse(localStorage.getItem('usTogetherStatsV2') || 'null') || {
+            startDate: '2024-10-01',
+            startTime: '00:00',
+            timesMet: 12,
+            distanceKm: 3250,
+            countriesVisited: 1,
+            specialDays: 1,
+            name1: 'Khalid',
+            name2: 'Muskan',
+            birthday1: '',
+            birthday2: '',
+            nextMeet: ''
+        };
+
+        let memories = JSON.parse(localStorage.getItem('usTogetherMemoriesV1') || 'null') || [
+            {
+                id: 'm1',
+                title: 'After exam',
+                date: '2025-05-12',
+                place: 'Sylhet',
+                img: 'https://placehold.co/600x360/18181b/e4e4e7?text=After+exam',
+                lat: 24.8998,
+                lng: 91.8712,
+                metIrl: true
+            },
+            {
+                id: 'm2',
+                title: 'Our first meet!!',
+                date: '2025-03-09',
+                place: 'Sylhet',
+                img: 'https://placehold.co/600x360/18181b/e4e4e7?text=First+Meet',
+                lat: 24.8917,
+                lng: 91.8833,
+                metIrl: true
+            }
+        ];
+
+        // Global UI & map state
+        let visitedCountries = JSON.parse(localStorage.getItem('usTogetherCountriesV1') || 'null') || ['050'];
+        let visitedDivisions = [];
+        let plannedCountries = [];
+        let planMode = false;
+        let selectedCountryId = '';
+        let selectedCountryName = '';
+        let worldRendered = false;
+        let worldFeaturesCache = [];
+        let worldZoomState = { scale: 1, x: 0, y: 0 };
+
+        let map = null;
+        let markersLayer = null;
+        let mapPickerActive = false;
+        let pendingCoords = null;
+
+        let currentEntryType = 'memory';
+        let editingMemoryId = null;
+        let uploadedPhotoData = '';
+        let irlIncludeToday = true;
+
+        let calendarCursor = new Date();
+        let calendarViewMode = 'years';
+        let selectedCalendarDate = '';
+
+        function toggleIrlIncludeToday() {
+            irlIncludeToday = !irlIncludeToday;
+            renderStats();
+        }
+
+        function setEntryType(type) {
+            currentEntryType = type === 'special' ? 'special' : 'memory';
+            const memBtn = document.getElementById('type-btn-memory');
+            const specBtn = document.getElementById('type-btn-special');
+            const placeBtn = document.getElementById('mem-place-btn');
+            const irlWrap = document.getElementById('mem-irl-wrap');
+            const photoWrap = document.getElementById('mem-photo-wrap');
+            const isSpecial = currentEntryType === 'special';
+            if (memBtn && specBtn) {
+                memBtn.className = isSpecial
+                    ? 'py-2 rounded-xl text-xs font-bold text-zinc-400 transition'
+                    : 'py-2 rounded-xl text-xs font-bold bg-pink-500 text-white transition';
+                specBtn.className = isSpecial
+                    ? 'py-2 rounded-xl text-xs font-bold bg-cyan-500 text-white transition'
+                    : 'py-2 rounded-xl text-xs font-bold text-zinc-400 transition';
+            }
+            if (placeBtn) placeBtn.classList.toggle('hidden', isSpecial);
+            if (irlWrap) irlWrap.classList.toggle('hidden', isSpecial);
+            if (photoWrap) photoWrap.classList.toggle('hidden', isSpecial);
+        }
+
+        function getAutoVisitedDivisions() {
+            const found = new Set();
+            memories.forEach(m => {
+                if (m.type === 'special') return;
+                if (typeof m.lat !== 'number' || typeof m.lng !== 'number') return;
+                let closest = null;
+                let minDist = Infinity;
+                Object.entries(BD_DIVISION_CENTERS).forEach(([div, [clat, clng]]) => {
+                    const d = Math.hypot(m.lat - clat, m.lng - clng);
+                    if (d < minDist) {
+                        minDist = d;
+                        closest = div;
+                    }
+                });
+                if (closest && minDist < 2.2) found.add(closest);
+            });
+            return Array.from(found);
+        }
+
+        function clearSelectedCountry() {
+            selectedCountryId = '';
+            selectedCountryName = '';
+            refreshCountryFills();
+            updateCountryBanner();
+        }
+
+        function updateCountryBanner() {
+            const banner = document.getElementById('world-country-banner');
+            const flagEl = document.getElementById('world-country-flag');
+            const nameEl = document.getElementById('world-country-name');
+            if (!banner || !flagEl || !nameEl) return;
+            if (!selectedCountryId) {
+                banner.classList.add('hidden');
+                return;
+            }
+            flagEl.innerHTML = getFlagHtml(selectedCountryId);
+            nameEl.textContent = selectedCountryName || 'Selected Country';
+            banner.classList.remove('hidden');
+        }
+
+        function startMapPicker() {
+            const m = document.getElementById('add-memory-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+            mapPickerActive = true;
+            switchTab('map');
+            document.getElementById('map-picker-overlay')?.classList.remove('hidden');
+            document.getElementById('map-picker-bar')?.classList.remove('hidden');
+            if (map && pendingCoords) {
+                map.setView([pendingCoords.lat, pendingCoords.lng], Math.max(map.getZoom(), 13));
+            }
+        }
+
+        function cancelMapPicker() {
+            mapPickerActive = false;
+            document.getElementById('map-picker-overlay')?.classList.add('hidden');
+            document.getElementById('map-picker-bar')?.classList.add('hidden');
+            const m = document.getElementById('add-memory-modal');
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+        }
+
+        function confirmMapPicker() {
+            if (map) {
+                const c = map.getCenter();
+                pendingCoords = { lat: c.lat, lng: c.lng };
+                const lbl = document.getElementById('mem-place-label');
+                if (lbl) lbl.textContent = `Pinned: ${c.lat.toFixed(5)}, ${c.lng.toFixed(5)}`;
+            }
+            cancelMapPicker();
+        }
+
+        function handlePhotoUpload(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                uploadedPhotoData = reader.result || '';
+                const lbl = document.getElementById('mem-file-label');
+                if (lbl) lbl.textContent = file.name || 'Picture selected';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function ensureTopoJsonLoaded(cb) {
+            if (typeof topojson !== 'undefined') {
+                cb(true);
+                return;
+            }
+            const s = document.createElement('script');
+            s.src = 'https://unpkg.com/topojson-client@3/dist/topojson-client.min.js';
+            s.onload = () => cb(typeof topojson !== 'undefined');
+            s.onerror = () => cb(false);
+            document.head.appendChild(s);
+        }
+
+        function detectAndMarkCountry(lat, lng) {
+            if (lat >= 20.5 && lat <= 26.7 && lng >= 88.0 && lng <= 92.7) {
+                if (!visitedCountries.includes('050')) {
+                    visitedCountries.push('050');
+                    localStorage.setItem('usTogetherCountriesV1', JSON.stringify(visitedCountries));
+                    worldRendered = false;
+                }
+            }
+        }
+
+        const BD_DIVISIONS = ['Dhaka', 'Chattogram', 'Rajshahi', 'Khulna', 'Barishal', 'Sylhet', 'Rangpur', 'Mymensingh'];
+        const BD_DIVISION_CENTERS = {
+            Dhaka: [23.8103, 90.4125],
+            Chattogram: [22.3569, 91.7832],
+            Rajshahi: [24.3745, 88.6042],
+            Khulna: [22.8456, 89.5403],
+            Barishal: [22.7010, 90.3535],
+            Sylhet: [24.8949, 91.8687],
+            Rangpur: [25.7439, 89.2752],
+            Mymensingh: [24.7471, 90.4203]
+        };
+
+        const ISO_NUMERIC_TO_ALPHA2 = {
+            '004': 'AF', '008': 'AL', '012': 'DZ', '024': 'AO', '032': 'AR', '036': 'AU', '040': 'AT', '050': 'BD',
+            '056': 'BE', '064': 'BT', '068': 'BO', '070': 'BA', '072': 'BW', '076': 'BR', '084': 'BZ', '096': 'BN',
+            '100': 'BG', '104': 'MM', '108': 'BI', '112': 'BY', '116': 'KH', '120': 'CM', '124': 'CA', '140': 'CF',
+            '144': 'LK', '148': 'TD', '152': 'CL', '156': 'CN', '158': 'TW', '170': 'CO', '178': 'CG', '180': 'CD',
+            '188': 'CR', '191': 'HR', '192': 'CU', '196': 'CY', '203': 'CZ', '204': 'BJ', '208': 'DK', '214': 'DO',
+            '218': 'EC', '222': 'SV', '226': 'GQ', '231': 'ET', '232': 'ER', '233': 'EE', '242': 'FJ', '246': 'FI',
+            '250': 'FR', '262': 'DJ', '266': 'GA', '268': 'GE', '270': 'GM', '275': 'PS', '276': 'DE', '288': 'GH',
+            '300': 'GR', '304': 'GL', '320': 'GT', '324': 'GN', '328': 'GY', '332': 'HT', '340': 'HN', '348': 'HU',
+            '352': 'IS', '356': 'IN', '360': 'ID', '368': 'IQ', '372': 'IE', '376': 'IL', '380': 'IT', '384': 'CI',
+            '388': 'JM', '392': 'JP', '398': 'KZ', '400': 'JO', '404': 'KE', '408': 'KP', '410': 'KR', '414': 'KW',
+            '417': 'KG', '418': 'LA', '422': 'LB', '426': 'LS', '428': 'LV', '430': 'LR', '434': 'LY', '440': 'LT',
+            '442': 'LU', '450': 'MG', '454': 'MW', '458': 'MY', '466': 'ML', '478': 'MR', '484': 'MX', '496': 'MN',
+            '498': 'MD', '499': 'ME', '504': 'MA', '508': 'MZ', '512': 'OM', '516': 'NA', '524': 'NP', '528': 'NL',
+            '540': 'NC', '548': 'VU', '554': 'NZ', '558': 'NI', '562': 'NE', '566': 'NG', '578': 'NO', '586': 'PK',
+            '591': 'PA', '598': 'PG', '600': 'PY', '604': 'PE', '608': 'PH', '616': 'PL', '620': 'PT', '624': 'GW',
+            '626': 'TL', '630': 'PR', '634': 'QA', '642': 'RO', '643': 'RU', '646': 'RW', '682': 'SA', '686': 'SN',
+            '688': 'RS', '694': 'SL', '702': 'SG', '703': 'SK', '704': 'VN', '705': 'SI', '706': 'SO', '710': 'ZA',
+            '716': 'ZW', '724': 'ES', '728': 'SS', '729': 'SD', '732': 'EH', '740': 'SR', '748': 'SZ', '752': 'SE',
+            '756': 'CH', '760': 'SY', '762': 'TJ', '764': 'TH', '768': 'TG', '780': 'TT', '784': 'AE', '788': 'TN',
+            '792': 'TR', '795': 'TM', '800': 'UG', '804': 'UA', '807': 'MK', '818': 'EG', '826': 'GB', '834': 'TZ',
+            '840': 'US', '854': 'BF', '858': 'UY', '860': 'UZ', '862': 'VE', '887': 'YE', '894': 'ZM'
+        };
+
+        function getFlagHtml(id) {
+            if (String(id) === '364') {
+                return `
+                    <svg class="w-7 h-5 rounded-[3px] overflow-hidden border border-white/25 shrink-0" viewBox="0 0 60 40" aria-label="Iran Lion and Sun Flag">
+                        <rect width="60" height="13.3" y="0" fill="#239f40"/>
+                        <rect width="60" height="13.4" y="13.3" fill="#ffffff"/>
+                        <rect width="60" height="13.3" y="26.7" fill="#da0000"/>
+                        <circle cx="31" cy="18.2" r="3.2" fill="#d4a017"/>
+                        <path d="M31 13.6l.5 1.6-.5.3-.5-.3zM34.3 15l-.8 1.4-.5-.2.2-.6zM27.7 15l1.1.6.2.6-.5.2zM35.5 18.2l-1.5.5-.3-.5.3-.5zM26.5 18.2l1.5-.5.3.5-.3.5z" fill="#d4a017"/>
+                        <path d="M23.5 22.8h12.2v1.2H23.5z" fill="#c59212"/>
+                        <path d="M24.2 22.6c0-2.1 1.7-3.4 4.1-3.4h2.8c1.9 0 3.2-.8 3.6-2.1.4 1.3.1 2.7-.6 3.6l.7 1.9h-1.8l-.6-1.4c-.7.3-1.6.4-2.5.4h-2.1l-.9 1.4h-2.7z" fill="#c59212"/>
+                        <path d="M25.1 20.1c-.9-.4-1.5-1.2-1.4-2.2.1-.6.6-1 1.1-.8" stroke="#c59212" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+                        <path d="M34.6 18.8l3.1-3.8" stroke="#c59212" stroke-width="1.1" stroke-linecap="round"/>
+                    </svg>
+                `;
+            }
+            const code = ISO_NUMERIC_TO_ALPHA2[String(id)];
+            if (code) {
+                return `<img src="https://flagcdn.com/w40/${code.toLowerCase()}.png" alt="${code}" class="w-6 h-4 rounded-[3px] object-cover border border-white/20 shrink-0" onerror="this.style.display='none'">`;
+            }
+            return `<span class="text-sm leading-none">🏳️</span>`;
+        }
+
+        function formatTime12h(timeStr) {
+            if (!timeStr) return '';
+            const parts = String(timeStr).split(':');
+            if (parts.length < 2) return timeStr;
+            let h = parseInt(parts[0], 10);
+            const m = parts[1];
+            if (Number.isNaN(h)) return timeStr;
+            const ampm = h >= 12 ? 'PM' : 'AM';
+            h = h % 12;
+            if (h === 0) h = 12;
+            return `${h}:${m} ${ampm}`;
+        }
+
+        function copyBackupCode() {
+            const payload = JSON.stringify({
+                coupleStatsConfig,
+                memories,
+                visitedCountries
+            });
+            const box = document.getElementById('backup-code-box');
+            if (box) {
+                box.value = payload;
+                box.select();
+                box.setSelectionRange(0, 999999);
+            }
+            if (document.execCommand) {
+                try {
+                    document.execCommand('copy');
+                    showToast('Backup code copied!');
+                    return;
+                } catch {}
+            }
+            showToast('Code generated — copy it from the box');
+        }
+
+        function restoreBackupCode() {
+            const box = document.getElementById('backup-code-box');
+            const raw = (box ? box.value : '').trim();
+            if (!raw) {
+                showToast('Paste your backup code first');
+                return;
+            }
+            try {
+                const data = JSON.parse(raw);
+                if (data.coupleStatsConfig) {
+                    coupleStatsConfig = data.coupleStatsConfig;
+                    localStorage.setItem('usTogetherStatsV2', JSON.stringify(coupleStatsConfig));
+                }
+                if (Array.isArray(data.memories)) {
+                    memories = data.memories;
+                    localStorage.setItem('usTogetherMemoriesV1', JSON.stringify(memories));
+                }
+                if (Array.isArray(data.visitedCountries)) {
+                    visitedCountries = data.visitedCountries;
+                    localStorage.setItem('usTogetherCountriesV1', JSON.stringify(visitedCountries));
+                }
+                worldRendered = false;
+                closeEditStatsModal();
+                renderAll();
+                showToast('Backup restored!');
+            } catch {
+                showToast('Invalid backup code');
+            }
+        }
+
+        function openAddModal(fromMap) {
+            editingMemoryId = null;
+            uploadedPhotoData = '';
+            setEntryType('memory');
+            if (!fromMap) pendingCoords = null;
+            document.getElementById('mem-modal-title').textContent = 'Add Entry';
+            document.getElementById('mem-delete-btn').classList.add('hidden');
+            document.getElementById('mem-title').value = '';
+            document.getElementById('mem-date').value = selectedCalendarDate || new Date().toISOString().slice(0, 10);
+            document.getElementById('mem-time').value = '12:00';
+            const irlEl = document.getElementById('mem-met-irl');
+            if (irlEl) irlEl.checked = true;
+            const placeLbl = document.getElementById('mem-place-label');
+            if (placeLbl) placeLbl.textContent = pendingCoords ? `Pinned: ${pendingCoords.lat.toFixed(5)}, ${pendingCoords.lng.toFixed(5)}` : 'Tap to pin exact spot on map';
+            document.getElementById('mem-file').value = '';
+            document.getElementById('mem-file-label').textContent = 'Add picture from gallery';
+            const m = document.getElementById('add-memory-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+
+        function openEditBeginningModal() {
+            editingMemoryId = '__beginning__';
+            uploadedPhotoData = '';
+            setEntryType('special');
+            pendingCoords = null;
+            document.getElementById('mem-modal-title').textContent = 'Edit The Beginning';
+            document.getElementById('mem-delete-btn').classList.add('hidden');
+            document.getElementById('mem-title').value = coupleStatsConfig.startTitle || 'The beginning';
+            document.getElementById('mem-date').value = coupleStatsConfig.startDate || '2024-10-01';
+            document.getElementById('mem-time').value = coupleStatsConfig.startTime || '00:00';
+            const m = document.getElementById('add-memory-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+
+        function openEditMemoryModal(id) {
+            const mem = memories.find(item => item.id === id);
+            if (!mem) return;
+            editingMemoryId = id;
+            uploadedPhotoData = '';
+            setEntryType(mem.type || 'memory');
+            pendingCoords = (typeof mem.lat === 'number' && typeof mem.lng === 'number') ? { lat: mem.lat, lng: mem.lng } : null;
+            document.getElementById('mem-modal-title').textContent = 'Edit Entry';
+            document.getElementById('mem-delete-btn').classList.remove('hidden');
+            document.getElementById('mem-title').value = mem.title || '';
+            document.getElementById('mem-date').value = mem.date || '';
+            document.getElementById('mem-time').value = mem.time || '';
+            const irlEl = document.getElementById('mem-met-irl');
+            if (irlEl) irlEl.checked = !!mem.metIrl;
+            const placeLbl = document.getElementById('mem-place-label');
+            if (placeLbl) placeLbl.textContent = pendingCoords ? `Pinned: ${pendingCoords.lat.toFixed(5)}, ${pendingCoords.lng.toFixed(5)}` : 'Tap to pin exact spot on map';
+            document.getElementById('mem-file').value = '';
+            document.getElementById('mem-file-label').textContent = 'Change picture from gallery';
+            const m = document.getElementById('add-memory-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+
+        function saveMemory() {
+            const title = (document.getElementById('mem-title').value || '').trim();
+            const date = document.getElementById('mem-date').value || new Date().toISOString().slice(0, 10);
+            const time = document.getElementById('mem-time').value || '';
+            if (editingMemoryId === '__beginning__') {
+                coupleStatsConfig.startTitle = title || 'The beginning';
+                coupleStatsConfig.startDate = date;
+                coupleStatsConfig.startTime = time || '00:00';
+                localStorage.setItem('usTogetherStatsV2', JSON.stringify(coupleStatsConfig));
+                editingMemoryId = null;
+                closeAddModal();
+                renderAll();
+                showToast('The beginning updated');
+                return;
+            }
+            const isSpecial = currentEntryType === 'special';
+            const metIrl = isSpecial ? false : !!document.getElementById('mem-met-irl')?.checked;
+            const existing = editingMemoryId ? memories.find(item => item.id === editingMemoryId) : null;
+            const img = isSpecial ? '' : (uploadedPhotoData || (existing ? existing.img : '') || `https://placehold.co/600x360/18181b/e4e4e7?text=${encodeURIComponent(title || 'Memory')}`);
+            if (!title) {
+                showToast('Please enter a title');
+                return;
+            }
+            let lat = pendingCoords ? pendingCoords.lat : (existing ? existing.lat : 24.8949 + (Math.random() - 0.5) * 0.02);
+            let lng = pendingCoords ? pendingCoords.lng : (existing ? existing.lng : 91.8687 + (Math.random() - 0.5) * 0.02);
+            const place = isSpecial ? '' : (existing && existing.place ? existing.place : `${lat.toFixed(4)}, ${lng.toFixed(4)}`);
+            if (editingMemoryId) {
+                memories = memories.map(item => item.id === editingMemoryId ? { ...item, title, date, time, place, img, type: currentEntryType, metIrl, lat: isSpecial ? null : lat, lng: isSpecial ? null : lng } : item);
+                if (!isSpecial) detectAndMarkCountry(lat, lng);
+                showToast('Entry updated');
+            } else {
+                memories.unshift({
+                    id: 'm' + Date.now(),
+                    title,
+                    date,
+                    time,
+                    place,
+                    img,
+                    type: currentEntryType,
+                    metIrl,
+                    lat: isSpecial ? null : lat,
+                    lng: isSpecial ? null : lng
+                });
+                if (!isSpecial) detectAndMarkCountry(lat, lng);
+                showToast(isSpecial ? 'Special Day saved' : 'Memory saved');
+            }
+            localStorage.setItem('usTogetherMemoriesV1', JSON.stringify(memories));
+            uploadedPhotoData = '';
+            editingMemoryId = null;
+            pendingCoords = null;
+            closeAddModal();
+            renderAll();
+        }
+
+        function closeAddModal() {
+            const m = document.getElementById('add-memory-modal');
+            if (m) {
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            }
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+        }
+
+        function getDaysTogether() {
+            const start = new Date(`${coupleStatsConfig.startDate || '2024-10-01'}T${coupleStatsConfig.startTime || '00:00'}:00`);
+            const now = new Date();
+            const diff = Math.floor((now - start) / 86400000);
+            return Math.max(0, diff);
+        }
+
+        function switchTab(tab) {
+            const views = ['home', 'map', 'world', 'bd', 'journal', 'calendar'];
+            views.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (el) el.classList.toggle('hidden', v !== tab);
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const active = btn.getAttribute('data-tab') === tab;
+                btn.classList.toggle('text-pink-400', active);
+                btn.classList.toggle('text-zinc-500', !active);
+            });
+            if (tab === 'map') {
+                if (!map) initMap();
+                setTimeout(() => { if (map) map.invalidateSize(); renderMapPins(); }, 60);
+            } else if (tab === 'world') {
+                setTimeout(() => { renderWorldMap(); updateCountryBanner(); }, 30);
+            } else if (tab === 'bd') {
+                renderBdMap();
+            } else if (tab === 'journal') {
+                renderJournal();
+            } else if (tab === 'calendar') {
+                renderCalendar();
+            } else if (tab === 'home') {
+                renderStats();
+            }
+        }
+
+        function initMap() {
+            const container = document.getElementById('leaflet-map');
+            if (!container || map || typeof L === 'undefined') return;
+            map = L.map('leaflet-map', {
+                center: [20, 10],
+                zoom: 2,
+                minZoom: 2,
+                zoomControl: false,
+                doubleClickZoom: true,
+                worldCopyJump: true,
+                attributionControl: false
+            });
+            L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+                maxZoom: 20
+            }).addTo(map);
+            markersLayer = L.layerGroup().addTo(map);
+            map.on('zoomend', () => {
+                renderMapPins();
+            });
+            renderMapPins();
+        }
+
+        function openEditStatsModal() {
+            const sd = document.getElementById('cfg-start-date');
+            const nm = document.getElementById('cfg-next-meet');
+            const n1 = document.getElementById('cfg-name-1');
+            const n2 = document.getElementById('cfg-name-2');
+            const b1 = document.getElementById('cfg-bday-1');
+            const b2 = document.getElementById('cfg-bday-2');
+            const tm = document.getElementById('cfg-times-met');
+            if (sd) sd.value = coupleStatsConfig.startDate || '2024-10-01';
+            if (nm) nm.value = coupleStatsConfig.nextMeet || '';
+            if (n1) n1.value = coupleStatsConfig.name1 || '';
+            if (n2) n2.value = coupleStatsConfig.name2 || '';
+            if (b1) b1.value = coupleStatsConfig.birthday1 || '';
+            if (b2) b2.value = coupleStatsConfig.birthday2 || '';
+            if (tm) tm.value = coupleStatsConfig.timesMet ?? memories.filter(m => m.type !== 'special').length;
+            const m = document.getElementById('edit-stats-modal');
+            if (m) {
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+        }
+
+        function closeEditStatsModal() {
+            const m = document.getElementById('edit-stats-modal');
+            if (m) {
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            }
+        }
+
+        function saveCoupleStatsConfig() {
+            const rawTimesMet = document.getElementById('cfg-times-met')?.value;
+            coupleStatsConfig = {
+                ...coupleStatsConfig,
+                startDate: document.getElementById('cfg-start-date')?.value || '2024-10-01',
+                nextMeet: document.getElementById('cfg-next-meet')?.value || '',
+                name1: (document.getElementById('cfg-name-1')?.value || '').trim(),
+                name2: (document.getElementById('cfg-name-2')?.value || '').trim(),
+                birthday1: document.getElementById('cfg-bday-1')?.value || '',
+                birthday2: document.getElementById('cfg-bday-2')?.value || '',
+                timesMet: rawTimesMet === '' || rawTimesMet == null ? memories.filter(m => m.type !== 'special').length : Math.max(0, parseInt(rawTimesMet, 10) || 0)
+            };
+            localStorage.setItem('usTogetherStatsV2', JSON.stringify(coupleStatsConfig));
+            closeEditStatsModal();
+            renderAll();
+            showToast('Couple stats updated');
+        }
+
+        function getNextOccurrence(dateStr) {
+            if (!dateStr) return null;
+            const parts = dateStr.split('-').map(Number);
+            if (parts.length !== 3) return null;
+            const [, m, d] = parts;
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            let next = new Date(today.getFullYear(), m - 1, d);
+            if (next < today) next = new Date(today.getFullYear() + 1, m - 1, d);
+            const daysLeft = Math.round((next - today) / 86400000);
+            return { next, daysLeft, label: next.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) };
+        }
+
+        function renderUpcomingCard() {
+            const box = document.getElementById('home-upcoming-card');
+            if (!box) return;
+            const events = [];
+            const startOcc = getNextOccurrence(coupleStatsConfig.startDate || '2024-10-01');
+            if (startOcc) {
+                events.push({ title: 'Our Anniversary', icon: '💕', dateLabel: startOcc.label, daysLeft: startOcc.daysLeft });
+            }
+            if (coupleStatsConfig.birthday1) {
+                const b1 = getNextOccurrence(coupleStatsConfig.birthday1);
+                const label1 = coupleStatsConfig.name1 ? `${coupleStatsConfig.name1}'s Birthday` : 'My Birthday';
+                if (b1) events.push({ title: label1, icon: '🎂', dateLabel: b1.label, daysLeft: b1.daysLeft });
+            }
+            if (coupleStatsConfig.birthday2) {
+                const b2 = getNextOccurrence(coupleStatsConfig.birthday2);
+                const label2 = coupleStatsConfig.name2 ? `${coupleStatsConfig.name2}'s Birthday` : "Partner's Birthday";
+                if (b2) events.push({ title: label2, icon: '🎉', dateLabel: b2.label, daysLeft: b2.daysLeft });
+            }
+            memories.forEach(item => {
+                const occ = getNextOccurrence(item.date);
+                if (!occ) return;
+                events.push({
+                    title: item.type === 'special' ? item.title : `${item.title} anniversary`,
+                    icon: item.type === 'special' ? '✨' : '📷',
+                    dateLabel: occ.label,
+                    daysLeft: occ.daysLeft
+                });
+            });
+            events.sort((a, b) => a.daysLeft - b.daysLeft);
+            const top = events.slice(0, 3);
+            box.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <p class="text-xs font-bold text-pink-200/90 uppercase tracking-wide">Next Upcoming</p>
+                    <button type="button" onclick="switchTab('journal')" class="text-[11px] font-semibold text-pink-400">View all</button>
+                </div>
+                <div class="space-y-2">
+                    ${top.map(ev => `
+                        <div class="flex items-center justify-between rounded-2xl bg-zinc-900/90 border border-pink-400/10 px-3 py-2.5">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="text-lg">${ev.icon}</span>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-bold text-white truncate">${ev.title}</p>
+                                    <p class="text-[10px] text-zinc-400">${ev.dateLabel}</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-pink-500/20 text-pink-300 text-[10px] font-bold shrink-0">${ev.daysLeft === 0 ? 'Today!' : `in ${ev.daysLeft}d`}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function updateLiveTogetherTimer() {
+            const timerEl = document.getElementById('live-together-timer');
+            const subEl = document.getElementById('live-together-sub');
+            if (!timerEl) return;
+            const startStr = coupleStatsConfig.startDate || '2024-10-01';
+            const startTime = coupleStatsConfig.startTime || '00:00';
+            const start = new Date(`${startStr}T${startTime}:00`);
+            const now = new Date();
+            if (now < start) {
+                timerEl.textContent = '0y 0m 0d 0h 0m 0s';
+                return;
+            }
+            let years = now.getFullYear() - start.getFullYear();
+            let months = now.getMonth() - start.getMonth();
+            let days = now.getDate() - start.getDate();
+            let hours = now.getHours() - start.getHours();
+            let mins = now.getMinutes() - start.getMinutes();
+            let secs = now.getSeconds() - start.getSeconds();
+            if (secs < 0) { secs += 60; mins--; }
+            if (mins < 0) { mins += 60; hours--; }
+            if (hours < 0) { hours += 24; days--; }
+            if (days < 0) {
+                months--;
+                const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+                days += prevMonthDays;
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            timerEl.textContent = `${years}y ${months}m ${days}d ${String(hours).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+            if (subEl) subEl.textContent = `Since ${start.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}${startTime !== '00:00' ? ' • ' + formatTime12h(startTime) : ''}`;
+        }
+
+        function renderStats() {
+            const daysEl = document.getElementById('stat-days');
+            const timesEl = document.getElementById('stat-times-met');
+            const countriesEl = document.getElementById('stat-countries');
+            const worldPctEl = document.getElementById('stat-world-pct');
+            const memEl = document.getElementById('stat-memories');
+            const specEl = document.getElementById('stat-special-days');
+            const bdPctEl = document.getElementById('stat-bd-pct');
+
+            const memList = memories.filter(m => m.type !== 'special');
+            const memCount = memList.length;
+            const timesMetCount = Math.max(0, Number(coupleStatsConfig.timesMet ?? memCount));
+            const totalDays = getDaysTogether();
+            const specialCount = memories.filter(m => m.type === 'special').length + 1;
+            const countriesCount = Math.max(0, Number(visitedCountries.length || coupleStatsConfig.countriesVisited || 0));
+            const worldPct = Math.round((countriesCount / 195) * 100);
+            visitedDivisions = getAutoVisitedDivisions();
+            const bdPct = Math.round((visitedDivisions.length / BD_DIVISIONS.length) * 100);
+
+            if (daysEl) daysEl.textContent = totalDays;
+            if (timesEl) timesEl.textContent = timesMetCount;
+            if (countriesEl) countriesEl.textContent = countriesCount;
+            if (worldPctEl) worldPctEl.textContent = `${worldPct}%`;
+            if (memEl) memEl.textContent = memCount;
+            if (specEl) specEl.textContent = specialCount;
+            if (bdPctEl) bdPctEl.textContent = `${bdPct}%`;
+
+            const avgGapEl = document.getElementById('stat-avg-gap');
+            if (avgGapEl) avgGapEl.textContent = timesMetCount > 0 ? `${Math.round(totalDays / timesMetCount)}d` : '--';
+
+            const uniqueIrlDateStrings = Array.from(new Set(
+                memList
+                    .filter(m => !!m.metIrl && m.date)
+                    .map(m => m.date)
+            )).sort();
+            const irlDates = uniqueIrlDateStrings.map(d => new Date(`${d}T00:00:00`));
+
+            const irlCountEl = document.getElementById('stat-irl-count');
+            if (irlCountEl) irlCountEl.textContent = String(irlDates.length);
+
+            const irlAvgEl = document.getElementById('stat-irl-avg');
+            const irlSubEl = document.getElementById('stat-irl-avg-sub');
+            const irlBtnEl = document.getElementById('irl-mode-toggle');
+            if (irlBtnEl) irlBtnEl.textContent = irlIncludeToday ? 'Without today' : 'Incl. today';
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const pastGaps = [];
+            for (let i = 1; i < irlDates.length; i++) {
+                pastGaps.push(Math.max(0, Math.round((irlDates[i] - irlDates[i - 1]) / 86400000)));
+            }
+            const gapsWithToday = [...pastGaps];
+            if (irlDates.length >= 1) {
+                gapsWithToday.push(Math.max(0, Math.round((today - irlDates[irlDates.length - 1]) / 86400000)));
+            }
+
+            if (irlAvgEl && irlSubEl) {
+                if (irlIncludeToday) {
+                    if (gapsWithToday.length >= 1) {
+                        const avg = gapsWithToday.reduce((s, g) => s + g, 0) / gapsWithToday.length;
+                        irlAvgEl.textContent = `${avg.toFixed(1)} days`;
+                        irlSubEl.textContent = `Including today's date (${gapsWithToday.length} gap${gapsWithToday.length === 1 ? '' : 's'})`;
+                    } else {
+                        irlAvgEl.textContent = '--';
+                        irlSubEl.textContent = 'Tag a memory as "Met IRL" first';
+                    }
+                } else {
+                    if (pastGaps.length >= 1) {
+                        const avg = pastGaps.reduce((s, g) => s + g, 0) / pastGaps.length;
+                        irlAvgEl.textContent = `${avg.toFixed(1)} days`;
+                        irlSubEl.textContent = `Past IRL meets only (${pastGaps.length} gap${pastGaps.length === 1 ? '' : 's'})`;
+                    } else {
+                        irlAvgEl.textContent = '--';
+                        irlSubEl.textContent = 'Need at least 2 IRL meets for past avg';
+                    }
+                }
+            }
+
+            const longestEl = document.getElementById('stat-longest-gap');
+            const longestSubEl = document.getElementById('stat-longest-gap-sub');
+            const longestSource = irlIncludeToday ? gapsWithToday : pastGaps;
+            if (longestEl) {
+                longestEl.textContent = longestSource.length > 0 ? `${Math.max(...longestSource)}d` : '--';
+            }
+            if (longestSubEl) {
+                longestSubEl.innerHTML = irlIncludeToday ? 'Longest Gap<br><span class="text-[10px] text-rose-200/70 font-normal">(incl. today)</span>' : 'Longest Gap<br><span class="text-[10px] text-rose-200/70 font-normal">(past only)</span>';
+            }
+
+            const shortestEl = document.getElementById('stat-shortest-gap');
+            if (shortestEl) {
+                shortestEl.textContent = pastGaps.length > 0 ? `${Math.min(...pastGaps)}d` : '--';
+            }
+
+            const sinceLastEl = document.getElementById('stat-since-last');
+            if (sinceLastEl) {
+                if (irlDates.length > 0) {
+                    const lastDt = irlDates[irlDates.length - 1];
+                    const diff = Math.max(0, Math.floor((new Date() - lastDt) / 86400000));
+                    sinceLastEl.textContent = `${diff}d`;
+                } else {
+                    sinceLastEl.textContent = '--';
+                }
+            }
+
+            const yearMemEl = document.getElementById('stat-year-memories');
+            if (yearMemEl) {
+                const yr = String(new Date().getFullYear());
+                yearMemEl.textContent = String(memList.filter(m => (m.date || '').startsWith(yr)).length);
+            }
+
+            const nextMeetEl = document.getElementById('stat-next-meet');
+            const nextMeetSubEl = document.getElementById('stat-next-meet-sub');
+            if (nextMeetEl) {
+                if (coupleStatsConfig.nextMeet) {
+                    const target = new Date(`${coupleStatsConfig.nextMeet}T00:00:00`);
+                    const days = Math.round((target - today) / 86400000);
+                    if (days > 0) {
+                        nextMeetEl.textContent = `in ${days}d`;
+                        nextMeetEl.className = 'text-2xl font-extrabold text-pink-300 leading-none';
+                    } else if (days === 0) {
+                        nextMeetEl.textContent = 'Today!';
+                        nextMeetEl.className = 'text-xl font-extrabold text-pink-300 leading-none';
+                    } else {
+                        nextMeetEl.textContent = 'Not decided yet';
+                        nextMeetEl.className = 'text-base font-extrabold text-pink-300 leading-tight';
+                    }
+                    if (nextMeetSubEl) nextMeetSubEl.textContent = `Next Meet • ${target.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
+                } else {
+                    nextMeetEl.textContent = 'Not decided yet';
+                    nextMeetEl.className = 'text-base font-extrabold text-pink-300 leading-tight';
+                    if (nextMeetSubEl) nextMeetSubEl.textContent = 'Next Meet';
+                }
+            }
+
+            const msTitleEl = document.getElementById('stat-milestone-title');
+            const msDaysEl = document.getElementById('stat-milestone-days');
+            const milestones = [100, 200, 300, 500, 750, 1000, 1500, 2000, 2500, 3000];
+            const nextMs = milestones.find(m => m > totalDays) || (Math.ceil((totalDays + 1) / 500) * 500);
+            if (msTitleEl) msTitleEl.textContent = `${nextMs.toLocaleString()} Days Together`;
+            if (msDaysEl) msDaysEl.textContent = `in ${nextMs - totalDays}d`;
+
+            const wcPct = document.getElementById('world-card-pct');
+            const wcCount = document.getElementById('world-card-countries');
+            if (wcPct) wcPct.textContent = worldPct;
+            if (wcCount) wcCount.textContent = countriesCount;
+            updateLiveTogetherTimer();
+            renderUpcomingCard();
+        }
+
+        function deleteMemory() {
+            if (!editingMemoryId) return;
+            memories = memories.filter(item => item.id !== editingMemoryId);
+            localStorage.setItem('usTogetherMemoriesV1', JSON.stringify(memories));
+            editingMemoryId = null;
+            closeAddModal();
+            renderAll();
+            showToast('Entry deleted');
+        }
+
+        function togglePlanMode() {
+            planMode = !planMode;
+            const btn = document.getElementById('plan-mode-btn');
+            if (btn) {
+                if (planMode) {
+                    btn.classList.add('bg-purple-600', 'text-white', 'border-purple-400');
+                    btn.classList.remove('bg-zinc-900/90', 'text-purple-300', 'border-zinc-700/70');
+                    btn.innerHTML = '<i class="fa-solid fa-check"></i> Done';
+                    showToast('Plan mode on — tap countries to preview');
+                } else {
+                    plannedCountries = [];
+                    btn.classList.remove('bg-purple-600', 'text-white', 'border-purple-400');
+                    btn.classList.add('bg-zinc-900/90', 'text-purple-300', 'border-zinc-700/70');
+                    btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Plan';
+                    worldRendered = false;
+                    renderWorldMap();
+                    showToast('Plan preview cleared');
+                }
+            }
+        }
+
+        function getCountryFill(id) {
+            if (!id) return '#ece7ff';
+            if (plannedCountries.includes(id)) return '#c084fc';
+            if (visitedCountries.includes(id)) return '#a855f7';
+            if (selectedCountryId && selectedCountryId === id) return '#f472b6';
+            return '#ece7ff';
+        }
+
+        function refreshCountryFills() {
+            document.querySelectorAll('#world-map-group path[data-cid]').forEach(p => {
+                p.setAttribute('fill', getCountryFill(p.getAttribute('data-cid')));
+            });
+        }
+
+        function toggleCountry(id, name, el) {
+            if (!id) return;
+            if (!planMode) {
+                selectedCountryId = selectedCountryId === id ? '' : id;
+                selectedCountryName = selectedCountryId ? (name || 'Unknown country') : '';
+                refreshCountryFills();
+                updateCountryBanner();
+                return;
+            }
+            if (plannedCountries.includes(id)) {
+                plannedCountries = plannedCountries.filter(c => c !== id);
+            } else {
+                plannedCountries.push(id);
+            }
+            if (el) el.setAttribute('fill', getCountryFill(id));
+        }
+
+        function applyWorldTransform() {
+            const g = document.getElementById('world-map-group');
+            if (!g) return;
+            g.style.transformOrigin = '0 0';
+            g.style.transform = `translate(${worldZoomState.x.toFixed(2)}px, ${worldZoomState.y.toFixed(2)}px) scale(${worldZoomState.scale.toFixed(4)})`;
+        }
+
+        function clientToBoxPoint(svg, clientX, clientY) {
+            const rect = svg.getBoundingClientRect();
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        function zoomWorldAt(svg, clientX, clientY, nextScale) {
+            const p = clientToBoxPoint(svg, clientX, clientY);
+            const clamped = Math.max(1, Math.min(12, nextScale));
+            const ratio = clamped / worldZoomState.scale;
+            worldZoomState.x = p.x - (p.x - worldZoomState.x) * ratio;
+            worldZoomState.y = p.y - (p.y - worldZoomState.y) * ratio;
+            worldZoomState.scale = clamped;
+            if (clamped === 1) {
+                worldZoomState.x = 0;
+                worldZoomState.y = 0;
+            }
+            applyWorldTransform();
+        }
+
+        function attachWorldPanHandlers(svg) {
+            let dragging = false;
+            let startPt = { x: 0, y: 0 };
+            let origX = 0, origY = 0;
+            let pinchStartDist = 0, pinchStartScale = 1;
+            let pinchStartMid = { x: 0, y: 0 };
+
+            svg.addEventListener('pointerdown', (e) => {
+                if (e.pointerType === 'touch') return;
+                dragging = true;
+                startPt = clientToBoxPoint(svg, e.clientX, e.clientY);
+                origX = worldZoomState.x;
+                origY = worldZoomState.y;
+            });
+            window.addEventListener('pointermove', (e) => {
+                if (!dragging || worldZoomState.scale <= 1) return;
+                const cur = clientToBoxPoint(svg, e.clientX, e.clientY);
+                worldZoomState.x = origX + (cur.x - startPt.x);
+                worldZoomState.y = origY + (cur.y - startPt.y);
+                applyWorldTransform();
+            });
+            window.addEventListener('pointerup', () => { dragging = false; });
+
+            svg.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+                zoomWorldAt(svg, e.clientX, e.clientY, worldZoomState.scale * factor);
+            }, { passive: false });
+
+            svg.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 2) {
+                    const dx = e.touches[0].clientX - e.touches[1].clientX;
+                    const dy = e.touches[0].clientY - e.touches[1].clientY;
+                    pinchStartDist = Math.hypot(dx, dy);
+                    pinchStartScale = worldZoomState.scale;
+                    pinchStartMid = {
+                        x: (e.touches[0].clientX + e.touches[1].clientX) / 2,
+                        y: (e.touches[0].clientY + e.touches[1].clientY) / 2
+                    };
+                    origX = worldZoomState.x;
+                    origY = worldZoomState.y;
+                } else if (e.touches.length === 1) {
+                    dragging = true;
+                    startPt = clientToBoxPoint(svg, e.touches[0].clientX, e.touches[0].clientY);
+                    origX = worldZoomState.x;
+                    origY = worldZoomState.y;
+                }
+            }, { passive: true });
+
+            svg.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 2 && pinchStartDist > 0) {
+                    e.preventDefault();
+                    const dx = e.touches[0].clientX - e.touches[1].clientX;
+                    const dy = e.touches[0].clientY - e.touches[1].clientY;
+                    const dist = Math.hypot(dx, dy);
+                    const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+                    const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+                    const p = clientToBoxPoint(svg, midX, midY);
+                    const nextScale = Math.max(1, Math.min(12, pinchStartScale * (dist / pinchStartDist)));
+                    const ratio = nextScale / pinchStartScale;
+                    worldZoomState.x = p.x - (p.x - origX) * ratio;
+                    worldZoomState.y = p.y - (p.y - origY) * ratio;
+                    worldZoomState.scale = nextScale;
+                    if (nextScale === 1) {
+                        worldZoomState.x = 0;
+                        worldZoomState.y = 0;
+                    }
+                    applyWorldTransform();
+                } else if (e.touches.length === 1 && dragging && worldZoomState.scale > 1) {
+                    e.preventDefault();
+                    const cur = clientToBoxPoint(svg, e.touches[0].clientX, e.touches[0].clientY);
+                    worldZoomState.x = origX + (cur.x - startPt.x);
+                    worldZoomState.y = origY + (cur.y - startPt.y);
+                    applyWorldTransform();
+                }
+            }, { passive: false });
+
+            svg.addEventListener('touchend', () => {
+                dragging = false;
+                pinchStartDist = 0;
+            });
+        }
+
+        function renderBdMap() {
+            visitedDivisions = getAutoVisitedDivisions();
+            const grid = document.getElementById('bd-divisions-grid');
+            if (grid) {
+                grid.innerHTML = BD_DIVISIONS.map(div => {
+                    const active = visitedDivisions.includes(div);
+                    return `
+                        <div class="p-4 rounded-2xl border text-left transition ${active ? 'bg-emerald-600/30 border-emerald-400 text-white' : 'bg-zinc-900/80 border-zinc-800 text-zinc-400'}">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm font-bold">${div}</span>
+                                <i class="fa-solid ${active ? 'fa-circle-check text-emerald-400' : 'fa-circle text-zinc-700'} text-sm"></i>
+                            </div>
+                            <p class="text-[11px] mt-1 ${active ? 'text-emerald-200' : 'text-zinc-500'}">${active ? 'Auto-unlocked by memory' : 'Add a memory here'}</p>
+                        </div>
+                    `;
+                }).join('');
+            }
+            const pct = Math.round((visitedDivisions.length / BD_DIVISIONS.length) * 100);
+            const pctEl = document.getElementById('bd-card-pct');
+            const cntEl = document.getElementById('bd-card-count');
+            const ring = document.getElementById('bd-ring');
+            if (pctEl) pctEl.textContent = pct;
+            if (cntEl) cntEl.textContent = `${visitedDivisions.length}/${BD_DIVISIONS.length}`;
+            if (ring) ring.setAttribute('stroke-dashoffset', String(Math.round(88 - (88 * pct) / 100)));
+        }
+
+        function renderMapPins() {
+            if (!map || !markersLayer || typeof L === 'undefined') return;
+            markersLayer.clearLayers();
+            const zoom = map.getZoom ? map.getZoom() : 4;
+            const pinned = memories.filter(m => typeof m.lat === 'number' && typeof m.lng === 'number');
+
+            if (zoom <= 6 && pinned.length > 1) {
+                const clusters = [];
+                const threshold = zoom <= 3 ? 18 : 2.2;
+                pinned.forEach(mem => {
+                    const existing = clusters.find(c => Math.hypot(c.lat - mem.lat, c.lng - mem.lng) < threshold);
+                    if (existing) {
+                        existing.items.push(mem);
+                        existing.lat = existing.items.reduce((s, x) => s + x.lat, 0) / existing.items.length;
+                        existing.lng = existing.items.reduce((s, x) => s + x.lng, 0) / existing.items.length;
+                    } else {
+                        clusters.push({ lat: mem.lat, lng: mem.lng, items: [mem] });
+                    }
+                });
+                clusters.forEach(cl => {
+                    if (cl.items.length === 1) {
+                        const mem = cl.items[0];
+                        const safeTitle = String(mem.title || '').replace(/"/g, '&quot;');
+                        const icon = L.divIcon({
+                            className: '',
+                            html: `<div class="photo-pin-wrap"><img class="photo-pin-thumb" src="${mem.img}" alt="${safeTitle}" onerror="this.src='https://placehold.co/72x72/1a1020/e4e4e7?text=Pin'"><span class="photo-pin-label">${mem.title}</span></div>`,
+                            iconSize: [148, 42],
+                            iconAnchor: [18, 21]
+                        });
+                        L.marker([mem.lat, mem.lng], { icon })
+                            .on('click', () => openEditMemoryModal(mem.id))
+                            .addTo(markersLayer);
+                        return;
+                    }
+                    const fallback = 'https://placehold.co/80x88/1a1020/e4e4e7?text=KM';
+                    const c1 = cl.items[0]?.img || fallback;
+                    const c2 = cl.items[1]?.img || c1;
+                    const c3 = cl.items[2]?.img || c1;
+                    const icon = L.divIcon({
+                        className: '',
+                        html: `
+                            <div class="photo-cluster-wrap">
+                                <img class="photo-cluster-card c-back-l" src="${c2}" onerror="this.src='${fallback}'">
+                                <img class="photo-cluster-card c-back-r" src="${c3}" onerror="this.src='${fallback}'">
+                                <img class="photo-cluster-card c-front" src="${c1}" onerror="this.src='${fallback}'">
+                                <span class="photo-cluster-badge">${cl.items.length}</span>
+                            </div>
+                        `,
+                        iconSize: [68, 54],
+                        iconAnchor: [34, 27]
+                    });
+                    L.marker([cl.lat, cl.lng], { icon })
+                        .on('click', () => map.setView([cl.lat, cl.lng], Math.min(14, zoom + 5)))
+                        .addTo(markersLayer);
+                });
+                return;
+            }
+
+            pinned.forEach(mem => {
+                const safeTitle = String(mem.title || '').replace(/"/g, '&quot;');
+                const icon = L.divIcon({
+                    className: '',
+                    html: `<div class="photo-pin-wrap"><img class="photo-pin-thumb" src="${mem.img}" alt="${safeTitle}" onerror="this.src='https://placehold.co/72x72/1a1020/e4e4e7?text=Pin'"><span class="photo-pin-label">${mem.title}</span></div>`,
+                    iconSize: [148, 42],
+                    iconAnchor: [18, 21]
+                });
+                L.marker([mem.lat, mem.lng], { icon })
+                    .on('click', () => openEditMemoryModal(mem.id))
+                    .addTo(markersLayer);
+            });
+        }
+
+        function renderWorldMap() {
+            const container = document.getElementById('world-svg-container');
+            if (!container) return;
+            if (worldRendered && container.querySelector('svg')) return;
+            container.innerHTML = '<p class="text-xs text-blue-200/80">Loading world map...</p>';
+            ensureTopoJsonLoaded((ok) => {
+                if (!ok) {
+                    container.innerHTML = '<div class="text-center space-y-2"><p class="text-xs text-blue-200/80">World map library could not load.</p><button type="button" onclick="worldRendered=false; renderWorldMap();" class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-700 text-xs text-white">Retry</button></div>';
+                    return;
+                }
+                fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+                    .then(r => {
+                        if (!r.ok) throw new Error('Network error');
+                        return r.json();
+                    })
+                    .then(world => {
+                        const countries = topojson.feature(world, world.objects.countries).features;
+                        worldFeaturesCache = countries;
+                        const W = 960, H = 500;
+                        const project = (lon, lat) => [((lon + 180) / 360) * W, ((90 - lat) / 180) * H];
+                        const ringToPath = (ring) => {
+                            let d = '';
+                            for (let i = 0; i < ring.length; i++) {
+                                const [lon, lat] = ring[i];
+                                const [x, y] = project(lon, lat);
+                                if (i === 0 || Math.abs(lon - ring[i - 1][0]) > 180) {
+                                    d += `M${x.toFixed(1)},${y.toFixed(1)}`;
+                                } else {
+                                    d += `L${x.toFixed(1)},${y.toFixed(1)}`;
+                                }
+                            }
+                            return d;
+                        };
+                        const paths = countries.map(f => {
+                            const id = String(f.id || '');
+                            const name = String((f.properties && f.properties.name) || 'Unknown').replace(/'/g, "\\'");
+                            const fill = getCountryFill(id);
+                            let d = '';
+                            if (f.geometry && f.geometry.type === 'Polygon') {
+                                d = f.geometry.coordinates.map(ringToPath).join(' ');
+                            } else if (f.geometry && f.geometry.type === 'MultiPolygon') {
+                                d = f.geometry.coordinates.map(poly => poly.map(ringToPath).join(' ')).join(' ');
+                            }
+                            return `<path data-cid="${id}" d="${d}" fill="${fill}" stroke="#1e355e" stroke-width="0.6" class="cursor-pointer transition" onclick="toggleCountry('${id}', '${name}', this)"></path>`;
+                        }).join('');
+                        container.innerHTML = `<svg id="world-svg-el" viewBox="0 0 ${W} ${H}" class="w-full h-full max-h-full"><g id="world-map-group">${paths}</g></svg>`;
+                        const svgEl = document.getElementById('world-svg-el');
+                        if (svgEl) attachWorldPanHandlers(svgEl);
+                        applyWorldTransform();
+                        worldRendered = true;
+                        updateCountryBanner();
+                    })
+                    .catch(() => {
+                        container.innerHTML = '<div class="text-center space-y-2"><p class="text-xs text-blue-200/80">Could not load world map data.</p><button type="button" onclick="worldRendered=false; renderWorldMap();" class="px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-700 text-xs text-white">Retry</button></div>';
+                    });
+            });
+        }
+
+        function renderJournal() {
+            const list = document.getElementById('journal-list');
+            if (!list) return;
+            const filtered = [...memories]
+                .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+            const cards = filtered.map(mem => {
+                const dt = new Date(`${mem.date || '2025-01-01'}T00:00:00`);
+                const mon = dt.toLocaleString('en-US', { month: 'short' });
+                const day = String(dt.getDate()).padStart(2, '0');
+                const yr = dt.getFullYear();
+                const formattedTime = formatTime12h(mem.time);
+                const timeBadge = formattedTime ? ` • ${formattedTime}` : '';
+                if (mem.type === 'special') {
+                    return `
+                        <div class="flex items-start gap-3">
+                            <div class="w-14 shrink-0 rounded-2xl bg-zinc-900 border border-zinc-800 py-2 text-center">
+                                <p class="text-[10px] font-semibold text-zinc-400 uppercase">${mon}</p>
+                                <p class="text-lg font-extrabold text-white leading-tight">${day}</p>
+                                <p class="text-[10px] text-zinc-500">${yr}</p>
+                            </div>
+                            <div class="flex-1 rounded-2xl bg-gradient-to-r from-[#071f26] to-[#141417] border border-cyan-900/40 p-4 flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <span class="text-xl">✨</span>
+                                    <div class="min-w-0">
+                                        <p class="text-sm font-bold text-white truncate">${mem.title}</p>
+                                        ${formattedTime ? `<p class="text-[10px] text-cyan-300/80">${formattedTime}</p>` : ''}
+                                    </div>
+                                </div>
+                                <button type="button" onclick="openEditMemoryModal('${mem.id}')" class="px-3 py-1 rounded-full bg-zinc-800 text-xs font-semibold text-zinc-200 hover:text-white shrink-0">Edit</button>
+                            </div>
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="flex items-start gap-3">
+                        <div class="w-14 shrink-0 rounded-2xl bg-zinc-900 border border-zinc-800 py-2 text-center">
+                            <p class="text-[10px] font-semibold text-zinc-400 uppercase">${mon}</p>
+                            <p class="text-lg font-extrabold text-white leading-tight">${day}</p>
+                            <p class="text-[10px] text-zinc-500">${yr}</p>
+                        </div>
+                        <div class="flex-1 rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800">
+                            <img src="${mem.img}" alt="${mem.title}" class="w-full h-44 object-cover" onerror="this.src='https://placehold.co/600x360/18181b/e4e4e7?text=Memory'">
+                            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <p class="text-sm font-bold text-white truncate flex items-center gap-1.5">${mem.title} ${mem.metIrl ? '<span class="px-1.5 py-0.5 rounded-full bg-pink-500/20 text-pink-300 text-[9px] font-bold">IRL</span>' : ''}</p>
+                                    <p class="text-[11px] text-zinc-400 truncate">${mem.place || ''}${timeBadge}</p>
+                                </div>
+                                <button type="button" onclick="openEditMemoryModal('${mem.id}')" class="px-3 py-1 rounded-full bg-zinc-800 text-xs font-semibold text-zinc-200 hover:text-white shrink-0">Edit</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const startDt = new Date(`${coupleStatsConfig.startDate || '2024-10-01'}T00:00:00`);
+            const sMon = startDt.toLocaleString('en-US', { month: 'short' });
+            const sDay = String(startDt.getDate()).padStart(2, '0');
+            const sYr = startDt.getFullYear();
+
+            const beginningCard = `
+                <div class="flex items-start gap-3">
+                    <div class="w-14 shrink-0 rounded-2xl bg-zinc-900 border border-zinc-800 py-2 text-center">
+                        <p class="text-[10px] font-semibold text-zinc-400 uppercase">${sMon}</p>
+                        <p class="text-lg font-extrabold text-white leading-tight">${sDay}</p>
+                        <p class="text-[10px] text-zinc-500">${sYr}</p>
+                    </div>
+                    <div class="flex-1 rounded-2xl bg-gradient-to-r from-[#2c131d] to-[#1a1418] border border-pink-900/40 p-4 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="text-2xl">💕</span>
+                            <div class="min-w-0">
+                                <p class="text-sm font-bold text-white truncate">${coupleStatsConfig.startTitle || 'The beginning'}</p>
+                                <p class="text-[10px] text-pink-300/80">${getDaysTogether()} days ago${coupleStatsConfig.startTime && coupleStatsConfig.startTime !== '00:00' ? ' • ' + formatTime12h(coupleStatsConfig.startTime) : ''}</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="openEditBeginningModal()" class="px-3 py-1 rounded-full bg-pink-500/20 border border-pink-500/40 text-xs font-semibold text-pink-200 hover:text-white shrink-0">Edit</button>
+                    </div>
+                </div>
+            `;
+
+            list.innerHTML = (cards || '<p class="text-xs text-zinc-500 text-center py-4">No entries yet.</p>') + beginningCard;
+        }
+
+        function jumpToTodayCalendar() {
+            calendarCursor = new Date();
+            selectedCalendarDate = calendarCursor.toISOString().slice(0, 10);
+            calendarViewMode = 'month';
+            renderCalendar();
+        }
+
+        function cycleCalendarMode() {
+            calendarViewMode = calendarViewMode === 'years' ? 'year' : (calendarViewMode === 'year' ? 'month' : 'years');
+            selectedCalendarDate = '';
+            renderCalendar();
+        }
+
+        function selectCalendarDate(dateStr) {
+            selectedCalendarDate = dateStr;
+            renderCalendar();
+        }
+
+        function renderCalendarMemoryList(label, list, includeBeginning) {
+            let out = '';
+            if (includeBeginning) {
+                const startDate = coupleStatsConfig.startDate || '2024-10-01';
+                out += `
+                    <div class="rounded-2xl bg-gradient-to-r from-[#2c131d] to-[#1a1418] border border-pink-900/40 p-3 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xl">💕</span>
+                            <div>
+                                <p class="text-sm font-bold text-white">${coupleStatsConfig.startTitle || 'The beginning'}</p>
+                                <p class="text-[11px] text-pink-300/80">${startDate}${coupleStatsConfig.startTime && coupleStatsConfig.startTime !== '00:00' ? ' • ' + formatTime12h(coupleStatsConfig.startTime) : ''}</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="openEditBeginningModal()" class="px-3 py-1 rounded-full bg-pink-500/20 text-xs font-bold text-pink-300 shrink-0">Edit</button>
+                    </div>
+                `;
+            }
+            out += list.map(mem => `
+                <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-3 flex items-center gap-3">
+                    <img src="${mem.img}" alt="${mem.title}" class="w-12 h-12 rounded-xl object-cover shrink-0" onerror="this.src='https://placehold.co/80x80/18181b/e4e4e7?text=Mem'">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-bold text-white truncate">${mem.type === 'special' ? '✨ ' : ''}${mem.title}</p>
+                        <p class="text-[11px] text-zinc-400 truncate">${mem.date}${mem.time ? ' • ' + formatTime12h(mem.time) : ''}</p>
+                    </div>
+                    <button type="button" onclick="openEditMemoryModal('${mem.id}')" class="px-3 py-1 rounded-full bg-zinc-800 text-xs font-semibold text-zinc-200 shrink-0">Edit</button>
+                </div>
+            `).join('');
+            return out
+                ? `<p class="text-[11px] font-bold uppercase tracking-wide text-zinc-400 px-1 pt-1">${label}</p>` + out
+                : `<p class="text-xs text-zinc-500 text-center py-2">No memories in ${label}</p>`;
+        }
+
+        function renderCalendar() {
+            const titleEl = document.getElementById('cal-header-title');
+            const subEl = document.getElementById('cal-header-sub');
+            const modeBtn = document.getElementById('cal-view-mode-text');
+            const content = document.getElementById('calendar-content');
+            const dayBox = document.getElementById('calendar-day-memories');
+            if (!content || !dayBox) return;
+
+            const currentYear = calendarCursor.getFullYear();
+            const currentMonth = calendarCursor.getMonth();
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const startDate = coupleStatsConfig.startDate || '2024-10-01';
+
+            if (calendarViewMode === 'years') {
+                if (titleEl) titleEl.textContent = 'Years';
+                if (subEl) subEl.textContent = 'Tap a year to view all 12 months';
+                if (modeBtn) modeBtn.textContent = 'Year';
+                const maxYr = Math.max(2027, new Date().getFullYear());
+                let html = '<div class="grid grid-cols-2 gap-3">';
+                for (let y = 2024; y <= maxYr; y++) {
+                    const isStartYr = startDate.startsWith(String(y));
+                    const count = memories.filter(m => (m.date || '').startsWith(String(y))).length + (isStartYr ? 1 : 0);
+                    html += `
+                        <button type="button" onclick="calendarCursor.setFullYear(${y}); selectedCalendarDate=''; calendarViewMode='year'; renderCalendar();" class="p-5 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 text-left">
+                            <p class="text-xl font-extrabold text-white">${y}</p>
+                            <p class="text-xs text-zinc-400 mt-1">${count} event${count === 1 ? '' : 's'}</p>
+                        </button>
+                    `;
+                }
+                html += '</div>';
+                content.innerHTML = html;
+                dayBox.innerHTML = '';
+                return;
+            }
+
+            if (calendarViewMode === 'year') {
+                if (titleEl) titleEl.textContent = String(currentYear);
+                if (subEl) subEl.textContent = 'Tap a month to see dates';
+                if (modeBtn) modeBtn.textContent = 'Month';
+                let html = '<div class="grid grid-cols-3 gap-2.5">';
+                const startPrefix = startDate.slice(0, 7);
+                for (let m = 0; m < 12; m++) {
+                    const prefix = `${currentYear}-${String(m + 1).padStart(2, '0')}`;
+                    const count = memories.filter(item => (item.date || '').startsWith(prefix)).length + (prefix === startPrefix ? 1 : 0);
+                    html += `
+                        <button type="button" onclick="calendarCursor.setMonth(${m}); selectedCalendarDate=''; calendarViewMode='month'; renderCalendar();" class="p-3 rounded-2xl bg-zinc-900 border ${count > 0 ? 'border-pink-500/50' : 'border-zinc-800'} text-center">
+                            <p class="text-sm font-bold text-white">${months[m]}</p>
+                            <p class="text-[10px] ${count > 0 ? 'text-pink-400' : 'text-zinc-500'} mt-0.5">${count} pin${count === 1 ? '' : 's'}</p>
+                        </button>
+                    `;
+                }
+                html += '</div>';
+                content.innerHTML = html;
+                const yrPrefix = String(currentYear);
+                const yrMems = memories.filter(m => (m.date || '').startsWith(yrPrefix)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+                dayBox.innerHTML = renderCalendarMemoryList(`All in ${currentYear}`, yrMems, startDate.startsWith(yrPrefix));
+                return;
+            }
+
+            const fullMonthName = calendarCursor.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+            if (titleEl) titleEl.textContent = fullMonthName;
+            if (subEl) subEl.textContent = 'Tap a date to view or add memories';
+            if (modeBtn) modeBtn.textContent = 'Years';
+
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            let html = `<div class="grid grid-cols-7 gap-1 text-center text-[10px] text-zinc-500 font-semibold mb-2">
+                <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+            </div><div class="grid grid-cols-7 gap-1.5">`;
+
+            for (let i = 0; i < firstDay; i++) html += '<div></div>';
+            for (let d = 1; d <= daysInMonth; d++) {
+                const ds = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const isBeginning = ds === startDate;
+                const hasMem = memories.some(m => m.date === ds) || isBeginning;
+                const isSel = selectedCalendarDate === ds;
+                html += `
+                    <button type="button" onclick="selectCalendarDate('${ds}')" class="aspect-square rounded-xl flex flex-col items-center justify-center text-xs font-bold border ${isSel ? 'bg-pink-500 border-pink-400 text-white' : (hasMem ? 'bg-pink-500/20 border-pink-500/40 text-pink-200' : 'bg-zinc-900 border-zinc-800 text-zinc-300')}">
+                        <span>${d}</span>
+                        ${hasMem ? `<span class="w-1 h-1 rounded-full ${isSel ? 'bg-white' : 'bg-pink-400'} mt-0.5"></span>` : ''}
+                    </button>
+                `;
+            }
+            html += '</div>';
+            content.innerHTML = html;
+
+            if (selectedCalendarDate) {
+                const isBeginningDay = selectedCalendarDate === startDate;
+                const dayMems = memories.filter(m => m.date === selectedCalendarDate);
+                if (dayMems.length === 0 && !isBeginningDay) {
+                    dayBox.innerHTML = `
+                        <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-bold text-white">${selectedCalendarDate}</p>
+                                <p class="text-[11px] text-zinc-400">No memories on this day</p>
+                            </div>
+                            <button type="button" onclick="openAddModal(false)" class="px-3.5 py-1.5 rounded-full bg-pink-500 text-white text-xs font-bold">+ Add</button>
+                        </div>
+                    `;
+                } else {
+                    dayBox.innerHTML = renderCalendarMemoryList(selectedCalendarDate, dayMems, isBeginningDay);
+                }
+            } else {
+                const moPrefix = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`;
+                const moMems = memories.filter(m => (m.date || '').startsWith(moPrefix)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+                dayBox.innerHTML = renderCalendarMemoryList(`All in ${fullMonthName}`, moMems, startDate.startsWith(moPrefix));
+            }
+        }
+
+        function renderAll() {
+            renderStats();
+            renderBdMap();
+            renderJournal();
+            renderMapPins();
+            renderCalendar();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+            setInterval(updateLiveTogetherTimer, 1000);
+        });
+    </script>
 </body>
-</html>    
+</html>
+```
