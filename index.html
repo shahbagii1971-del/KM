@@ -1,4 +1,16 @@
-```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#100914">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="KM">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231e1024'/%3E%3Ctext x='50' y='64' font-family='system-ui,sans-serif' font-size='44' font-weight='800' fill='%23f472b6' text-anchor='middle'%3EKM%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231e1024'/%3E%3Ctext x='50' y='64' font-family='system-ui,sans-serif' font-size='44' font-weight='800' fill='%23f472b6' text-anchor='middle'%3EKM%3C/text%3E%3C/svg%3E">
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22KM%20%E2%80%94%20Khalid%20%26%20Muskan%22%2C%22short_name%22%3A%22KM%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23100914%22%2C%22theme_color%22%3A%22%23100914%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520192%2520192%27%253E%253Crect%2520width%3D%27192%2527%2520height%3D%27192%2527%2520rx%3D%2748%2527%2520fill%3D%27%25231e1024%27%2F%253E%253Ctext%2520x%3D%2796%2527%2520y%3D%27122%2527%2520font-family%3D%27system-ui%2Csans-serif%27%2520font-size%3D%2782%2527%2520font-weight%3D%27800%27%2520fill%3D%27%2523f472b6%27%2520text-anchor%3D%27middle%27%253EKM%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
     <title>KM — Khalid & Muskan</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -302,31 +314,4 @@
                     <i class="fa-solid fa-globe"></i>
                 </button>
             </div>
-            <button type="button" onclick="openAddModal(false)" class="pointer-events-auto w-11 h-11 rounded-full bg-zinc-900/90 border border-zinc-700/70 text-white flex items-center justify-center shadow-lg">
-                <i class="fa-solid fa-plus"></i>
-            </button>
-        </div>
-        <div id="leaflet-map"></div>
-        <div id="map-picker-overlay" class="hidden pointer-events-none absolute inset-0 z-[520] flex items-center justify-center">
-            <div class="-translate-y-5 flex flex-col items-center">
-                <i class="fa-solid fa-location-dot text-4xl text-pink-500 drop-shadow-[0_4px_12px_rgba(236,72,153,0.85)]"></i>
-                <div class="w-2.5 h-1 rounded-full bg-black/60 blur-[1px]"></div>
-            </div>
-        </div>
-        <div id="map-picker-bar" class="hidden absolute bottom-6 inset-x-4 z-[530] flex items-center gap-2">
-            <button type="button" onclick="cancelMapPicker()" class="px-4 py-3 rounded-2xl bg-zinc-900/95 border border-zinc-700 text-zinc-200 text-xs font-bold shadow-xl">Cancel</button>
-            <button type="button" onclick="confirmMapPicker()" class="flex-1 py-3 rounded-2xl bg-pink-500 hover:bg-pink-400 text-white text-sm font-bold shadow-xl">Confirm this spot</button>
-        </div>
-    </section>
-
-    <!-- WORLD MAP VIEW (FULL-SCREEN) -->
-    <section id="view-world" class="hidden fixed inset-0 bottom-16 z-20 bg-[#1e355e] flex flex-col">
-        <div class="absolute top-4 inset-x-4 z-[500] flex items-center justify-between pointer-events-none">
-            <button type="button" onclick="switchTab('home')" class="pointer-events-auto w-11 h-11 rounded-full bg-zinc-900/90 border border-zinc-700/70 text-white flex items-center justify-center shadow-lg">
-                <i class="fa-solid fa-chevron-left"></i>
-            </button>
-            <div class="pointer-events-auto flex items-center p-1 rounded-full bg-zinc-900/90 border border-zinc-700/70 shadow-lg">
-                <button type="button" onclick="switchTab('map')" class="px-5 py-2 rounded-full text-zinc-400 text-sm">
-                    <i class="fa-regular fa-image"></i>
-                </button>
-                <button type="button" onclick="switchTab('world')" class="px-5 py-2 rounded-full bg-zinc-700/80 text-white text-
+            <button type="button" onclick="openAddModal(false)" class="pointer-events-auto w-11 h-11 rounded-full bg-zinc-900/90 border border-zinc-700/70 text-white flex items-center justify-center
