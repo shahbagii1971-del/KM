@@ -1,8 +1,10 @@
 javascript
-const CACHE_NAME = 'km-app-v9';
+// ... existing code ...
+const CACHE_NAME = 'km-app-v12';
 const TILE_CACHE = 'km-tiles-v1';
 const WORLD_URLS = [
     'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json',
+    'https://unpkg.com/world-atlas@2/countries-110m.json',
     'https://unpkg.com/topojson-client@3/dist/topojson-client.min.js'
 ];
 const APP_SHELL = [
@@ -42,6 +44,25 @@ self.addEventListener('activate', (e) => {
     self.clients.claim();
 });
 
+async function matchAnyCache(req) {
+    const exact = await caches.match(req, { ignoreSearch: true });
+    if (exact) return exact;
+    if (req.url.includes('countries-110m.json')) {
+        for (const u of [
+            'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json',
+            'https://unpkg.com/world-atlas@2/countries-110m.json'
+        ]) {
+            const hit = await caches.match(u);
+            if (hit) return hit;
+        }
+    }
+    if (req.url.includes('topojson-client')) {
+        const hit = await caches.match('https://unpkg.com/topojson-client@3/dist/topojson-client.min.js');
+        if (hit) return hit;
+    }
+    return null;
+}
+
 self.addEventListener('fetch', (e) => {
     const req = e.request;
     if (req.method !== 'GET') return;
@@ -77,33 +98,15 @@ self.addEventListener('fetch', (e) => {
                             if (res && res.status === 200) cache.put(req, res.clone());
                             return res;
                         })
-                        .catch(() => cached || Response.error());
+                        .catch(() => cached || new Response('', { status: 504 }));
                 })
             )
         );
         return;
     }
 
-    if (req.url.includes('world-atlas') || req.url.includes('topojson-client')) {
-        e.respondWith(
-            caches.match(req, { ignoreSearch: true }).then((cached) => {
-                if (cached) return cached;
-                return fetch(req)
-                    .then((res) => {
-                        if (res && res.ok) {
-                            const copy = res.clone();
-                            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
-                        }
-                        return res;
-                    })
-                    .catch(() => cached || Response.error());
-            })
-        );
-        return;
-    }
-
     e.respondWith(
-        caches.match(req, { ignoreSearch: true }).then((cached) => {
+        matchAnyCache(req).then((cached) => {
             if (cached) return cached;
             return fetch(req)
                 .then((res) => {
@@ -113,7 +116,7 @@ self.addEventListener('fetch', (e) => {
                     }
                     return res;
                 })
-                .catch(() => cached || Response.error());
+                .catch(() => cached || new Response('', { status: 504 }));
         })
     );
 });
