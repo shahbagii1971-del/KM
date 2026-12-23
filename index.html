@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Khalid & Muskan</title>
+    <title>KM — Our Memories</title>
     <meta name="theme-color" content="#1f0b18">
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" type="image/png" href="./icon-192.png">
@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/topojson-client@3/dist/topojson-client.min.js"></script>
     <style>
         html, body {
             background-color: #160a14;
@@ -640,7 +641,7 @@
 
         function getFlagHtml(id) {
             if (String(id) === '364') {
-                return `<svg class="w-7 h-5 rounded-[3px] overflow-hidden border border-white/25 shrink-0" viewBox="0 0 60 40" aria-label="Iran Lion and Sun Flag"><rect width="60" height="13.3" y="0" fill="#239f40"/><rect width="60" height="13.4" y="13.3" fill="#ffffff"/><rect width="60" height="13.3" y="26.7" fill="#da0000"/><circle cx="31" cy="18.2" r="3.2" fill="#d4a017"/><path d="M31 13.6l.5 1.6-.5.3-.5-.3zM34.3 15l-.8 1.4-.5-.2.2-.6zM27.7 15l1.1.6.2.6-.5.2zM35.5 18.2l-1.5.5-.3-.5.3-.5zM26.5 18.2l1.5-.5.3.5-.3.5z" fill="#d4a017"/><path d="M23.5 22.8h12.2v1.2H23.5z" fill="#c59212"/><path d="M24.2 22.6c0-2.1 1.7-3.4 4.1-3.4h2.8c1.9 0 3.2-.8 3.6-2.1.4 1.3.1 2.7-.6 3.6l.7 1.9h-1.8l-.6-1.4c-.7.3-1.6.4-2.5.4h-2.1l-.9 1.4h-2.7z" fill="#c59212"/><path d="M25.1 20.1c-.9-.4-1.5-1.2-1.4-2.2.1-.6.6-1 1.1-.8" stroke="#c59212" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M34.6 18.8l3.1-3.8" stroke="#c59212" stroke-width="1.1" stroke-linecap="round"/></svg>`;
+                return `<svg class="w-7 h-5 rounded-[3px] overflow-hidden border border-white/25 shrink-0" viewBox="0 0 60 40" aria-label="Iran Lion and Sun Flag"><rect width="60" height="13.3" y="0" fill="#239f40"/><rect width="60" height="13.4" y="13.3" fill="#ffffff"/><rect width="60" height="13.3" y="26.7" fill="#da0000"/><circle cx="31" cy="18.2" r="3.2" fill="#d4a017"/><path d="M31 13.6l.5 1.6-.5.3-.5-.3zM34.3 15l-.8 1.4-.5-.2.2-.6zM27.7 15l1.1.6.2.6-.5.2zM35.5 18.2l-1.5.5-.3-.5.3-.5zM26.5 18.2l1.5-.5.3.5-.3.5z" fill="#d4a017"/><path d="M23.5 22.8h12.2v1.2H23.5z" fill="#c59212"/><path d="M24.2 22.6c0-2.1 1.7-3.4 4.1-3.4h2.8c1.9 0 3.2-.8 3.6-2.1.4 1.3.1 2.7-.6 3.6l.7 1.9h-1.8l-.6-1.4c-.7.3-1.6.4-2.5.4h-2.1l-.9 1.4h-2.7z" fill="#c59212"/><path d="M25.1 20.1c-.9-.4-1.5-1.2-1.4-2.2.1-.6.6-1 1.1-.8" stroke="#c59212" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M34.6 18.8l3.1-3.8" stroke="#c59212" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg>`;
             }
             const code = ISO_NUMERIC_TO_ALPHA2[String(id)];
             if (code) {
@@ -1219,72 +1220,83 @@
             const c = document.getElementById('world-svg-container');
             if (!c || (worldRendered && c.querySelector('svg'))) return;
             c.innerHTML = '<p class="text-xs text-blue-200/80">Loading world map...</p>';
-            const run = () => {
-                fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(r => r.json()).then(world => {
-                    const countries = topojson.feature(world, world.objects.countries).features;
-                    const W = 960, H = 500;
-                    const proj = (lon, lat) => [((lon + 180) / 360) * W, ((90 - lat) / 180) * H];
-                    const ringPath = ring => ring.map(([lon, lat], i) => { const [x, y] = proj(lon, lat); return `${i === 0 || Math.abs(lon - ring[i-1][0]) > 180 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`; }).join('');
-                    const paths = countries.map(f => {
-                        const id = String(f.id || '');
-                        const name = String(f.properties?.name || 'Unknown').replace(/'/g, "\\'");
-                        let d = '';
-                        if (f.geometry?.type === 'Polygon') d = f.geometry.coordinates.map(ringPath).join(' ');
-                        else if (f.geometry?.type === 'MultiPolygon') d = f.geometry.coordinates.map(p => p.map(ringPath).join(' ')).join(' ');
-                        return `<path data-cid="${id}" d="${d}" fill="${getCountryFill(id)}" stroke="#1e355e" stroke-width="0.6" class="cursor-pointer" onclick="toggleCountry('${id}','${name}',this)"></path>`;
-                    }).join('');
-                    c.innerHTML = `<svg id="world-svg-el" viewBox="0 0 ${W} ${H}" class="w-full h-full"><g id="world-map-group">${paths}</g></svg>`;
-                    const svg = document.getElementById('world-svg-el');
-                    let drag = false, sx = 0, sy = 0, ox = 0, oy = 0, pinchDist = 0, pinchScale = 1, raf = 0;
-                    const schedule = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; applyWorldTransform(); }); };
-                    svg.addEventListener('wheel', e => {
+            const drawWorld = (world) => {
+                const countries = topojson.feature(world, world.objects.countries).features;
+                const W = 960, H = 500;
+                const proj = (lon, lat) => [((lon + 180) / 360) * W, ((90 - lat) / 180) * H];
+                const ringPath = ring => ring.map(([lon, lat], i) => { const [x, y] = proj(lon, lat); return `${i === 0 || Math.abs(lon - ring[i-1][0]) > 180 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`; }).join('');
+                const paths = countries.map(f => {
+                    const id = String(f.id || '');
+                    const name = String(f.properties?.name || 'Unknown').replace(/'/g, "\\'");
+                    let d = '';
+                    if (f.geometry?.type === 'Polygon') d = f.geometry.coordinates.map(ringPath).join(' ');
+                    else if (f.geometry?.type === 'MultiPolygon') d = f.geometry.coordinates.map(p => p.map(ringPath).join(' ')).join(' ');
+                    return `<path data-cid="${id}" d="${d}" fill="${getCountryFill(id)}" stroke="#1e355e" stroke-width="0.6" class="cursor-pointer" onclick="toggleCountry('${id}','${name}',this)"></path>`;
+                }).join('');
+                c.innerHTML = `<svg id="world-svg-el" viewBox="0 0 ${W} ${H}" class="w-full h-full"><g id="world-map-group">${paths}</g></svg>`;
+                const svg = document.getElementById('world-svg-el');
+                let drag = false, sx = 0, sy = 0, ox = 0, oy = 0, pinchDist = 0, pinchScale = 1, raf = 0;
+                const schedule = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; applyWorldTransform(); }); };
+                svg.addEventListener('wheel', e => {
+                    e.preventDefault();
+                    const r = svg.getBoundingClientRect();
+                    const px = e.clientX - r.left, py = e.clientY - r.top;
+                    const next = Math.max(1, Math.min(12, worldZoomState.scale * (e.deltaY < 0 ? 1.25 : 0.8)));
+                    const k = next / worldZoomState.scale;
+                    worldZoomState.x = px - (px - worldZoomState.x) * k;
+                    worldZoomState.y = py - (py - worldZoomState.y) * k;
+                    worldZoomState.scale = next;
+                    if (next === 1) { worldZoomState.x = 0; worldZoomState.y = 0; }
+                    schedule();
+                }, { passive: false });
+                svg.addEventListener('touchstart', e => {
+                    if (e.touches.length === 2) {
+                        pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+                        pinchScale = worldZoomState.scale; ox = worldZoomState.x; oy = worldZoomState.y;
+                    } else if (e.touches.length === 1) {
+                        drag = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY; ox = worldZoomState.x; oy = worldZoomState.y;
+                    }
+                }, { passive: true });
+                svg.addEventListener('touchmove', e => {
+                    if (e.touches.length === 2 && pinchDist > 0) {
                         e.preventDefault();
+                        const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
                         const r = svg.getBoundingClientRect();
-                        const px = e.clientX - r.left, py = e.clientY - r.top;
-                        const next = Math.max(1, Math.min(12, worldZoomState.scale * (e.deltaY < 0 ? 1.25 : 0.8)));
-                        const k = next / worldZoomState.scale;
-                        worldZoomState.x = px - (px - worldZoomState.x) * k;
-                        worldZoomState.y = py - (py - worldZoomState.y) * k;
-                        worldZoomState.scale = next;
-                        if (next === 1) { worldZoomState.x = 0; worldZoomState.y = 0; }
+                        const mx = (e.touches[0].clientX + e.touches[1].clientX)/2 - r.left, my = (e.touches[0].clientY + e.touches[1].clientY)/2 - r.top;
+                        const next = Math.max(1, Math.min(12, pinchScale * (dist / pinchDist)));
+                        const k = next / pinchScale;
+                        worldZoomState.x = mx - (mx - ox) * k; worldZoomState.y = my - (my - oy) * k; worldZoomState.scale = next;
                         schedule();
-                    }, { passive: false });
-                    svg.addEventListener('touchstart', e => {
-                        if (e.touches.length === 2) {
-                            pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-                            pinchScale = worldZoomState.scale; ox = worldZoomState.x; oy = worldZoomState.y;
-                        } else if (e.touches.length === 1) {
-                            drag = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY; ox = worldZoomState.x; oy = worldZoomState.y;
-                        }
-                    }, { passive: true });
-                    svg.addEventListener('touchmove', e => {
-                        if (e.touches.length === 2 && pinchDist > 0) {
-                            e.preventDefault();
-                            const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-                            const r = svg.getBoundingClientRect();
-                            const mx = (e.touches[0].clientX + e.touches[1].clientX)/2 - r.left, my = (e.touches[0].clientY + e.touches[1].clientY)/2 - r.top;
-                            const next = Math.max(1, Math.min(12, pinchScale * (dist / pinchDist)));
-                            const k = next / pinchScale;
-                            worldZoomState.x = mx - (mx - ox) * k; worldZoomState.y = my - (my - oy) * k; worldZoomState.scale = next;
-                            schedule();
-                        } else if (e.touches.length === 1 && drag) {
-                            e.preventDefault();
-                            worldZoomState.x = ox + (e.touches[0].clientX - sx) * 2.2;
-                            worldZoomState.y = oy + (e.touches[0].clientY - sy) * 2.2;
-                            schedule();
-                        }
-                    }, { passive: false });
-                    svg.addEventListener('touchend', () => { drag = false; pinchDist = 0; });
-                    svg.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; drag = true; sx = e.clientX; sy = e.clientY; ox = worldZoomState.x; oy = worldZoomState.y; });
-                    window.addEventListener('pointermove', e => {
-                        if (!drag) return;
-                        worldZoomState.x = ox + (e.clientX - sx) * 2.2;
-                        worldZoomState.y = oy + (e.clientY - sy) * 2.2;
+                    } else if (e.touches.length === 1 && drag) {
+                        e.preventDefault();
+                        worldZoomState.x = ox + (e.touches[0].clientX - sx) * 2.2;
+                        worldZoomState.y = oy + (e.touches[0].clientY - sy) * 2.2;
                         schedule();
-                    });
-                    window.addEventListener('pointerup', () => { drag = false; });
-                    worldRendered = true; applyWorldTransform();
+                    }
+                }, { passive: false });
+                svg.addEventListener('touchend', () => { drag = false; pinchDist = 0; });
+                svg.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; drag = true; sx = e.clientX; sy = e.clientY; ox = worldZoomState.x; oy = worldZoomState.y; });
+                window.addEventListener('pointermove', e => {
+                    if (!drag) return;
+                    worldZoomState.x = ox + (e.clientX - sx) * 2.2;
+                    worldZoomState.y = oy + (e.clientY - sy) * 2.2;
+                    schedule();
                 });
+                window.addEventListener('pointerup', () => { drag = false; });
+                worldRendered = true; applyWorldTransform();
+            };
+            const run = () => {
+                const cached = localStorage.getItem('kmWorldAtlasCacheV1');
+                if (cached) {
+                    try { drawWorld(JSON.parse(cached)); return; } catch {}
+                }
+                fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+                    .then(r => r.json())
+                    .then(world => {
+                        try { localStorage.setItem('kmWorldAtlasCacheV1', JSON.stringify(world)); } catch {}
+                        drawWorld(world);
+                    })
+                    .catch(() => { c.innerHTML = '<p class="text-xs text-blue-200/80">Open once while online to cache the map.</p>'; });
             };
             if (typeof topojson !== 'undefined') run();
             else { const s = document.createElement('script'); s.src = 'https://unpkg.com/topojson-client@3/dist/topojson-client.min.js'; s.onload = run; document.head.appendChild(s); }
@@ -1539,6 +1551,12 @@
             initCalendarSwipe();
             renderAll();
             setInterval(updateLiveTogetherTimer, 1000);
+            if (!localStorage.getItem('kmWorldAtlasCacheV1')) {
+                fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+                    .then(r => r.json())
+                    .then(world => { try { localStorage.setItem('kmWorldAtlasCacheV1', JSON.stringify(world)); } catch {} })
+                    .catch(() => {});
+            }
         });
     </script>
     <script type="module">
