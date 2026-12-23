@@ -1,11 +1,19 @@
 javascript
-const CACHE_NAME = 'km-app-v3';
+const CACHE_NAME = 'km-app-v4';
 const TILE_CACHE = 'km-tiles-v1';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
     e.waitUntil(
-        caches.open(CACHE_NAME).then((c) => c.addAll(APP_SHELL).catch(() => {}))
+        caches.open(CACHE_NAME).then((cache) =>
+            Promise.all(
+                APP_SHELL.map((url) =>
+                    fetch(url, { cache: 'reload' })
+                        .then((res) => (res && res.ok ? cache.put(url, res) : null))
+                        .catch(() => null)
+                )
+            )
+        )
     );
     self.skipWaiting();
 });
@@ -29,7 +37,7 @@ self.addEventListener('fetch', (e) => {
 
     if (req.mode === 'navigate') {
         e.respondWith(
-            caches.match('./index.html').then((cachedShell) => {
+            caches.match('./index.html', { ignoreSearch: true }).then((cachedShell) => {
                 const networkFetch = fetch(req)
                     .then((res) => {
                         if (res && res.status === 200) {
@@ -38,7 +46,8 @@ self.addEventListener('fetch', (e) => {
                         }
                         return res;
                     })
-                    .catch(() => cachedShell || caches.match('./'));
+                    .catch(() => cachedShell || caches.match('./', { ignoreSearch: true }));
+
                 return cachedShell || networkFetch;
             })
         );
@@ -64,7 +73,7 @@ self.addEventListener('fetch', (e) => {
     }
 
     e.respondWith(
-        caches.match(req).then((cached) => {
+        caches.match(req, { ignoreSearch: true }).then((cached) => {
             if (cached) return cached;
             return fetch(req)
                 .then((res) => {
