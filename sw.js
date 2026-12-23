@@ -1,18 +1,31 @@
 javascript
-const CACHE_NAME = 'km-app-v4';
+const CACHE_NAME = 'km-app-v5';
 const TILE_CACHE = 'km-tiles-v1';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const CDN_ASSETS = [
+    'https://cdn.tailwindcss.com',
+    'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css',
+    'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
+    'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
+    'https://unpkg.com/topojson-client@3/dist/topojson-client.min.js',
+    'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json'
+];
 
 self.addEventListener('install', (e) => {
     e.waitUntil(
         caches.open(CACHE_NAME).then((cache) =>
-            Promise.all(
-                APP_SHELL.map((url) =>
+            Promise.all([
+                ...APP_SHELL.map((url) =>
                     fetch(url, { cache: 'reload' })
                         .then((res) => (res && res.ok ? cache.put(url, res) : null))
                         .catch(() => null)
+                ),
+                ...CDN_ASSETS.map((url) =>
+                    fetch(url)
+                        .then((res) => (res && (res.ok || res.type === 'opaque') ? cache.put(url, res) : null))
+                        .catch(() => null)
                 )
-            )
+            ])
         )
     );
     self.skipWaiting();
@@ -77,7 +90,7 @@ self.addEventListener('fetch', (e) => {
             if (cached) return cached;
             return fetch(req)
                 .then((res) => {
-                    if (res && res.status === 200) {
+                    if (res && (res.status === 200 || res.type === 'opaque')) {
                         const copy = res.clone();
                         caches.open(CACHE_NAME).then((c) => c.put(req, copy));
                     }
