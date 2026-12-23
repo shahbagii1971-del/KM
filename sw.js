@@ -1,12 +1,22 @@
 javascript
-const CACHE_NAME = 'km-app-v6';
+const CACHE_NAME = 'km-app-v7';
 const TILE_CACHE = 'km-tiles-v1';
-const APP_SHELL = ['./', './index.html', './manifest.json'];
+const APP_SHELL = [
+    './',
+    './index.html',
+    './manifest.json',
+    'https://unpkg.com/topojson-client@3/dist/topojson-client.min.js',
+    'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json'
+];
 
 self.addEventListener('install', (e) => {
     e.waitUntil(
         caches.open(CACHE_NAME).then((cache) =>
-            cache.addAll(APP_SHELL)
+            Promise.all(
+                APP_SHELL.map((url) =>
+                    cache.add(url).catch(() => {})
+                )
+            )
         )
     );
     self.skipWaiting();
@@ -69,7 +79,7 @@ self.addEventListener('fetch', (e) => {
         return;
     }
 
-    // Everything else (Tailwind, FontAwesome, Leaflet, icons, images)
+    // Everything else (Tailwind, FontAwesome, Leaflet, World Map, icons, images)
     // Cache-first so it works offline after one online load
     e.respondWith(
         caches.match(req, { ignoreSearch: true }).then((cached) => {
