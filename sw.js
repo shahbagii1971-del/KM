@@ -1,5 +1,5 @@
 javascript
-const CACHE_NAME = 'km-app-v2';
+const CACHE_NAME = 'km-app-v3';
 const TILE_CACHE = 'km-tiles-v1';
 const APP_SHELL = ['./', './index.html', './manifest.json'];
 
