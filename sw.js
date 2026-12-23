@@ -1,31 +1,12 @@
 javascript
-const CACHE_NAME = 'km-app-v5';
+const CACHE_NAME = 'km-app-v6';
 const TILE_CACHE = 'km-tiles-v1';
-const APP_SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
-const CDN_ASSETS = [
-    'https://cdn.tailwindcss.com',
-    'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css',
-    'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
-    'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
-    'https://unpkg.com/topojson-client@3/dist/topojson-client.min.js',
-    'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json'
-];
+const APP_SHELL = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (e) => {
     e.waitUntil(
         caches.open(CACHE_NAME).then((cache) =>
-            Promise.all([
-                ...APP_SHELL.map((url) =>
-                    fetch(url, { cache: 'reload' })
-                        .then((res) => (res && res.ok ? cache.put(url, res) : null))
-                        .catch(() => null)
-                ),
-                ...CDN_ASSETS.map((url) =>
-                    fetch(url)
-                        .then((res) => (res && (res.ok || res.type === 'opaque') ? cache.put(url, res) : null))
-                        .catch(() => null)
-                )
-            ])
+            cache.addAll(APP_SHELL)
         )
     );
     self.skipWaiting();
@@ -48,27 +29,30 @@ self.addEventListener('fetch', (e) => {
     const req = e.request;
     if (req.method !== 'GET') return;
 
+    // App shell (index.html) - always serve cached if offline
     if (req.mode === 'navigate') {
         e.respondWith(
-            caches.match('./index.html', { ignoreSearch: true }).then((cachedShell) => {
-                const networkFetch = fetch(req)
-                    .then((res) => {
-                        if (res && res.status === 200) {
-                            const copy = res.clone();
-                            caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy));
-                        }
-                        return res;
-                    })
-                    .catch(() => cachedShell || caches.match('./', { ignoreSearch: true }));
-
-                return cachedShell || networkFetch;
-            })
+            fetch(req)
+                .then((res) => {
+                    if (res && res.status === 200) {
+                        const copy = res.clone();
+                        caches.open(CACHE_NAME).then((c) => {
+                            c.put('./index.html', copy.clone());
+                            c.put('./', copy);
+                        });
+                    }
+                    return res;
+                })
+                .catch(() =>
+                    caches.match('./index.html', { ignoreSearch: true })
+                        .then((r) => r || caches.match('./', { ignoreSearch: true }))
+                )
         );
         return;
     }
 
-    const url = req.url;
-    if (url.includes('mt1.google.com/vt')) {
+    // Map tiles
+    if (req.url.includes('mt1.google.com/vt')) {
         e.respondWith(
             caches.open(TILE_CACHE).then((cache) =>
                 cache.match(req).then((cached) => {
@@ -85,6 +69,8 @@ self.addEventListener('fetch', (e) => {
         return;
     }
 
+    // Everything else (Tailwind, FontAwesome, Leaflet, icons, images)
+    // Cache-first so it works offline after one online load
     e.respondWith(
         caches.match(req, { ignoreSearch: true }).then((cached) => {
             if (cached) return cached;
