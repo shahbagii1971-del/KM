@@ -1,17 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="dark bg-[#160a14]">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>KM — Our Memories</title>
+    <title>Khalid & Muskan</title>
     <meta name="theme-color" content="#1f0b18">
     <link rel="manifest" href="./manifest.json">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231a0f1d'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='%23ec5995'%3EKM%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/png" href="./icon-192.png">
+    <link rel="apple-touch-icon" href="./icon-192.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <style>
+        html, body {
+            background-color: #160a14;
+            overscroll-behavior-y: none;
+        }
         body {
             background: radial-gradient(circle at top, #4a152e 0%, #26101f 55%, #160a14 100%);
             background-attachment: fixed;
@@ -97,18 +102,25 @@
         #world-map-group {
             will-change: transform;
         }
+        @keyframes pulseHighlight {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(244, 114, 182, 0.0); border-color: rgba(244, 114, 182, 0.2); }
+            50% { box-shadow: 0 0 0 6px rgba(244, 114, 182, 0.35); border-color: rgba(244, 114, 182, 0.95); }
+        }
+        .mem-highlight {
+            animation: pulseHighlight 1.1s ease-in-out 2;
+        }
     </style>
 </head>
-<body class="min-h-screen pb-24">
-    <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[2000] px-4 py-2 rounded-full bg-zinc-900/95 border border-pink-400/40 text-xs font-bold text-pink-100 shadow-2xl"></div>
+<body class="min-h-screen pb-28 bg-[#160a14]">
+    <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[2000] px-4 py-2 rounded-full bg-zinc-900/95 border border-pink-400/40 text-xs font-bold text-pink-100 shadow-2xl max-w-[90vw] text-center"></div>
 
     <!-- HOME VIEW -->
     <section id="view-home" class="max-w-md mx-auto px-4 pt-6 pb-8 space-y-4">
         <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <!-- Solid Pink KM Logo matching home screen icon -->
-                <div class="w-11 h-11 rounded-2xl bg-[#1a0f1d] border border-pink-400/20 flex items-center justify-center shadow-lg">
-                    <span class="text-lg font-extrabold tracking-tight text-[#ec5995]">KM</span>
+                <div class="w-11 h-11 rounded-2xl bg-[#1a0f1d] border border-pink-400/20 flex items-center justify-center shadow-lg overflow-hidden shrink-0">
+                    <img src="./icon-192.png" alt="KM" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <span class="hidden text-lg font-extrabold tracking-tight text-[#ec5995]">KM</span>
                 </div>
                 <div>
                     <h1 class="text-xl font-extrabold text-white leading-tight">KM</h1>
@@ -135,36 +147,40 @@
             <p id="live-together-sub" class="text-xs text-pink-200/65 mt-0.5">Since Oct 1, 2024 • 5:55 AM</p>
         </div>
 
-        <!-- Stat Tiles Grid -->
+        <!-- Stat Tiles Grid (Each tile has its own distinct color) -->
         <div class="grid grid-cols-2 gap-3">
-            <button type="button" onclick="switchTab('journal')" class="text-left rounded-3xl bg-[#2d1221] border border-pink-500/20 p-4 h-32 flex flex-col justify-between">
-                <div class="flex items-start justify-between">
+            <!-- 1. Days Together (Pink) -->
+            <button type="button" onclick="switchTab('journal')" class="text-left rounded-3xl bg-[#2d1221] border border-pink-500/25 p-4 h-32 flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-2">
                     <p id="stat-days" class="text-3xl font-black text-pink-400 leading-none">812</p>
-                    <span class="text-2xl">❤️</span>
+                    <span class="text-3xl leading-none shrink-0">❤️</span>
                 </div>
                 <p class="text-xs font-semibold text-pink-100/85 leading-tight">Days<br>Together</p>
             </button>
 
-            <button type="button" onclick="switchTab('journal')" class="text-left rounded-3xl bg-[#241b0b] border border-amber-500/20 p-4 h-32 flex flex-col justify-between">
-                <div class="flex items-start justify-between">
+            <!-- 2. Total Saw / Met (Amber) -->
+            <button type="button" onclick="openEditStatsModal('cfg-times-met')" class="text-left rounded-3xl bg-[#261b08] border border-amber-500/25 p-4 h-32 flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-2">
                     <p id="stat-times-met" class="text-3xl font-black text-amber-400 leading-none">9</p>
-                    <span class="text-2xl">👀</span>
+                    <span class="text-3xl leading-none shrink-0">👀</span>
                 </div>
                 <p class="text-xs font-semibold text-amber-100/90 leading-tight">Total Saw / Met<br><span class="text-[10px] text-amber-200/60 font-normal">(incl. distance)</span></p>
             </button>
 
-            <div class="rounded-3xl bg-[#1d122c] border border-purple-500/20 p-4 h-32 flex flex-col justify-between">
-                <div class="flex items-start justify-between">
-                    <p id="stat-avg-gap" class="text-3xl font-black text-purple-400 leading-none">90d</p>
-                    <span class="text-2xl">⏳</span>
+            <!-- 3. Overall Avg (Purple) -->
+            <button type="button" onclick="switchTab('journal')" class="text-left rounded-3xl bg-[#1d122e] border border-purple-500/25 p-4 h-32 flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-2">
+                    <p id="stat-avg-gap" class="text-2xl font-black text-purple-400 leading-tight break-words">90d</p>
+                    <span class="text-3xl leading-none shrink-0">⏳</span>
                 </div>
                 <p class="text-xs font-semibold text-purple-100/90 leading-tight">Overall Avg<br><span class="text-[10px] text-purple-200/60 font-normal">(Start → Today)</span></p>
-            </div>
+            </button>
 
-            <button type="button" onclick="switchTab('map')" class="text-left rounded-3xl bg-[#2a1222] border border-rose-500/20 p-4 h-32 flex flex-col justify-between">
-                <div class="flex items-start justify-between">
+            <!-- 4. Real IRL Meets (Rose) -->
+            <button type="button" onclick="switchTab('journal')" class="text-left rounded-3xl bg-[#2c1118] border border-rose-500/25 p-4 h-32 flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-2">
                     <p id="stat-irl-count" class="text-3xl font-black text-rose-400 leading-none">4</p>
-                    <span class="text-2xl">🫂</span>
+                    <span class="text-3xl leading-none shrink-0">🫂</span>
                 </div>
                 <p class="text-xs font-semibold text-rose-100/90 leading-tight">Real IRL Meets<br><span class="text-[10px] text-rose-200/60 font-normal">(up close only)</span></p>
             </button>
@@ -181,85 +197,95 @@
                 </button>
             </div>
 
-            <div class="rounded-3xl bg-[#2c1222] border border-rose-400/20 p-4 h-32 flex flex-col justify-between">
-                <div class="flex items-start justify-between">
-                    <p id="stat-longest-gap" class="text-3xl font-black text-rose-300 leading-none">--</p>
-                    <span class="text-2xl">🏔️</span>
+            <!-- 5. Longest Gap (Orange) -->
+            <button type="button" onclick="jumpToGapMemory('longest')" class="text-left rounded-3xl bg-[#291509] border border-orange-500/25 p-4 h-32 flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-2">
+                    <p id="stat-longest-gap" class="text-xl font-black text-orange-400 leading-tight break-words min-w-0">--</p>
+                    <span class="text-3xl leading-none shrink-0">🏔️</span>
                 </div>
-                <p id="stat-longest-gap-sub" class="text-xs font-semibold text-rose-100/85 leading-tight">Longest Gap<br><span class="text-[10px] text-rose-200/70 font-normal">(incl. today)</span></p>
-            </div>
-
-            <div class="rounded-3xl bg-[#0e222e] border border-sky-400/20 p-4 h-32 flex flex-col justify-between">
-                <div class="flex items-start justify-between">
-                    <p id="stat-shortest-gap" class="text-3xl font-black text-sky-300 leading-none">--</p>
-                    <span class="text-2xl">⚡</span>
-                </div>
-                <p class="text-xs font-semibold text-sky-100/85 leading-tight">Shortest Gap<br>Between Meets</p>
-            </div>
-
-            <button type="button" onclick="switchTab('world')" class="text-left rounded-3xl bg-[#24112c] border border-fuchsia-400/20 p-4 h-32 flex flex-col justify-between">
-                <div class="flex items-start justify-between">
-                    <p id="stat-countries" class="text-3xl font-black text-fuchsia-300 leading-none">1</p>
-                    <span class="text-2xl">🛂</span>
-                </div>
-                <p class="text-xs font-semibold text-fuchsia-100/85 leading-tight">Countries<br>Visited</p>
+                <p id="stat-longest-gap-sub" class="text-xs font-semibold text-orange-100/90 leading-tight">Longest Gap<br><span class="text-[10px] text-orange-200/70 font-normal">(incl. today)</span></p>
             </button>
 
-            <button type="button" onclick="switchTab('world')" class="text-left rounded-3xl bg-[#0d212b] border border-cyan-400/20 p-4 h-32 flex flex-col justify-between">
-                <div class="flex items-start justify-between">
-                    <p id="stat-world-pct" class="text-3xl font-black text-sky-300 leading-none">1%</p>
-                    <span class="text-2xl">🧭</span>
+            <!-- 6. Shortest Gap (Sky Blue) -->
+            <button type="button" onclick="jumpToGapMemory('shortest')" class="text-left rounded-3xl bg-[#0b2030] border border-sky-400/25 p-4 h-32 flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-2">
+                    <p id="stat-shortest-gap" class="text-xl font-black text-sky-400 leading-tight break-words min-w-0">--</p>
+                    <span class="text-3xl leading-none shrink-0">⚡</span>
                 </div>
-                <p class="text-xs font-semibold text-sky-100/85 leading-tight">World<br>Explored</p>
+                <p class="text-xs font-semibold text-sky-100/90 leading-tight">Shortest Gap<br>Between Meets</p>
             </button>
 
-            <button type="button" onclick="switchTab('map')" class="text-left rounded-3xl bg-[#0d2417] border border-emerald-500/20 p-4 h-32 flex flex-col justify-between">
-                <div class="flex items-start justify-between">
+            <!-- 7. Countries Visited (Fuchsia) -->
+            <button type="button" onclick="switchTab('world')" class="text-left rounded-3xl bg-[#260e2e] border border-fuchsia-400/25 p-4 h-32 flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-2">
+                    <p id="stat-countries" class="text-3xl font-black text-fuchsia-400 leading-none">1</p>
+                    <span class="text-3xl leading-none shrink-0">🛂</span>
+                </div>
+                <p class="text-xs font-semibold text-fuchsia-100/90 leading-tight">Countries<br>Visited</p>
+            </button>
+
+            <!-- 8. World Explored (Indigo) -->
+            <button type="button" onclick="switchTab('world')" class="text-left rounded-3xl bg-[#111733] border border-indigo-400/25 p-4 h-32 flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-2">
+                    <p id="stat-world-pct" class="text-3xl font-black text-indigo-300 leading-none">1%</p>
+                    <span class="text-3xl leading-none shrink-0">🧭</span>
+                </div>
+                <p class="text-xs font-semibold text-indigo-100/90 leading-tight">World<br>Explored</p>
+            </button>
+
+            <!-- 9. Memories Created (Emerald) -->
+            <button type="button" onclick="switchTab('map')" class="text-left rounded-3xl bg-[#0a2417] border border-emerald-500/25 p-4 h-32 flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-2">
                     <p id="stat-memories" class="text-3xl font-black text-emerald-400 leading-none">8</p>
-                    <span class="text-2xl">📷</span>
+                    <span class="text-3xl leading-none shrink-0">📷</span>
                 </div>
-                <p class="text-xs font-semibold text-emerald-100/85 leading-tight">Memories<br>Created</p>
+                <p class="text-xs font-semibold text-emerald-100/90 leading-tight">Memories<br>Created</p>
             </button>
 
-            <button type="button" onclick="switchTab('journal')" class="text-left rounded-3xl bg-[#0b1f28] border border-cyan-500/20 p-4 h-32 flex flex-col justify-between">
-                <div class="flex items-start justify-between">
-                    <p id="stat-special-days" class="text-3xl font-black text-sky-400 leading-none">1</p>
-                    <span class="text-2xl">✨</span>
+            <!-- 10. Special Days (Cyan) -->
+            <button type="button" onclick="switchTab('journal')" class="text-left rounded-3xl bg-[#082229] border border-cyan-500/25 p-4 h-32 flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-2">
+                    <p id="stat-special-days" class="text-3xl font-black text-cyan-400 leading-none">1</p>
+                    <span class="text-3xl leading-none shrink-0">✨</span>
                 </div>
-                <p class="text-xs font-semibold text-sky-100/85 leading-tight">Special<br>Days</p>
+                <p class="text-xs font-semibold text-cyan-100/90 leading-tight">Special<br>Days</p>
             </button>
 
-            <button type="button" onclick="switchTab('bd')" class="text-left rounded-3xl bg-[#0d2417] border border-emerald-500/20 p-4 h-32 flex flex-col justify-between">
-                <div class="flex items-start justify-between">
-                    <p id="stat-bd-pct" class="text-3xl font-black text-emerald-400 leading-none">13%</p>
-                    <span class="text-2xl">🇧🇩</span>
+            <!-- 11. Bangladesh Explored (Teal) -->
+            <button type="button" onclick="switchTab('bd')" class="text-left rounded-3xl bg-[#092422] border border-teal-400/25 p-4 h-32 flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-2">
+                    <p id="stat-bd-pct" class="text-3xl font-black text-teal-300 leading-none">13%</p>
+                    <span class="text-3xl leading-none shrink-0">🇧🇩</span>
                 </div>
-                <p class="text-xs font-semibold text-emerald-100/85 leading-tight">Bangladesh<br>Explored</p>
+                <p class="text-xs font-semibold text-teal-100/90 leading-tight">Bangladesh<br>Explored</p>
             </button>
 
-            <div class="rounded-3xl bg-[#241b0b] border border-amber-500/20 p-4 h-32 flex flex-col justify-between">
-                <div class="flex items-start justify-between">
-                    <p id="stat-since-last" class="text-3xl font-black text-amber-400 leading-none">--</p>
-                    <span class="text-2xl">🕰️</span>
+            <!-- 12. Days Since Last IRL Meet (Yellow) -->
+            <button type="button" onclick="jumpToGapMemory('since')" class="text-left rounded-3xl bg-[#262308] border border-yellow-400/25 p-4 h-32 flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-2">
+                    <p id="stat-since-last" class="text-xl font-black text-yellow-300 leading-tight break-words min-w-0">--</p>
+                    <span class="text-3xl leading-none shrink-0">🕰️</span>
                 </div>
-                <p class="text-xs font-semibold text-amber-100/85 leading-tight">Days Since<br>Last IRL Meet</p>
-            </div>
+                <p class="text-xs font-semibold text-yellow-100/90 leading-tight">Days Since<br>Last IRL Meet</p>
+            </button>
 
-            <div class="rounded-3xl bg-[#0d2417] border border-emerald-500/20 p-4 h-32 flex flex-col justify-between">
-                <div class="flex items-start justify-between">
-                    <p id="stat-year-memories" class="text-3xl font-black text-emerald-400 leading-none">0</p>
-                    <span class="text-2xl">🗓️</span>
+            <!-- 13. Memories This Year (Lime) -->
+            <button type="button" onclick="jumpToThisYearCalendar()" class="text-left rounded-3xl bg-[#162609] border border-lime-400/25 p-4 h-32 flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-2">
+                    <p id="stat-year-memories" class="text-3xl font-black text-lime-400 leading-none">0</p>
+                    <span class="text-3xl leading-none shrink-0">🗓️</span>
                 </div>
-                <p class="text-xs font-semibold text-emerald-100/85 leading-tight">Memories<br>This Year</p>
-            </div>
+                <p class="text-xs font-semibold text-lime-100/90 leading-tight">Memories<br>This Year</p>
+            </button>
 
-            <div class="rounded-3xl bg-[#2b1224] border border-pink-500/20 p-4 h-32 flex flex-col justify-between">
-                <div class="flex items-start justify-between">
-                    <p id="stat-next-meet" class="text-base font-extrabold text-pink-300 leading-tight">Not decided yet</p>
-                    <span class="text-2xl">💌</span>
+            <!-- 14. Next Meet (Violet) -->
+            <button type="button" onclick="openEditStatsModal('cfg-next-meet')" class="text-left rounded-3xl bg-[#1f1030] border border-violet-400/25 p-4 h-32 flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-2">
+                    <p id="stat-next-meet" class="text-sm font-extrabold text-violet-300 leading-snug pr-1 min-w-0">Not decided yet</p>
+                    <span class="text-3xl leading-none shrink-0">💌</span>
                 </div>
-                <p id="stat-next-meet-sub" class="text-xs font-semibold text-pink-100/75">Next Meet</p>
-            </div>
+                <p id="stat-next-meet-sub" class="text-xs font-semibold text-violet-100/80">Next Meet</p>
+            </button>
 
             <!-- Distance Between Us -->
             <div class="col-span-2 rounded-3xl bg-[#261121]/90 border border-pink-400/15 p-4 flex items-center justify-between gap-3">
@@ -371,7 +397,7 @@
         </div>
     </section>
 
-    <!-- BANGLADESH EXPLORED VIEW (NOT IN BOTTOM BAR) -->
+    <!-- BANGLADESH EXPLORED VIEW -->
     <section id="view-bd" class="hidden max-w-md mx-auto px-4 pt-6 pb-8 space-y-4">
         <div class="flex items-center justify-between">
             <button type="button" onclick="switchTab('home')" class="w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 flex items-center justify-center">
@@ -580,7 +606,6 @@
             Rangpur: [25.7439, 89.2752], Mymensingh: [24.7471, 90.4203]
         };
 
-        // Full ISO country lookup map so all flags display properly
         const ISO_NUMERIC_TO_ALPHA2 = {
             '004': 'AF', '008': 'AL', '012': 'DZ', '024': 'AO', '032': 'AR', '036': 'AU', '040': 'AT', '050': 'BD',
             '056': 'BE', '064': 'BT', '068': 'BO', '070': 'BA', '072': 'BW', '076': 'BR', '084': 'BZ', '096': 'BN',
@@ -605,21 +630,17 @@
             '840': 'US', '854': 'BF', '858': 'UY', '860': 'UZ', '862': 'VE', '887': 'YE', '894': 'ZM'
         };
 
+        function sortMemoriesByDateTime(list) {
+            return [...list].sort((a, b) => {
+                const dateCmp = (b.date || '').localeCompare(a.date || '');
+                if (dateCmp !== 0) return dateCmp;
+                return (b.time || '00:00').localeCompare(a.time || '00:00');
+            });
+        }
+
         function getFlagHtml(id) {
             if (String(id) === '364') {
-                return `
-                    <svg class="w-7 h-5 rounded-[3px] overflow-hidden border border-white/25 shrink-0" viewBox="0 0 60 40" aria-label="Iran Lion and Sun Flag">
-                        <rect width="60" height="13.3" y="0" fill="#239f40"/>
-                        <rect width="60" height="13.4" y="13.3" fill="#ffffff"/>
-                        <rect width="60" height="13.3" y="26.7" fill="#da0000"/>
-                        <circle cx="31" cy="18.2" r="3.2" fill="#d4a017"/>
-                        <path d="M31 13.6l.5 1.6-.5.3-.5-.3zM34.3 15l-.8 1.4-.5-.2.2-.6zM27.7 15l1.1.6.2.6-.5.2zM35.5 18.2l-1.5.5-.3-.5.3-.5zM26.5 18.2l1.5-.5.3.5-.3.5z" fill="#d4a017"/>
-                        <path d="M23.5 22.8h12.2v1.2H23.5z" fill="#c59212"/>
-                        <path d="M24.2 22.6c0-2.1 1.7-3.4 4.1-3.4h2.8c1.9 0 3.2-.8 3.6-2.1.4 1.3.1 2.7-.6 3.6l.7 1.9h-1.8l-.6-1.4c-.7.3-1.6.4-2.5.4h-2.1l-.9 1.4h-2.7z" fill="#c59212"/>
-                        <path d="M25.1 20.1c-.9-.4-1.5-1.2-1.4-2.2.1-.6.6-1 1.1-.8" stroke="#c59212" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-                        <path d="M34.6 18.8l3.1-3.8" stroke="#c59212" stroke-width="1.1" stroke-linecap="round"/>
-                    </svg>
-                `;
+                return `<svg class="w-7 h-5 rounded-[3px] overflow-hidden border border-white/25 shrink-0" viewBox="0 0 60 40" aria-label="Iran Lion and Sun Flag"><rect width="60" height="13.3" y="0" fill="#239f40"/><rect width="60" height="13.4" y="13.3" fill="#ffffff"/><rect width="60" height="13.3" y="26.7" fill="#da0000"/><circle cx="31" cy="18.2" r="3.2" fill="#d4a017"/><path d="M31 13.6l.5 1.6-.5.3-.5-.3zM34.3 15l-.8 1.4-.5-.2.2-.6zM27.7 15l1.1.6.2.6-.5.2zM35.5 18.2l-1.5.5-.3-.5.3-.5zM26.5 18.2l1.5-.5.3.5-.3.5z" fill="#d4a017"/><path d="M23.5 22.8h12.2v1.2H23.5z" fill="#c59212"/><path d="M24.2 22.6c0-2.1 1.7-3.4 4.1-3.4h2.8c1.9 0 3.2-.8 3.6-2.1.4 1.3.1 2.7-.6 3.6l.7 1.9h-1.8l-.6-1.4c-.7.3-1.6.4-2.5.4h-2.1l-.9 1.4h-2.7z" fill="#c59212"/><path d="M25.1 20.1c-.9-.4-1.5-1.2-1.4-2.2.1-.6.6-1 1.1-.8" stroke="#c59212" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M34.6 18.8l3.1-3.8" stroke="#c59212" stroke-width="1.1" stroke-linecap="round"/></svg>`;
             }
             const code = ISO_NUMERIC_TO_ALPHA2[String(id)];
             if (code) {
@@ -634,7 +655,7 @@
             el.textContent = msg;
             el.classList.remove('hidden');
             clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+            window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
         }
 
         function toggleYmdMode() {
@@ -688,6 +709,76 @@
             if (typeof window.__pushCloudState === 'function') window.__pushCloudState();
         }
 
+        function jumpToThisYearCalendar() {
+            calendarCursor = new Date();
+            calendarCursor.setFullYear(new Date().getFullYear());
+            selectedCalendarDate = '';
+            calendarViewMode = 'year';
+            switchTab('calendar');
+        }
+
+        function getIrlGapStats() {
+            const memList = memories.filter(m => m.type !== 'special' && m.metIrl && m.date);
+            const dateStrs = Array.from(new Set(memList.map(m => m.date))).sort();
+            const today = new Date(); today.setHours(0, 0, 0, 0);
+            const todayStr = today.toISOString().slice(0, 10);
+
+            const pairs = [];
+            for (let i = 1; i < dateStrs.length; i++) {
+                const days = Math.max(0, Math.round((new Date(`${dateStrs[i]}T00:00:00`) - new Date(`${dateStrs[i - 1]}T00:00:00`)) / 86400000));
+                pairs.push({ from: dateStrs[i - 1], to: dateStrs[i], days, isToToday: false });
+            }
+            const lastDateStr = dateStrs[dateStrs.length - 1] || null;
+            const sinceTodayDays = lastDateStr ? Math.max(0, Math.round((today - new Date(`${lastDateStr}T00:00:00`)) / 86400000)) : null;
+            const pairsWithToday = [...pairs];
+            if (lastDateStr) pairsWithToday.push({ from: lastDateStr, to: todayStr, days: sinceTodayDays, isToToday: true });
+
+            return { dateStrs, lastDateStr, sinceTodayDays, pairs, pairsWithToday };
+        }
+
+        function jumpToGapMemory(kind) {
+            const { lastDateStr, pairs, pairsWithToday } = getIrlGapStats();
+            const activePairs = irlIncludeToday ? pairsWithToday : pairs;
+            let targetDates = [];
+            let toastMsg = '';
+
+            if (kind === 'since') {
+                if (!lastDateStr) return showToast('No IRL meets yet');
+                targetDates = [lastDateStr];
+                toastMsg = `Last IRL meet: ${lastDateStr}`;
+            } else if (kind === 'longest') {
+                if (!activePairs.length) return showToast('Not enough IRL meets yet');
+                const best = activePairs.reduce((a, b) => (b.days > a.days ? b : a));
+                targetDates = best.isToToday ? [best.from] : [best.from, best.to];
+                toastMsg = best.isToToday
+                    ? `Longest gap: ${best.from} → Today (${best.days}d)`
+                    : `Longest gap: ${best.from} → ${best.to} (${best.days}d)`;
+            } else if (kind === 'shortest') {
+                if (!pairs.length) return showToast('Need at least 2 IRL meets');
+                const best = pairs.reduce((a, b) => (b.days < a.days ? b : a));
+                targetDates = [best.from, best.to];
+                toastMsg = `Shortest gap: ${best.from} → ${best.to} (${best.days}d)`;
+            }
+
+            switchTab('journal');
+            setTimeout(() => {
+                let scrolled = false;
+                targetDates.forEach(d => {
+                    const cards = document.querySelectorAll(`[data-mem-date="${d}"]`);
+                    cards.forEach(card => {
+                        card.classList.remove('mem-highlight');
+                        void card.offsetWidth;
+                        card.classList.add('mem-highlight');
+                        if (!scrolled) {
+                            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            scrolled = true;
+                        }
+                    });
+                });
+                if (toastMsg) showToast(toastMsg);
+            }, 80);
+        }
+
         function startDistanceMapPicker(slot) {
             distancePickerSlot = slot === 'loc2' ? 'loc2' : 'loc1';
             mapPickerActive = true;
@@ -738,12 +829,34 @@
             cancelMapPicker();
         }
 
-        function handlePhotoUpload(e) {
+        function compressImageFile(file, maxSize = 900, quality = 0.72) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.max(1, Math.round(img.width * scale));
+                        canvas.height = Math.max(1, Math.round(img.height * scale));
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = () => resolve(reader.result || '');
+                    img.src = reader.result;
+                };
+                reader.onerror = () => resolve('');
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handlePhotoUpload(e) {
             const f = e.target.files?.[0];
             if (!f) return;
-            const r = new FileReader();
-            r.onload = () => { uploadedPhotoData = r.result || ''; document.getElementById('mem-file-label').textContent = f.name; };
-            r.readAsDataURL(f);
+            document.getElementById('mem-file-label').textContent = 'Compressing...';
+            uploadedPhotoData = await compressImageFile(f);
+            document.getElementById('mem-file-label').textContent = f.name;
         }
 
         function setEntryType(type) {
@@ -764,6 +877,7 @@
             document.getElementById('mem-time').value = '12:00';
             document.getElementById('mem-met-irl').checked = true;
             document.getElementById('mem-main-upcoming').checked = false;
+            document.getElementById('mem-file-label').textContent = 'Add picture from gallery';
             document.getElementById('mem-place-label').textContent = pendingCoords ? `Pinned: ${pendingCoords.lat.toFixed(5)}, ${pendingCoords.lng.toFixed(5)}` : 'Tap to pin exact spot on map';
             const m = document.getElementById('add-memory-modal');
             m.classList.remove('hidden'); m.classList.add('flex');
@@ -795,6 +909,7 @@
             document.getElementById('mem-time').value = mem.time || '';
             document.getElementById('mem-met-irl').checked = !!mem.metIrl;
             document.getElementById('mem-main-upcoming').checked = !!mem.mainUpcoming;
+            document.getElementById('mem-file-label').textContent = 'Change picture from gallery';
             const m = document.getElementById('add-memory-modal');
             m.classList.remove('hidden'); m.classList.add('flex');
         }
@@ -836,12 +951,16 @@
         }
 
         function closeAddModal() { const m = document.getElementById('add-memory-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-        function openEditStatsModal() {
+
+        function openEditStatsModal(focusId) {
             ['startDate','nextMeet','name1','name2','birthday1','birthday2','timesMet'].forEach(k => {
                 const mapId = { startDate:'cfg-start-date', nextMeet:'cfg-next-meet', name1:'cfg-name-1', name2:'cfg-name-2', birthday1:'cfg-bday-1', birthday2:'cfg-bday-2', timesMet:'cfg-times-met' }[k];
                 document.getElementById(mapId).value = coupleStatsConfig[k] ?? '';
             });
             const m = document.getElementById('edit-stats-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+            if (focusId) {
+                setTimeout(() => document.getElementById(focusId)?.focus(), 120);
+            }
         }
         function closeEditStatsModal() { const m = document.getElementById('edit-stats-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
         function saveCoupleStatsConfig() {
@@ -927,13 +1046,10 @@
             document.getElementById('stat-year-memories').textContent = memList.filter(m => (m.date || '').startsWith(String(new Date().getFullYear()))).length;
             document.getElementById('stat-avg-gap').textContent = formatDaysValue(Math.round(totalDays / Math.max(1, coupleStatsConfig.timesMet ?? 9)));
 
-            const irlDates = Array.from(new Set(memList.filter(m => m.metIrl && m.date).map(m => m.date))).sort().map(d => new Date(`${d}T00:00:00`));
-            document.getElementById('stat-irl-count').textContent = String(irlDates.length);
-            const today = new Date(); today.setHours(0, 0, 0, 0);
-            const pastGaps = [];
-            for (let i = 1; i < irlDates.length; i++) pastGaps.push(Math.max(0, Math.round((irlDates[i] - irlDates[i - 1]) / 86400000)));
-            const gapsWithToday = [...pastGaps];
-            if (irlDates.length) gapsWithToday.push(Math.max(0, Math.round((today - irlDates[irlDates.length - 1]) / 86400000)));
+            const { dateStrs, sinceTodayDays, pairs, pairsWithToday } = getIrlGapStats();
+            document.getElementById('stat-irl-count').textContent = String(dateStrs.length);
+            const pastGaps = pairs.map(p => p.days);
+            const gapsWithToday = pairsWithToday.map(p => p.days);
             const active = irlIncludeToday ? gapsWithToday : pastGaps;
 
             document.getElementById('irl-mode-toggle').textContent = irlIncludeToday ? 'Without today' : 'Incl. today';
@@ -941,10 +1057,23 @@
             document.getElementById('stat-irl-avg-sub').textContent = irlIncludeToday ? `Including today's date (${gapsWithToday.length} gaps)` : `Past IRL meets only (${pastGaps.length} gaps)`;
             document.getElementById('stat-longest-gap').textContent = active.length ? formatDaysValue(Math.max(...active)) : '--';
             document.getElementById('stat-longest-gap-sub').innerHTML = irlIncludeToday
-                ? 'Longest Gap<br><span class="text-[10px] text-rose-200/70 font-normal">(incl. today)</span>'
-                : 'Longest Gap<br><span class="text-[10px] text-rose-200/70 font-normal">(past only)</span>';
+                ? 'Longest Gap<br><span class="text-[10px] text-orange-200/70 font-normal">(incl. today)</span>'
+                : 'Longest Gap<br><span class="text-[10px] text-orange-200/70 font-normal">(past only)</span>';
             document.getElementById('stat-shortest-gap').textContent = pastGaps.length ? formatDaysValue(Math.min(...pastGaps)) : '--';
-            document.getElementById('stat-since-last').textContent = irlDates.length ? formatDaysValue(Math.floor((new Date() - irlDates[irlDates.length - 1]) / 86400000)) : '--';
+            document.getElementById('stat-since-last').textContent = sinceTodayDays !== null ? formatDaysValue(sinceTodayDays) : '--';
+
+            const nextMeetEl = document.getElementById('stat-next-meet');
+            const nextMeetSub = document.getElementById('stat-next-meet-sub');
+            if (coupleStatsConfig.nextMeet) {
+                const nmDate = new Date(`${coupleStatsConfig.nextMeet}T00:00:00`);
+                const today = new Date(); today.setHours(0, 0, 0, 0);
+                const diff = Math.round((nmDate - today) / 86400000);
+                nextMeetEl.textContent = diff > 0 ? `in ${formatDaysValue(diff)}` : (diff === 0 ? 'Today!' : nmDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+                nextMeetSub.textContent = `Next Meet • ${nmDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
+            } else {
+                nextMeetEl.textContent = 'Not decided yet';
+                nextMeetSub.textContent = 'Next Meet (tap to set)';
+            }
 
             const nextMs = (Math.floor(totalDays / 500) + 1) * 500;
             const msPct = (totalDays / nextMs) * 100;
@@ -1042,7 +1171,6 @@
             });
         }
 
-        // Purple selection matching ring color
         function getCountryFill(id) {
             if (!id) return '#ece7ff';
             if (plannedCountries.includes(id)) return '#c084fc';
@@ -1165,10 +1293,10 @@
         function renderJournal() {
             const list = document.getElementById('journal-list');
             if (!list) return;
-            const sorted = [...memories].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+            const sorted = sortMemoriesByDateTime(memories);
             const cards = sorted.map(mem => {
                 const dt = new Date(`${mem.date || '2025-01-01'}T00:00:00`);
-                return `<div class="flex items-start gap-3"><div class="w-14 shrink-0 rounded-2xl bg-[#261121] border border-pink-400/15 py-2 text-center"><p class="text-[10px] font-semibold text-pink-200/70 uppercase">${dt.toLocaleString('en-US',{month:'short'})}</p><p class="text-lg font-extrabold text-white leading-tight">${String(dt.getDate()).padStart(2,'0')}</p><p class="text-[10px] text-pink-200/50">${dt.getFullYear()}</p></div><div class="flex-1 rounded-2xl overflow-hidden bg-[#261121] border border-pink-400/15">${mem.type==='special'?'':`<img src="${mem.img}" class="w-full h-44 object-cover">`}<div class="px-3.5 py-2.5 flex items-center justify-between gap-2"><div class="min-w-0"><p class="text-sm font-bold text-white truncate">${mem.type==='special'?'✨ ':''}${mem.title} ${mem.metIrl?'<span class="px-1.5 py-0.5 rounded-full bg-pink-500/20 text-pink-300 text-[9px] font-bold">IRL</span>':''}</p><p class="text-[11px] text-pink-200/65 truncate">${mem.place||''}${mem.time?' • '+formatTime12h(mem.time):''}</p></div><button type="button" onclick="openEditMemoryModal('${mem.id}')" class="px-3 py-1 rounded-full bg-zinc-800 text-xs font-semibold text-zinc-200 shrink-0">Edit</button></div></div></div>`;
+                return `<div data-mem-date="${mem.date || ''}" class="flex items-start gap-3 rounded-2xl border border-transparent p-0.5"><div class="w-14 shrink-0 rounded-2xl bg-[#261121] border border-pink-400/15 py-2 text-center"><p class="text-[10px] font-semibold text-pink-200/70 uppercase">${dt.toLocaleString('en-US',{month:'short'})}</p><p class="text-lg font-extrabold text-white leading-tight">${String(dt.getDate()).padStart(2,'0')}</p><p class="text-[10px] text-pink-200/50">${dt.getFullYear()}</p></div><div class="flex-1 rounded-2xl overflow-hidden bg-[#261121] border border-pink-400/15">${mem.type==='special'?'':`<img src="${mem.img}" class="w-full h-44 object-cover" onerror="this.src='https://placehold.co/600x360/18181b/e4e4e7?text=Memory'">`}<div class="px-3.5 py-2.5 flex items-center justify-between gap-2"><div class="min-w-0"><p class="text-sm font-bold text-white truncate">${mem.type==='special'?'✨ ':''}${mem.title} ${mem.metIrl?'<span class="px-1.5 py-0.5 rounded-full bg-pink-500/20 text-pink-300 text-[9px] font-bold">IRL</span>':''}</p><p class="text-[11px] text-pink-200/65 truncate">${mem.place||''}${mem.time?' • '+formatTime12h(mem.time):''}</p></div><button type="button" onclick="openEditMemoryModal('${mem.id}')" class="px-3 py-1 rounded-full bg-zinc-800 text-xs font-semibold text-zinc-200 shrink-0">Edit</button></div></div></div>`;
             }).join('');
 
             const startDt = new Date(`${coupleStatsConfig.startDate || '2024-10-01'}T00:00:00`);
@@ -1218,7 +1346,7 @@
                     </div>
                 `;
             }
-            out += list.map(mem => `
+            out += sortMemoriesByDateTime(list).map(mem => `
                 <div class="rounded-2xl bg-[#18121b] border border-pink-400/10 p-3 flex items-center gap-3">
                     ${mem.type === 'special'
                         ? `<div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-xl shrink-0">✨</div>`
@@ -1290,7 +1418,7 @@
                 html += '</div>';
                 content.innerHTML = html;
                 const yrPrefix = String(y);
-                const yrMems = memories.filter(item => (item.date || '').startsWith(yrPrefix)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+                const yrMems = memories.filter(item => (item.date || '').startsWith(yrPrefix));
                 dayBox.innerHTML = renderCalendarMemoryList(`All in ${y}`, yrMems, startDate.startsWith(yrPrefix));
                 return;
             }
@@ -1340,7 +1468,7 @@
                 }
             } else {
                 const moPrefix = `${y}-${String(m + 1).padStart(2, '0')}`;
-                const moMems = memories.filter(item => (item.date || '').startsWith(moPrefix)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+                const moMems = memories.filter(item => (item.date || '').startsWith(moPrefix));
                 dayBox.innerHTML = renderCalendarMemoryList(`All in ${fullMonthName}`, moMems, startDate.startsWith(moPrefix));
             }
         }
