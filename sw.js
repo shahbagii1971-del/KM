@@ -1,12 +1,15 @@
 javascript
-const CACHE_NAME = 'km-app-v7';
+const CACHE_NAME = 'km-app-v9';
 const TILE_CACHE = 'km-tiles-v1';
+const WORLD_URLS = [
+    'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json',
+    'https://unpkg.com/topojson-client@3/dist/topojson-client.min.js'
+];
 const APP_SHELL = [
     './',
     './index.html',
     './manifest.json',
-    'https://unpkg.com/topojson-client@3/dist/topojson-client.min.js',
-    'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json'
+    ...WORLD_URLS
 ];
 
 self.addEventListener('install', (e) => {
@@ -14,7 +17,11 @@ self.addEventListener('install', (e) => {
         caches.open(CACHE_NAME).then((cache) =>
             Promise.all(
                 APP_SHELL.map((url) =>
-                    cache.add(url).catch(() => {})
+                    fetch(new Request(url, { mode: 'cors', cache: 'reload' }))
+                        .then((res) => {
+                            if (res && res.ok) return cache.put(url, res);
+                        })
+                        .catch(() => {})
                 )
             )
         )
@@ -39,7 +46,6 @@ self.addEventListener('fetch', (e) => {
     const req = e.request;
     if (req.method !== 'GET') return;
 
-    // App shell (index.html) - always serve cached if offline
     if (req.mode === 'navigate') {
         e.respondWith(
             fetch(req)
@@ -61,7 +67,6 @@ self.addEventListener('fetch', (e) => {
         return;
     }
 
-    // Map tiles
     if (req.url.includes('mt1.google.com/vt')) {
         e.respondWith(
             caches.open(TILE_CACHE).then((cache) =>
@@ -79,8 +84,24 @@ self.addEventListener('fetch', (e) => {
         return;
     }
 
-    // Everything else (Tailwind, FontAwesome, Leaflet, World Map, icons, images)
-    // Cache-first so it works offline after one online load
+    if (req.url.includes('world-atlas') || req.url.includes('topojson-client')) {
+        e.respondWith(
+            caches.match(req, { ignoreSearch: true }).then((cached) => {
+                if (cached) return cached;
+                return fetch(req)
+                    .then((res) => {
+                        if (res && res.ok) {
+                            const copy = res.clone();
+                            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+                        }
+                        return res;
+                    })
+                    .catch(() => cached || Response.error());
+            })
+        );
+        return;
+    }
+
     e.respondWith(
         caches.match(req, { ignoreSearch: true }).then((cached) => {
             if (cached) return cached;
