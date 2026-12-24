@@ -551,7 +551,7 @@
             </div>
         </div>
     </div>
-        <script>
+    <script>
         const DEFAULT_MEMORIES = [
             { id: 'm1', title: 'After exam', date: '2025-08-17', time: '13:51', place: 'Sylhet', img: 'https://placehold.co/600x360/18181b/e4e4e7?text=After+exam', lat: 24.8992, lng: 91.8637, metIrl: true, mainUpcoming: false },
             { id: 'm2', title: 'Our first meet!!', date: '2025-03-09', time: '14:33', place: 'Sylhet', img: 'https://placehold.co/600x360/18181b/e4e4e7?text=Our+first+meet', lat: 24.8951, lng: 91.8703, metIrl: true, mainUpcoming: true },
@@ -575,7 +575,7 @@
         let selectedCountryId = '';
         let selectedCountryName = '';
         let worldRendered = false;
-        let worldZoomState = { scale: 1.55, x: -340, y: -65 };
+        let worldZoomState = { scale: 1, x: 0, y: 0 };
 
         let map = null, markersLayer = null, mapPickerActive = false, pendingCoords = null, distancePickerSlot = '';
         let currentEntryType = 'memory', editingMemoryId = null, uploadedPhotoData = '';
@@ -1267,22 +1267,71 @@
                 window.addEventListener('pointerup', () => { drag = false; });
                 worldRendered = true; applyWorldTransform();
             };
-            const run = () => {
+
+            const atlasUrls = [
+                'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json',
+                'https://unpkg.com/world-atlas@2/countries-110m.json'
+            ];
+
+            const readAtlasFromCaches = async () => {
+                if (!('caches' in window)) return null;
+                for (const u of atlasUrls) {
+                    const hit = await caches.match(u, { ignoreSearch: true });
+                    if (hit) {
+                        try { return await hit.json(); } catch {}
+                    }
+                }
+                const keys = await caches.keys();
+                for (const k of keys) {
+                    const cache = await caches.open(k);
+                    const reqs = await cache.keys();
+                    for (const req of reqs) {
+                        if (req.url && req.url.includes('countries-110m.json')) {
+                            const hit = await cache.match(req);
+                            if (hit) {
+                                try { return await hit.json(); } catch {}
+                            }
+                        }
+                    }
+                }
+                return null;
+            };
+
+            const run = async () => {
                 const cached = localStorage.getItem('kmWorldAtlasCacheV1');
                 if (cached) {
                     try { drawWorld(JSON.parse(cached)); return; } catch {}
                 }
-                const atlasUrl = 'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json';
-                caches.match(atlasUrl, { ignoreSearch: true })
-                    .then(res => res ? res.json() : fetch(atlasUrl).then(r => r.json()))
-                    .then(world => {
+
+                const fromCache = await readAtlasFromCaches().catch(() => null);
+                if (fromCache && fromCache.objects && fromCache.objects.countries) {
+                    try { localStorage.setItem('kmWorldAtlasCacheV1', JSON.stringify(fromCache)); } catch {}
+                    drawWorld(fromCache);
+                    return;
+                }
+
+                for (const u of atlasUrls) {
+                    try {
+                        const r = await fetch(u);
+                        if (!r.ok) continue;
+                        const world = await r.json();
                         try { localStorage.setItem('kmWorldAtlasCacheV1', JSON.stringify(world)); } catch {}
                         drawWorld(world);
-                    })
-                    .catch(() => { c.innerHTML = '<p class="text-xs text-blue-200/80">Open once while online to cache the map.</p>'; });
+                        return;
+                    } catch {}
+                }
+
+                c.innerHTML = '<p class="text-xs text-blue-200/80">Open once while online to cache the map.</p>';
             };
+
             if (typeof topojson !== 'undefined') run();
-            else { const s = document.createElement('script'); s.src = 'https://unpkg.com/topojson-client@3/dist/topojson-client.min.js'; s.onload = run; document.head.appendChild(s); }
+            else {
+                const s = document.createElement('script');
+                s.src = 'https://unpkg.com/topojson-client@3/dist/topojson-client.min.js';
+                s.onload = run;
+                s.onerror = run;
+                document.head.appendChild(s);
+            }
         }
 
         function renderJournal() {
