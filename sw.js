@@ -1,5 +1,5 @@
 javascript
-const CACHE_NAME = 'km-app-v13';
+const CACHE_NAME = 'km-app-v14';
 const TILE_CACHE = 'km-tiles-v1';
 
 const WORLD_URLS = [
@@ -82,7 +82,6 @@ self.addEventListener('fetch', (e) => {
     const req = e.request;
     if (req.method !== 'GET') return;
 
-    // 1. Page navigations: Cache-first, update in background so offline never shows "You're offline"
     if (req.mode === 'navigate') {
         e.respondWith(
             caches.open(CACHE_NAME).then(async (cache) => {
@@ -107,7 +106,6 @@ self.addEventListener('fetch', (e) => {
         return;
     }
 
-    // 2. Google Map tiles: Cache-first
     if (req.url.includes('mt1.google.com/vt')) {
         e.respondWith(
             caches.open(TILE_CACHE).then((cache) =>
@@ -125,7 +123,6 @@ self.addEventListener('fetch', (e) => {
         return;
     }
 
-    // 3. Everything else (including countries-110m.json & topojson-client): Cache-first
     e.respondWith(
         matchAnyCache(req).then((cached) => {
             if (cached) return cached;
